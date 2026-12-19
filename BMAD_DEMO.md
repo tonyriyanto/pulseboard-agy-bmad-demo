@@ -35,10 +35,39 @@ Ce document est le **conducteur complet** pour présenter en direct la démo **P
 
 ### H-10 min (Mise en scène des 4 onglets navigateur)
 Ouvrez **4 onglets dans cet ordre exact** (en mode zoom 110–125 % pour la lisibilité en projection) :
-1. **Onglet 1 — Le site live (GitHub Pages)** : `https://<user>.github.io/<repo>/`
-2. **Onglet 2 — Le dépôt GitHub (Code & BMAD)** : `https://github.com/<user>/<repo>`
-3. **Onglet 3 — Les Issues & Pull Requests GitHub** : `https://github.com/<user>/<repo>/issues`
+1. **Onglet 1 — Le site live (GitHub Pages)** : `https://tonyriyanto.github.io/pulseboard-agy-bmad-demo/`
+2. **Onglet 2 — Le dépôt GitHub (Code & BMAD)** : `https://github.com/tonyriyanto/pulseboard-agy-bmad-demo`
+3. **Onglet 3 — Les Issues & Pull Requests GitHub** : `https://github.com/tonyriyanto/pulseboard-agy-bmad-demo/issues`
 4. **Onglet 4 — Antigravity Cloud (Automations)** : page de l'Automation `PulseBoard Hourly BMAD Worker`
+
+### Gestes de vérification de l'état de PulseBoard (AVANT / APRÈS traitement GitHub)
+
+Avant de déclencher (ou laisser passer) le cycle `agy`, vérifiez ces **4 points de contrôle** pour matérialiser l'état initial devant vous ou le public :
+
+1. **Tableau de bord en ligne (GitHub Pages)** — `https://tonyriyanto.github.io/pulseboard-agy-bmad-demo/` :
+   - En-tête : badge **« Statut global : Dégradé »** *(sans badge « Score de santé : XX/100 » ni bouton Mode sombre avant évolution)*.
+   - KPI : **4 cartes** (`Disponibilité plateforme`, `Déploiements / semaine`, `Temps moyen de résolution`, `Bugs critiques ouverts`).
+   - Bas de page : section **« Livré par AGY × BMAD (1) »** contenant uniquement **`STORY-001`**.
+2. **GitHub Issues & Pull Requests** :
+   - Issues (`https://github.com/tonyriyanto/pulseboard-agy-bmad-demo/issues`) : l'Issue cible est ouverte avec le label vert **`agy-ready`** et aucun commentaire d'AGY.
+   - Pull Requests (`https://github.com/tonyriyanto/pulseboard-agy-bmad-demo/pulls`) : aucune PR ouverte pour cette Issue.
+3. **Artefacts BMAD sur `main`** :
+   - Dossier `docs/stories/` (`https://github.com/tonyriyanto/pulseboard-agy-bmad-demo/tree/main/docs/stories`) : seule la story socle `story-001-mvp.md` est présente (ou les stories déjà mergées).
+4. **Optionnel — Vérification en local** :
+   - Ouvrir `dist/index.html` dans le navigateur et/ou lancer la suite de tests (`9 passed` sur le socle initial) :
+     ```powershell
+     .venv\Scripts\pytest.exe -v
+     ```
+
+**Tableau de contrôle rapide AVANT vs APRÈS (exemple avec l'Issue #1 — Score de santé global) :**
+
+| Point de contrôle | AVANT (état initial) | APRÈS (run AGY + merge de la PR) |
+| :--- | :--- | :--- |
+| **Issue #1** | Label `agy-ready`, 0 commentaire | Label `agy-pr-opened` + commentaire avec lien PR (puis fermée au merge) |
+| **Pull Request** | 0 PR | 1 PR `feat(story-002): ...` avec check CI `test-and-build` vert ✅ |
+| **Stories BMAD** | `STORY-001` uniquement | `STORY-002` ajoutée (`docs/stories/story-002-health-score.md`) |
+| **Tests `pytest`** | 9 tests passants | Tests existants + nouveaux tests unitaires & rendu passants |
+| **Site live (GitHub Pages)** | Pas de score global, 1 story listée | Badge **« Score de santé : 90/100 »** (vert) dans l'en-tête + **2 stories** en bas de page |
 
 ---
 
@@ -49,7 +78,7 @@ Ouvrez **4 onglets dans cet ordre exact** (en mode zoom 110–125 % pour la lisi
 **Objectif :** Montrer que le projet est volontairement simple, lisible et régi par une vraie méthodologie d'ingénierie (BMAD), pas par des prompts jetables.
 
 1. **Afficher l'Onglet 1 (GitHub Pages — PulseBoard live)** :
-   - Montrer le tableau de bord actuel : titre, statut global, 3 cartes KPI de base, et en bas la section *« Livré par AGY × BMAD »* listant uniquement `Story 001 — MVP`.
+   - Montrer le tableau de bord actuel : titre, statut global, 4 cartes KPI de base, et en bas la section *« Livré par AGY × BMAD »* listant uniquement `STORY-001`.
    - Faire remarquer l'absence volontaire du **Mode Sombre** (ou du widget que vous allez demander en Acte 3).
 2. **Passer sur l'Onglet 2 (Dépôt GitHub)** :
    - Ouvrir brièvement `docs/prd.md` (vision produit) et `docs/architecture.md` (conventions Python, Jinja2, pytest).
