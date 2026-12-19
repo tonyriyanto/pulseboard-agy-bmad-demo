@@ -30,3 +30,17 @@ stories:
       dev: pass
       qa_review: pass
     delivered_by: "AGY Cloud × BMAD"
+
+  - id: STORY-003
+    slug: announcement-banner
+    file: docs/stories/story-003-announcement-banner.md
+    issue: "#3"
+    pr: "#4"
+    status: done
+    gates:
+      pm: pass
+      architect: pass
+      dev: pass
+      qa_review: pass
+    delivered_by: "AGY Cloud × BMAD v7.2.1"
+

@@ -30,6 +30,14 @@ def load_board_data(metrics_path: Path) -> BoardData:
     subtitle = str(raw.get("subtitle", "")).strip()
     environment = str(raw.get("environment", "Production")).strip()
 
+    raw_announcement = raw.get("announcement")
+    if raw_announcement is None:
+        announcement = ""
+    elif isinstance(raw_announcement, (dict, list, bool)):
+        raise ValueError("'announcement' in metrics.yaml must be a string or null.")
+    else:
+        announcement = str(raw_announcement).strip()
+
     raw_kpis = raw.get("kpis", [])
     if not isinstance(raw_kpis, list):
         raise ValueError("'kpis' in metrics.yaml must be a list.")
@@ -72,6 +80,7 @@ def load_board_data(metrics_path: Path) -> BoardData:
         subtitle=subtitle,
         environment=environment,
         kpis=tuple(kpis),
+        announcement=announcement,
     )
 
 

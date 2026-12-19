@@ -100,3 +100,71 @@ delivered_by: "AGY Cloud"
     stories = load_delivered_stories(tmp_path)
     assert [s.id for s in stories] == ["STORY-003", "STORY-001"]
     assert stories[0].title == "Latest story"
+
+
+def test_load_board_data_announcement_present_and_stripped(tmp_path: Path) -> None:
+    metrics_file = tmp_path / "metrics.yaml"
+    metrics_file.write_text(
+        """
+project_name: "DemoBoard"
+announcement: "   Maintenance prévue à 22h UTC   "
+kpis: []
+""",
+        encoding="utf-8",
+    )
+
+    board = load_board_data(metrics_file)
+    assert board.announcement == "Maintenance prévue à 22h UTC"
+
+
+@pytest.mark.parametrize(
+    "announcement_line",
+    [
+        "",
+        "announcement: null",
+        "announcement:",
+        'announcement: ""',
+        'announcement: "   \\t  "',
+    ],
+)
+def test_load_board_data_announcement_absent_null_or_whitespace(
+    tmp_path: Path, announcement_line: str
+) -> None:
+    metrics_file = tmp_path / "metrics.yaml"
+    metrics_file.write_text(
+        f"""
+project_name: "DemoBoard"
+{announcement_line}
+kpis: []
+""",
+        encoding="utf-8",
+    )
+
+    board = load_board_data(metrics_file)
+    assert board.announcement == ""
+
+
+@pytest.mark.parametrize(
+    "invalid_block",
+    [
+        "announcement:\n  - \"Not a string\"",
+        "announcement:\n  key: \"Not a string\"",
+        "announcement: true",
+    ],
+)
+def test_load_board_data_rejects_invalid_announcement_type(
+    tmp_path: Path, invalid_block: str
+) -> None:
+    metrics_file = tmp_path / "metrics.yaml"
+    metrics_file.write_text(
+        f"""
+project_name: "DemoBoard"
+{invalid_block}
+kpis: []
+""",
+        encoding="utf-8",
+    )
+
+    with pytest.raises(ValueError, match="announcement"):
+        load_board_data(metrics_file)
+

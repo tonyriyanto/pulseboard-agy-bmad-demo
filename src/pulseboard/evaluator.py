@@ -91,4 +91,5 @@ def build_view_model(
         summary=summarize_kpis(board.kpis),
         delivered_stories=delivered_stories,
         generated_at_utc=timestamp.strftime("%Y-%m-%d %H:%M UTC"),
+        announcement=board.announcement.strip(),
     )

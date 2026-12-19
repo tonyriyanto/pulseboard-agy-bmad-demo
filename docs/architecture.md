@@ -10,10 +10,10 @@
 
 | Module | Responsabilité |
 | :--- | :--- |
-| `models.py` | Dataclasses immuables (`KpiMetric`, `BoardData`, `BmadStory`, `DashboardViewModel`). |
-| `loader.py` | Lecture et validation de `data/metrics.yaml` + extraction des stories BMAD (`docs/stories/*.md`) avec parsing du frontmatter YAML. |
+| `models.py` | Dataclasses immuables (`KpiMetric`, `BoardData`, `BmadStory`, `DashboardViewModel`), incluant le champ optionnel `announcement`. |
+| `loader.py` | Lecture et validation de `data/metrics.yaml` (y compris `announcement` optionnel nettoyé) + extraction des stories BMAD (`docs/stories/*.md`) avec parsing du frontmatter YAML. |
 | `evaluator.py` | Calcul des indicateurs dérivés : statut global (`operational` / `degraded` / `outage`), score de santé global (0–100), comptage par statut, et assemblage du `DashboardViewModel`. |
-| `renderer.py` | Rendu du template Jinja2 `templates/index.html.j2` vers `dist/index.html`. |
+| `renderer.py` | Rendu du template Jinja2 `templates/index.html.j2` vers `dist/index.html` avec auto-échappement HTML activé. |
 | `cli.py` & `__main__.py` | Commande CLI `python -m pulseboard build` acceptant `--data`, `--stories`, `--templates`, `--output`. |
 
 ## 3. Format des données
@@ -23,6 +23,7 @@
 project_name: "PulseBoard"
 subtitle: "Tableau de bord KPI & Santé — Piloté par AGY Cloud × BMAD"
 environment: "Production (GitHub Pages)"
+announcement: "Information optionnelle affichée en bandeau (omis ou null pour masquer)"
 kpis:
   - id: uptime
     name: "Disponibilité plateforme"
