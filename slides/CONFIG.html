@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:; script-src 'sha256-36AKUC+aIgZFq/hpzwGHzzlm1NhUo6IRTFyWPHQenwQ='"><meta name="viewport" content="width=device-width, initial-scale=1"><title>PulseBoard — Guide Pas à Pas : Installer et Tester chez soi (AGY Cloud × BMAD × GitHub)</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap"><style>
+:where(*){margin:0;padding:0;box-sizing:border-box}
+body{background:#3a3f47;font-family:Arial,sans-serif;padding:16px}
+body>h1.doc{color:#fff;font:600 20px/1.4 Arial,sans-serif;margin:0 auto 16px;max-width:1920px}
+.sld-wrap{margin:0 auto 20px;max-width:1920px}
+.sld-frame{overflow:hidden;margin:0 auto;background:#fff}
+.sld-stage{width:1920px;height:1080px;transform-origin:0 0;counter-reset:page var(--n)}
+.sld-stage>section{width:1920px;height:1080px;position:relative;overflow:hidden}
+details.notes{color:#e8ebf0;font:14px/1.5 Arial,sans-serif;margin:6px auto 0;max-width:1200px}
+x-shape{display:inline-block;flex:none}
+x-shape[kind=arrow-right]{clip-path:polygon(0 30%,55% 30%,55% 0,100% 50%,55% 100%,55% 70%,0 70%)}
+x-shape[kind=arrow-down]{clip-path:polygon(30% 0,70% 0,70% 55%,100% 55%,50% 100%,0 55%,30% 55%)}
+x-shape[kind=arrow-left]{clip-path:polygon(100% 30%,45% 30%,45% 0,0 50%,45% 100%,45% 70%,100% 70%)}
+x-shape[kind=arrow-up]{clip-path:polygon(30% 100%,70% 100%,70% 45%,100% 45%,50% 0,0 45%,30% 45%)}
+x-shape[kind=ellipse]{border-radius:50%}
+:where(x-connector){display:inline-block;border:0 solid;border-width:3px;width:64px;height:0;color:#14213D}
+x-icon{display:inline-block}
+x-icon svg{width:100%;height:100%;display:block}
+@media print{body{background:#fff;padding:0}details.notes{display:none}.sld-wrap{break-after:page;margin:0}}
+</style><style>section { box-sizing:border-box; padding:104px 128px; background:#F7F5F0; color:#14213D; font-family:'Inter', Arial, sans-serif; font-size:28px; display:flex; flex-direction:column; }
+section.dark { background:#14213D; color:#F7F5F0; }
+section.cover { justify-content:center; padding:128px; }
+
+.eyebrow { font-size:23px; font-weight:600; letter-spacing:3px; color:#B4531A; }
+.dark .eyebrow { color:#F2A65A; }
+h1 { font-family:'Space Grotesk', Arial, sans-serif; font-size:82px; font-weight:700; line-height:1.06; margin-top:24px; }
+h2 { font-family:'Space Grotesk', Arial, sans-serif; font-size:52px; font-weight:700; line-height:1.1; margin-top:12px; }
+h3 { font-family:'Space Grotesk', Arial, sans-serif; font-size:29px; font-weight:700; line-height:1.15; }
+.lead { font-size:29px; line-height:1.35; color:#4A5568; margin-top:18px; }
+.dark .lead { color:#C9D3E3; }
+.lead-s { font-size:23px; line-height:1.35; color:#4A5568; }
+.body { font-size:22px; line-height:1.35; color:#4A5568; }
+.note { font-size:22px; line-height:1.35; color:#4A5568; margin-top:22px; }
+.mono { font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:0.88em; background:#E9E5DC; color:#14213D; padding:2px 8px; border-radius:6px; }
+.dark .mono { background:rgba(255,255,255,0.12); color:#F2A65A; }
+.gate .mono { background:rgba(255,255,255,0.14); color:#F2A65A; }
+
+/* cover */
+.cover-row { display:flex; flex-direction:row; align-items:center; gap:88px; }
+.cover-text { flex:1; display:flex; flex-direction:column; }
+.cover-num { display:flex; flex-direction:column; align-items:flex-start; width:450px; border-left:4px solid rgba(242,166,90,0.45); padding-left:48px; }
+.big-kpi { font-family:'Space Grotesk', Arial, sans-serif; font-size:164px; font-weight:700; line-height:1; color:#F2A65A; letter-spacing:-0.03em; }
+.big-kpi-label { font-size:29px; line-height:1.45; color:#C9D3E3; margin-top:18px; }
+.cover-pills { display:flex; flex-direction:row; flex-wrap:wrap; gap:14px; margin-top:38px; }
+.cover-pill { font-size:21px; font-weight:600; background:rgba(242,166,90,0.14); color:#F2A65A; border:2px solid rgba(242,166,90,0.45); padding:8px 20px; border-radius:999px; }
+
+/* cards & gate */
+.cards { display:flex; flex-direction:row; gap:24px; margin-top:34px; flex:1; }
+.card { flex:1; background:#FFFDF8; border-top:8px solid #2A6F97; border-radius:6px; padding:26px 24px 22px; display:flex; flex-direction:column; gap:14px; }
+.card.accent { border-top-color:#B4531A; }
+.card.navy { border-top-color:#14213D; }
+.card.violet { border-top-color:#6B4C9A; }
+.card.muted { border-top-color:#8A93A3; }
+.card-num { font-family:'Space Grotesk', Arial, sans-serif; font-size:50px; font-weight:700; line-height:1; color:#2A6F97; }
+.card.accent .card-num { color:#B4531A; }
+.card.navy .card-num { color:#14213D; }
+.card.violet .card-num { color:#6B4C9A; }
+.card.muted .card-num { color:#64748B; }
+.card-q { font-size:22px; line-height:1.38; color:#4A5568; }
+.card-by { font-size:21px; line-height:1.3; color:#14213D; border-top:2px solid #E3DED3; padding-top:14px; }
+.spacer { flex:1; }
+
+.gate { display:flex; flex-direction:row; align-items:center; gap:24px; background:#14213D; border-radius:12px; padding:22px 32px; margin-top:26px; }
+.gate-tag { font-size:21px; font-weight:700; letter-spacing:2px; background:#F2A65A; color:#14213D; padding:8px 18px; border-radius:8px; white-space:nowrap; }
+.gate-text { font-size:24px; line-height:1.35; color:#F7F5F0; flex:1; }
+
+/* 2-column setup panels */
+.two-col { display:grid; grid-template-columns:1fr 56px 1fr; align-items:stretch; margin-top:32px; flex:1; }
+.col-panel { background:#FFFDF8; border:3px solid #14213D; border-radius:16px; padding:28px 30px; display:flex; flex-direction:column; gap:16px; }
+.col-panel.cloud { border-color:#B4531A; background:#FFF9F3; }
+.col-panel.blue { border-color:#2A6F97; background:#F4F9FC; }
+.panel-badge { font-size:19px; font-weight:700; letter-spacing:1.5px; padding:6px 14px; border-radius:8px; align-self:flex-start; }
+.badge-gh { background:#DCE8F0; color:#1D4E6B; }
+.badge-agy { background:#F8E0CC; color:#7A3510; }
+.badge-dark { background:#14213D; color:#F2A65A; }
+.chk-list { list-style:none; display:flex; flex-direction:column; gap:13px; margin-top:4px; }
+.chk-list li { font-size:22px; line-height:1.35; color:#14213D; padding-left:30px; position:relative; }
+.chk-list li::before { content:"✓"; position:absolute; left:0; font-weight:700; color:#2A6F97; }
+.col-panel.cloud .chk-list li::before { content:"→"; color:#B4531A; }
+.or-badge { align-self:center; justify-self:center; font-family:'Space Grotesk', Arial, sans-serif; font-size:22px; font-weight:700; color:#4A5568; background:#E3DED3; padding:10px 12px; border-radius:999px; }
+.ef-arrow { width:40px; height:20px; align-self:center; justify-self:center; background:#14213D; }
+
+/* code blocks */
+.code-box { background:#14213D; color:#E2E8F0; border-radius:14px; padding:24px 28px; font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:20px; line-height:1.5; white-space:pre; overflow:hidden; margin-top:20px; border-left:8px solid #F2A65A; }
+.code-box.compact { font-size:19px; padding:20px 24px; margin-top:8px; }
+.code-c { color:#94A3B8; }
+.code-k { color:#F2A65A; font-weight:700; }
+.code-s { color:#86EFAC; }
+
+/* horizontal flow */
+.flow { display:flex; flex-direction:row; align-items:stretch; gap:18px; margin-top:36px; flex:1; }
+.step { flex:1; background:#FFFDF8; border:3px solid #14213D; border-radius:16px; padding:24px 22px; display:flex; flex-direction:column; gap:14px; }
+.step-hi { border-color:#B4531A; background:#FFF8F1; }
+.step-f { background:#14213D; }
+.step-ph { font-family:'Space Grotesk', Arial, sans-serif; font-size:64px; font-weight:700; line-height:1; color:#2A6F97; }
+.step-hi .step-ph { color:#B4531A; }
+.step-ph-inv { font-family:'Space Grotesk', Arial, sans-serif; font-size:64px; font-weight:700; line-height:1; color:#F2A65A; }
+.step-name { font-family:'Space Grotesk', Arial, sans-serif; font-size:26px; font-weight:700; color:#14213D; }
+.step-name-inv { font-family:'Space Grotesk', Arial, sans-serif; font-size:26px; font-weight:700; color:#F7F5F0; }
+.step-body-inv { font-size:22px; line-height:1.35; color:#C9D3E3; }
+.arrow { width:38px; height:20px; align-self:center; background:#14213D; flex-shrink:0; }
+.pill { font-size:20px; font-weight:700; line-height:1.25; padding:10px 14px; border-radius:10px; text-align:center; }
+.pill-v { background:#F8E0CC; color:#7A3510; }
+.pill-d { background:#DCE8F0; color:#1D4E6B; }
+.pill-b { background:#F2A65A; color:#14213D; }
+
+/* tables */
+.vf { width:100%; border-collapse:separate; border-spacing:0 8px; margin-top:26px; font-size:22px; color:#14213D; font-family:'Inter', Arial, sans-serif; }
+.vf th { font-family:'Space Grotesk', Arial, sans-serif; font-size:24px; font-weight:700; text-align:left; padding:14px 18px; background:#E3DED3; color:#14213D; }
+.vf th:first-child { border-radius:10px 0 0 10px; }
+.vf th:last-child { border-radius:0 10px 10px 0; }
+.vf th.hl { background:#14213D; color:#F2A65A; }
+.vf td { padding:15px 18px; background:#FFFDF8; vertical-align:top; line-height:1.35; border-top:1px solid #E3DED3; border-bottom:1px solid #E3DED3; }
+.vf td:first-child { font-weight:700; color:#14213D; border-left:1px solid #E3DED3; border-radius:10px 0 0 10px; }
+.vf td:last-child { border-right:1px solid #E3DED3; border-radius:0 10px 10px 0; }
+.vf td.hl { background:#F8E0CC; color:#14213D; font-weight:600; border-color:#E8BE9A; }
+
+/* label pills */
+.lbl-row { display:flex; flex-direction:row; flex-wrap:wrap; gap:8px; margin-top:6px; }
+.lbl { font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:17px; font-weight:700; color:#fff; padding:4px 10px; border-radius:999px; }
+
+/* takeaways */
+.tk { display:flex; flex-direction:column; gap:20px; margin-top:30px; }
+.tk-row { display:flex; flex-direction:row; gap:28px; align-items:flex-start; }
+.tk-n { font-family:'Space Grotesk', Arial, sans-serif; font-size:48px; font-weight:700; line-height:1; color:#F2A65A; width:56px; flex-shrink:0; }
+.tk-text { display:flex; flex-direction:column; gap:4px; flex:1; }
+.tk-h { font-family:'Space Grotesk', Arial, sans-serif; font-size:28px; font-weight:700; color:#F7F5F0; }
+.tk-b { font-size:23px; line-height:1.35; color:#C9D3E3; }
+
+/* page number */
+.pg { position:absolute; right:56px; bottom:36px; font-family:'Space Grotesk', Arial, sans-serif; font-size:20px; font-weight:600; color:#8A93A3; }
+.dark .pg { color:rgba(201,211,227,0.55); }
+</style></head><body><h1 class="doc">PulseBoard — Guide Pas à Pas : Installer et Tester chez soi à partir du Git Public</h1>
+
+<!-- SLIDE 1 : COVER -->
+<div class="sld-wrap"><div class="sld-frame"><div class="sld-stage" style="--n:1"><section id="cover" class="dark cover">
+<div class="cover-row">
+<div class="cover-text">
+<p class="eyebrow">GUIDE PRATIQUE PAS À PAS · REPRODUIRE LA DÉMO CHEZ SOI</p>
+<h1>Tester AGY Cloud × BMAD depuis le dépôt GitHub public</h1>
+<p class="lead">Toutes les étapes concrètes — des <b>prérequis</b> jusqu'à la <b>première Pull Request autonome</b> déployée sur GitHub Pages — en exécutant l'agent sur le <b>sandbox AGY</b> avec vos jetons d'abonnement.</p>
+<div class="cover-pills">
+<span class="cover-pill">github.com/tonyriyanto/pulseboard-agy-bmad-demo</span>
+<span class="cover-pill">5 étapes guidées</span>
+<span class="cover-pill">Sandbox AGY · Jetons inclus</span>
+</div>
+</div>
+<div class="cover-num">
+<p class="big-kpi">10 min</p>
+<p class="big-kpi-label">de mise en route<br>0 € d'infra · 0 clé API<br>100 % reproductible</p>
+</div>
+</div>
+<span class="pg">01 / 10</span>
+</section>
+</div></div><details class="notes"><summary>Notes orateur</summary><p>Ce deck sert de manuel autonome pour toute personne qui souhaite reproduire la démonstration PulseBoard chez elle à partir du dépôt public GitHub, sans rien inventer et sans tomber dans les pièges classiques d'OAuth ou de sandbox.</p></details></div>
+
+<!-- SLIDE 2 : PRÉREQUIS -->
+<div class="sld-wrap"><div class="sld-frame"><div class="sld-stage" style="--n:2"><section id="prereqs">
+<p class="eyebrow">ÉTAPE 0 · PRÉREQUIS AVANT DE DÉMARRER</p>
+<h2>Ce dont vous avez besoin pour reproduire le test</h2>
+<div class="cards">
+<div class="card accent"><p class="card-num">01</p><h3>Abonnement AGY</h3><p class="card-q">Un compte Google éligible aux <b>Remote Agents &amp; Automations</b> : <b>Google AI Pro</b>, <b>AI Ultra</b>, <b>Workspace Team</b> ou projet GCP éligible.</p><div class="spacer"></div><p class="card-by"><b>Obligatoire</b> · Jetons inclus (pas de clé <span class="mono">GEMINI_API_KEY</span>)</p></div>
+<div class="card"><p class="card-num">02</p><h3>Compte GitHub</h3><p class="card-q">Un compte GitHub personnel (plan gratuit suffisant) pour forker le dépôt en mode <b>Public</b> et activer <b>GitHub Pages</b> gratuitement.</p><div class="spacer"></div><p class="card-by"><b>Obligatoire</b> · Droits Admin sur votre fork</p></div>
+<div class="card navy"><p class="card-num">03</p><h3>Navigateur web</h3><p class="card-q">Accès à <b>github.com</b> et <b>antigravity.google.com</b> connecté sur le <b>même compte GitHub</b> que celui qui possède le fork.</p><div class="spacer"></div><p class="card-by"><b>Obligatoire</b> · Pour OAuth &amp; Automation</p></div>
+<div class="card muted"><p class="card-num">04</p><h3>Poste local</h3><p class="card-q"><span class="mono">gh</span> CLI (pour automatiser la config GitHub en 10 s), <span class="mono">git</span>, Python 3.11+ &amp; <span class="mono">uv</span> pour lancer <span class="mono">pytest</span> en local.</p><div class="spacer"></div><p class="card-by"><b>Optionnel</b> · Tout peut se faire 100 % navigateur</p></div>
+</div>
+<div class="gate"><p class="gate-tag">BON À SAVOIR</p><p class="gate-text">Les clés API simples (<span class="mono">GEMINI_API_KEY</span>) ne donnent <b>pas</b> accès aux Remote Agents : il faut un <b>abonnement Antigravity</b> — qui inclut en retour le sandbox cloud et les jetons d'exécution.</p></div>
+<span class="pg">02 / 10</span>
+</section>
+</div></div><details class="notes"><summary>Notes orateur</summary><p>Bien insister sur le prérequis n°1 : les Remote Agents et Scheduled Automations d'Antigravity nécessitent un compte Google abonné (AI Pro, Ultra, Workspace/Team ou GCP éligible) et consomment directement les jetons de l'abonnement dans le sandbox cloud.</p></details></div>
+
+<!-- SLIDE 3 : ÉTAPE 1 — FORKER LE DÉPÔT PUBLIC -->
+<div class="sld-wrap"><div class="sld-frame"><div class="sld-stage" style="--n:3"><section id="step1-fork">
+<p class="eyebrow">ÉTAPE 1 / 5 · RÉCUPÉRER LE DÉPÔT PUBLIC</p>
+<h2>Forker PulseBoard sur votre propre compte GitHub</h2>
+<div class="two-col">
+<div class="col-panel">
+<span class="panel-badge badge-gh">OPTION A · 100 % NAVIGATEUR (15 SECONDES)</span>
+<h3>Fork direct sur github.com</h3>
+<ul class="chk-list">
+<li>Ouvrir <b>github.com/tonyriyanto/pulseboard-agy-bmad-demo</b></li>
+<li>Cliquer sur <b>Fork</b> (en haut à droite) puis <b>Create fork</b></li>
+<li>Conserver le dépôt en visibilité <b>Public</b> (requis pour GitHub Pages sur compte gratuit)</li>
+<li>Vérifier la présence de <span class="mono">.agents/skills/</span> (26 skills <b>BMAD v7.2.1</b>) et <span class="mono">_bmad/config.toml</span> dans votre fork</li>
+</ul>
+</div>
+<span class="or-badge">OU</span>
+<div class="col-panel blue">
+<span class="panel-badge badge-dark">OPTION B · TERMINAL (gh CLI + TEST LOCAL)</span>
+<h3>Fork, clone &amp; vérification locale</h3>
+<div class="code-box compact"><span class="code-c"># 1. Se connecter et forker le dépôt public</span>
+<span class="code-k">gh</span> auth login
+<span class="code-k">gh</span> repo fork tonyriyanto/pulseboard-agy-bmad-demo --clone
+<span class="code-k">cd</span> pulseboard-agy-bmad-demo
+
+<span class="code-c"># 2. Optionnel : tester en local avec uv</span>
+<span class="code-k">uv</span> venv .venv
+<span class="code-k">uv</span> pip install -e <span class="code-s">".[dev]"</span>
+.venv/Scripts/pytest -v
+.venv/Scripts/python -m pulseboard build</div>
+</div>
+</div>
+<div class="gate"><p class="gate-tag">PRÊT À L'EMPLOI</p><p class="gate-text">Le fork contient déjà le socle Python, 12 tests <span class="mono">pytest</span>, <span class="mono">AGENTS.md</span>, les 26 skills <b>BMAD v7.2.1</b> et les workflows GitHub Actions : <b>rien à installer dans le code</b>.</p></div>
+<span class="pg">03 / 10</span>
+</section>
+</div></div><details class="notes"><summary>Notes orateur</summary><p>Rappeler que tout le framework BMAD v7.2.1 est déjà versionné dans .agents/skills/ et _bmad/ en mode copie (--copy). Le fork est immédiatement opérationnel sans relancer npx bmad-method.</p></details></div>
+
+<!-- SLIDE 4 : ÉTAPE 2 — CONFIGURER GITHUB (UI) -->
+<div class="sld-wrap"><div class="sld-frame"><div class="sld-stage" style="--n:4"><section id="step2-github-ui">
+<p class="eyebrow">ÉTAPE 2 / 5 · PARAMÉTRAGE GITHUB (INTERFACE WEB)</p>
+<h2>Quatre réglages à activer sur votre fork GitHub</h2>
+<div class="cards">
+<div class="card"><p class="card-num">A</p><h3>GitHub Pages</h3><p class="card-q"><b>Settings → Pages</b><br>Dans <i>Build and deployment → Source</i>, choisir <b>GitHub Actions</b>.<br><br>Puis dans <b>Actions → Deploy PulseBoard to GitHub Pages → Run workflow</b>.</p><div class="spacer"></div><p class="card-by">URL : <span class="mono">&lt;user&gt;.github.io/pulseboard-agy-bmad-demo/</span></p></div>
+<div class="card accent"><p class="card-num">B</p><h3>Permissions Actions</h3><p class="card-q"><b>Settings → Actions → General</b><br>Descendre à <i>Workflow permissions</i>, cocher <b>Read and write permissions</b> puis cliquer sur <b>Save</b>.</p><div class="spacer"></div><p class="card-by">Requis pour Pages et statuts CI</p></div>
+<div class="card navy"><p class="card-num">C</p><h3>Labels AGY × BMAD</h3><p class="card-q"><b>Issues → Labels → New label</b><br>Créer les 5 labels de pilotage du workflow :</p>
+<div class="lbl-row">
+<span class="lbl" style="background:#0E8A16">agy-ready</span>
+<span class="lbl" style="background:#1D76DB">agy-pr-opened</span>
+<span class="lbl" style="background:#D93F0B">agy-blocked</span>
+<span class="lbl" style="background:#5319E7">bmad-story</span>
+<span class="lbl" style="background:#B45309">demo</span>
+</div>
+<div class="spacer"></div><p class="card-by">Déclencheur principal : <span class="mono">agy-ready</span></p></div>
+<div class="card violet"><p class="card-num">D</p><h3>Protection de main</h3><p class="card-q"><b>Settings → Branches</b><br>Ajouter une règle sur <span class="mono">main</span> :<br>• Require a Pull Request<br>• Require status check <span class="mono">test-and-build</span><br>• <i>0 approval</i> si vous testez seul</p><div class="spacer"></div><p class="card-by">Bloque tout push direct sur <span class="mono">main</span></p></div>
+</div>
+<div class="gate"><p class="gate-tag">CHECKPOINT</p><p class="gate-text">Ouvrez votre URL GitHub Pages : vous devez voir <b>PulseBoard</b> (4 KPI, score 90/100, 2 stories BMAD) en <b>HTTP 200</b> avant de passer à l'étape 3.</p></div>
+<span class="pg">04 / 10</span>
+</section>
+</div></div><details class="notes"><summary>Notes orateur</summary><p>Sur un fork tout neuf, GitHub désactive parfois les Actions par défaut : penser à aller dans l'onglet Actions de votre fork et cliquer sur "I understand my workflows, go ahead and enable them" si GitHub le demande.</p></details></div>
+
+<!-- SLIDE 5 : ÉTAPE 2 BONUS — SCRIPT GH CLI -->
+<div class="sld-wrap"><div class="sld-frame"><div class="sld-stage" style="--n:5"><section id="step2-script">
+<p class="eyebrow">ÉTAPE 2 · RACCOURCI AUTOMATISÉ (OPTIONNEL)</p>
+<h2>Tout configurer sur votre fork en 10 secondes avec <span class="mono">gh</span> CLI</h2>
+<p class="lead">Remplacez simplement <span class="mono">&lt;VOTRE_USER&gt;</span> et exécutez ce bloc (PowerShell / Bash) après le fork :</p>
+<div class="code-box"><span class="code-k">REPO</span>=<span class="code-s">"&lt;VOTRE_USER&gt;/pulseboard-agy-bmad-demo"</span>
+
+<span class="code-c"># 1. Créer les 5 labels AGY × BMAD</span>
+gh label create <span class="code-s">"agy-ready"</span>     --repo $REPO --color <span class="code-s">"0E8A16"</span> --force
+gh label create <span class="code-s">"agy-pr-opened"</span> --repo $REPO --color <span class="code-s">"1D76DB"</span> --force
+gh label create <span class="code-s">"agy-blocked"</span>   --repo $REPO --color <span class="code-s">"D93F0B"</span> --force
+gh label create <span class="code-s">"bmad-story"</span>    --repo $REPO --color <span class="code-s">"5319E7"</span> --force
+gh label create <span class="code-s">"demo"</span>          --repo $REPO --color <span class="code-s">"FBCA04"</span> --force
+
+<span class="code-c"># 2. Permissions Actions (write) + Activation GitHub Pages (mode Actions)</span>
+gh api --method PUT  repos/$REPO/actions/permissions/workflow -f default_workflow_permissions=write -F can_approve_pull_request_reviews=false
+gh api --method POST repos/$REPO/pages -f build_type=workflow
+
+<span class="code-c"># 3. Déclencher le premier déploiement GitHub Pages</span>
+gh workflow run pages.yml --repo $REPO</div>
+<p class="note"><b>Protection de branche <span class="mono">main</span> :</b> la commande JSON complète (<span class="mono">PUT /repos/$REPO/branches/main/protection</span>) est prête dans <span class="mono">DEPLOY.md</span> §2.5.</p>
+<span class="pg">05 / 10</span>
+</section>
+</div></div><details class="notes"><summary>Notes orateur</summary><p>Ce slide est un gain de temps énorme pour les développeurs qui veulent rejouer le setup en atelier ou en POC client : 3 blocs de commandes gh et toute la partie GitHub est prête.</p></details></div>
+
+<!-- SLIDE 6 : ÉTAPE 3 — CONNECTER ANTIGRAVITY CLOUD (MANUEL) -->
+<div class="sld-wrap"><div class="sld-frame"><div class="sld-stage" style="--n:6"><section id="step3-agy-connect">
+<p class="eyebrow">ÉTAPE 3 / 5 · CONNEXION GOOGLE ANTIGRAVITY CLOUD (ACTION MANUELLE)</p>
+<h2>Relier votre fork au sandbox managé Antigravity</h2>
+<p class="lead">Cette étape est <b>obligatoirement manuelle</b> car elle implique l'autorisation interactive <b>GitHub OAuth</b> sur votre compte.</p>
+<div class="flow">
+<div class="step step-hi"><p class="step-ph">1</p><p class="step-name">Ouvrir AGY Web</p><p class="body">Aller sur <b>antigravity.google.com</b> avec votre compte Google abonné (AI Pro / Ultra / Workspace).</p><div class="spacer"></div><p class="pill pill-v">Jetons inclus</p></div>
+<x-shape kind="arrow-right" class="arrow"></x-shape>
+<div class="step"><p class="step-ph">2</p><p class="step-name">Créer le Projet</p><p class="body">Cliquer sur <b>Create Project</b> et le nommer par ex. <span class="mono">pulseboard-demo</span>.</p><div class="spacer"></div><p class="pill pill-d">Remote Agent</p></div>
+<x-shape kind="arrow-right" class="arrow"></x-shape>
+<div class="step"><p class="step-ph">3</p><p class="step-name">OAuth GitHub</p><p class="body">Cliquer sur <b>+ Add Resource → GitHub</b> puis valider <i>Authorize Antigravity for GitHub</i>.</p><div class="spacer"></div><p class="pill pill-v">Bon compte !</p></div>
+<x-shape kind="arrow-right" class="arrow"></x-shape>
+<div class="step step-f"><p class="step-ph-inv">4</p><p class="step-name-inv">Attacher le Fork</p><p class="step-body-inv">Sélectionner <b><span class="mono">&lt;VOTRE_USER&gt;/pulseboard-agy-bmad-demo</span></b> et confirmer l'accès.</p><div class="spacer"></div><p class="pill pill-b">Sandbox relié</p></div>
+</div>
+<div class="gate"><p class="gate-tag">OPTION TERMINAL</p><p class="gate-text">Alternative via CLI <span class="mono">agy</span> (v1.4.12+) : lancer <span class="mono">agy --remote-agent --new-project</span> puis taper <span class="mono">/projects</span> → <b>Add Resource → GitHub</b>.</p></div>
+<span class="pg">06 / 10</span>
+</section>
+</div></div><details class="notes"><summary>Notes orateur</summary><p>Point de vigilance vécu : si vous possédez plusieurs comptes GitHub (perso vs pro), vérifiez dans le même navigateur que github.com est bien connecté au compte propriétaire du fork avant de cliquer sur Add Resource → GitHub.</p></details></div>
+
+<!-- SLIDE 7 : ÉTAPE 4 — CONFIGURER L'AUTOMATION HORAIRE -->
+<div class="sld-wrap"><div class="sld-frame"><div class="sld-stage" style="--n:7"><section id="step4-automation">
+<p class="eyebrow">ÉTAPE 4 / 5 · SCHEDULED AUTOMATION SUR SANDBOX AGY</p>
+<h2>Activer le worker horaire BMAD et faire un premier dry-run</h2>
+<div class="two-col">
+<div class="col-panel cloud">
+<span class="panel-badge badge-agy">CONFIGURATION DANS ANTIGRAVITY CLOUD</span>
+<h3>Créer l'Automation horaire</h3>
+<ul class="chk-list">
+<li>Dans votre projet AGY Web, ouvrir l'onglet <b>Automations</b> → <b>Create with Prompt</b> <i>(ou taper <span class="mono">/automation</span> dans une session remote)</i></li>
+<li><b>Nom :</b> <span class="mono">PulseBoard Hourly BMAD Worker</span></li>
+<li><b>Cadence (Cron) :</b> <b><span class="mono">0 * * * *</span></b> (toutes les heures) · Fuseau <b><span class="mono">Europe/Paris</span></b></li>
+<li><b>Prompt autonome :</b> copier-coller intégralement le bloc de la <b>section 5 de <span class="mono">SPEC.md</span></b> (orchestrateur 4 phases BMAD v7.2.1)</li>
+<li>Basculer l'interrupteur de <i>Paused</i> à <b>Active</b></li>
+</ul>
+</div>
+<x-shape kind="arrow-right" class="ef-arrow"></x-shape>
+<div class="col-panel">
+<span class="panel-badge badge-gh">VALIDATION AVANT PREMIÈRE ISSUE</span>
+<h3>Lancer un test à vide (Dry-Run)</h3>
+<ul class="chk-list">
+<li>Avant de créer une Issue, cliquer sur <b>Run now</b> (▶)</li>
+<li>Ouvrir le run en cours dans l'historique d'exécutions</li>
+<li><b>Résultat attendu (~20 s) :</b> l'agent vérifie GitHub, ne trouve aucune Issue <span class="mono">agy-ready</span> et répond : <i>« BMAD Orchestrator — Aucune Issue agy-ready en attente. »</i></li>
+<li><b>Vérification :</b> 0 branche créée, 0 commit, quasi 0 jeton consommé</li>
+<li>Votre pipeline autonome cloud est <b>prêt pour un vrai test !</b></li>
+</ul>
+</div>
+</div>
+<div class="gate"><p class="gate-tag">SANDBOX &amp; JETONS</p><p class="gate-text">Chaque exécution horaire démarre une <b>session cloud vierge</b> dans le sandbox Google, même PC éteint, en utilisant les <b>jetons inclus dans votre abonnement Antigravity</b>.</p></div>
+<span class="pg">07 / 10</span>
+</section>
+</div></div><details class="notes"><summary>Notes orateur</summary><p>Le dry-run à vide est crucial : il confirme en 20 secondes que l'agent accède bien au repo GitHub et qu'il respecte la règle d'idempotence (ne rien casser et ne pas gaspiller de jetons quand aucune Issue n'est prête).</p></details></div>
+
+<!-- SLIDE 8 : ÉTAPE 5 — CRÉER UNE ISSUE & OBSERVER LE CYCLE -->
+<div class="sld-wrap"><div class="sld-frame"><div class="sld-stage" style="--n:8"><section id="step5-test">
+<p class="eyebrow">ÉTAPE 5 / 5 · TEST COMPLET DE BOUT EN BOUT</p>
+<h2>Déclencher votre première évolution 100 % depuis GitHub</h2>
+<table class="vf">
+<tr><th style="width:17%">Étape</th><th style="width:41%">Action à effectuer</th><th class="hl" style="width:42%">Ce que vous observez (Preuve)</th></tr>
+<tr><td>1 · État AVANT</td><td>Ouvrir votre URL GitHub Pages (<span class="mono">&lt;user&gt;.github.io/pulseboard-agy-bmad-demo/</span>).</td><td class="hl">Pas de bouton Mode sombre · 2 stories affichées en bas de page.</td></tr>
+<tr><td>2 · Nouvelle Issue</td><td>GitHub → <b>Issues → New Issue</b> (template <i>BMAD Story</i>). Coller le <b>Scénario A (Mode sombre)</b> de <span class="mono">BMAD_DEMO.md</span> §3 et poser le label <span class="mono">agy-ready</span>.</td><td class="hl">Issue ouverte avec label vert <span class="mono">agy-ready</span> · 0 ligne codée en local.</td></tr>
+<tr><td>3 · Run Sandbox AGY</td><td>Attendre l'heure pile (cron <span class="mono">0 * * * *</span>) <b>ou</b> cliquer sur <b>Run now</b> dans Antigravity Automations.</td><td class="hl">Trace cloud visible par 4 personas : <b>John/Sofia → Winston → Amelia → QA GATE: PASS</b>.</td></tr>
+<tr><td>4 · Revue de la PR</td><td>Rafraîchir l'Issue puis ouvrir la Pull Request générée par AGY (<span class="mono">feat/issue-…</span>).</td><td class="hl">Label passé à <span class="mono">agy-pr-opened</span> · tableau des 4 Gates BMAD · CI <span class="mono">test-and-build</span> <b>verte ✅</b>.</td></tr>
+<tr><td>5 · Merge &amp; Live</td><td>Cliquer sur <b>Merge pull request</b>, attendre ~40 s (onglet <i>Actions</i>), puis recharger GitHub Pages (<span class="mono">Ctrl+F5</span>).</td><td class="hl">Bouton <b>Mode sombre</b> fonctionnel en direct + nouvelle story ajoutée en bas de page !</td></tr>
+</table>
+<div class="gate"><p class="gate-tag">ASTUCE REPLAY</p><p class="gate-text">Vous pouvez enchaîner d'autres tests en créant une nouvelle Issue <span class="mono">agy-ready</span> (ex. <i>Bandeau d'annonce</i>, <i>Filtre par statut</i>, <i>Nouveau KPI</i>) : <span class="mono">docs/sprint-status.yaml</span> s'incrémente automatiquement.</p></div>
+<span class="pg">08 / 10</span>
+</section>
+</div></div><details class="notes"><summary>Notes orateur</summary><p>Rappeler à la personne qui teste chez elle de ne pas oublier le label agy-ready sur l'Issue : sans ce label, l'Automation ignore volontairement l'Issue (ce qui permet de garder des brouillons ou discussions dans GitHub Issues sans déclencher l'agent).</p></details></div>
+
+<!-- SLIDE 9 : DÉPANNAGE RAPIDE -->
+<div class="sld-wrap"><div class="sld-frame"><div class="sld-stage" style="--n:9"><section id="troubleshooting">
+<p class="eyebrow">DÉPANNAGE RAPIDE · PIÈGES VÉCUS &amp; SOLUTIONS</p>
+<h2>Quatre réflexes si quelque chose bloque pendant votre test</h2>
+<div class="cards">
+<div class="card accent"><p class="card-num">01</p><h3>Fork invisible dans AGY Web</h3><p class="card-q">Vérifiez le <b>compte GitHub connecté</b> dans le navigateur (fréquent si vous avez 2 comptes perso/pro). Si besoin, collez <span class="mono">&lt;user&gt;/pulseboard-agy-bmad-demo</span> dans la recherche.</p><div class="spacer"></div><p class="card-by">Sinon : <b>Revoke</b> OAuth → reconnecter</p></div>
+<div class="card"><p class="card-num">02</p><h3>Pas de bouton « Configure »</h3><p class="card-q">Dans GitHub <i>Settings → Applications</i>, seul <b>Installed GitHub Apps</b> a un bouton <i>Configure</i>. Sous <b>Authorized OAuth Apps</b>, cliquez sur <b>Revoke</b> puis refaites <i>Add Resource → GitHub</i>.</p><div class="spacer"></div><p class="card-by">URL : <span class="mono">github.com/settings/applications</span></p></div>
+<div class="card navy"><p class="card-num">03</p><h3>Sandbox hors ligne (PyPI)</h3><p class="card-q">La VM cloud AGY n'a pas accès à PyPI. <span class="mono">AGENTS.md</span> instruit déjà l'agent d'utiliser <span class="mono">python3</span> système (avec <span class="mono">jinja2</span> &amp; <span class="mono">yaml</span> préinstallés) et <span class="mono">PYTHONPATH=src</span>.</p><div class="spacer"></div><p class="card-by">Conservez <span class="mono">AGENTS.md</span> à la racine</p></div>
+<div class="card violet"><p class="card-num">04</p><h3>Pages affiche l'ancienne version</h3><p class="card-q">Vérifiez que le workflow <b>Deploy PulseBoard to GitHub Pages</b> est vert dans l'onglet <i>Actions</i>, puis forcez le cache navigateur (<span class="mono">Ctrl+F5</span> ou ajoutez <span class="mono">?v=2</span>).</p><div class="spacer"></div><p class="card-by">Délai normal : 30 à 45 secondes</p></div>
+</div>
+<div class="gate"><p class="gate-tag">COMMANDES UTILES</p><p class="gate-text"><span class="mono">gh run list --limit 5</span> (état CI/Pages) · <span class="mono">gh issue list --label agy-ready</span> (file d'attente) · <span class="mono">gh pr list</span> (PR ouvertes par AGY).</p></div>
+<span class="pg">09 / 10</span>
+</section>
+</div></div><details class="notes"><summary>Notes orateur</summary><p>Ces 4 points correspondent exactement aux situations réelles rencontrées lors de la mise au point de la démo. Les avoir sous les yeux évite 95 % des blocages lors d'une reproduction autonome.</p></details></div>
+
+<!-- SLIDE 10 : CHECKLIST FINALE DE VALIDATION -->
+<div class="sld-wrap"><div class="sld-frame"><div class="sld-stage" style="--n:10"><section id="checklist" class="dark">
+<p class="eyebrow">CHECKLIST DE VALIDATION · PRÊT À DÉMONTRER</p>
+<h2>Six coches vertes : votre environnement est 100 % opérationnel</h2>
+<div class="tk">
+<div class="tk-row"><p class="tk-n">1</p><div class="tk-text"><p class="tk-h">Fork public créé et site GitHub Pages accessible en HTTP 200</p><p class="tk-b">Votre tableau de bord initial s'affiche sur <span class="mono">https://&lt;VOTRE_USER&gt;.github.io/pulseboard-agy-bmad-demo/</span>.</p></div></div>
+<div class="tk-row"><p class="tk-n">2</p><div class="tk-text"><p class="tk-h">Labels, permissions Actions et protection de main configurés</p><p class="tk-b">Les 5 labels existent, Actions est en <span class="mono">write</span>, et <span class="mono">main</span> exige PR + check CI <span class="mono">test-and-build</span>.</p></div></div>
+<div class="tk-row"><p class="tk-n">3</p><div class="tk-text"><p class="tk-h">Fork connecté à Google Antigravity Cloud via OAuth</p><p class="tk-b">Votre projet sur <b>antigravity.google.com</b> pointe sur le bon compte GitHub avec votre abonnement AGY (jetons inclus).</p></div></div>
+<div class="tk-row"><p class="tk-n">4</p><div class="tk-text"><p class="tk-h">Automation horaire (0 * * * *) active et dry-run validé</p><p class="tk-b">Le prompt BMAD v7.2.1 (<span class="mono">SPEC.md</span> §5) est en place et le test à vide sort proprement sans bruit.</p></div></div>
+<div class="tk-row"><p class="tk-n">5</p><div class="tk-text"><p class="tk-h">Première Issue agy-ready transformée en PR BMAD verte</p><p class="tk-b">Trace des 4 personas (<span class="mono">QA GATE: PASS</span>), <span class="mono">docs/sprint-status.yaml</span> mis à jour, CI <span class="mono">pytest</span> + <span class="mono">ruff</span> verte.</p></div></div>
+<div class="tk-row"><p class="tk-n">6</p><div class="tk-text"><p class="tk-h">Merge validé et évolution visible en live sur GitHub Pages</p><p class="tk-b">En moins d'une minute après le merge, la fonctionnalité et sa nouvelle story apparaissent dans votre navigateur.</p></div></div>
+</div>
+<span class="pg">10 / 10</span>
+</section>
+</div></div><details class="notes"><summary>Notes orateur</summary><p>Une fois ces 6 coches validées, la personne dispose d'une réplique complète et fonctionnelle de la démo, prête à être présentée devant une équipe ou des clients en suivant BMAD_DEMO.md.</p></details></div>
+
+<script>(function(){var N='http://www.w3.org/2000/svg';
+document.querySelectorAll('x-connector').forEach(function(c){
+var s=getComputedStyle(c),w=parseFloat(s.borderTopWidth)||3,st=s.borderTopStyle,col=s.color,
+a=['x1','y1','x2','y2'].map(function(k){return c.getAttribute(k)}),abs=a.every(function(v){return v!==null}),
+W,H,p,h=c.getAttribute('head')||'end',hs=h==='both'||h==='start',he=h==='both'||h==='end';
+if(c.hasAttribute('head-start'))hs=c.getAttribute('head-start')!=='none';
+if(c.hasAttribute('head-end'))he=c.getAttribute('head-end')!=='none';
+c.style.border='0';
+if(abs){a=a.map(Number);W=1920;H=1080;
+c.style.cssText+=';position:absolute;left:0;top:0;width:1920px;height:1080px;margin:0;padding:0;pointer-events:none';
+var r=c.getAttribute('route'),x1=a[0],y1=a[1],x2=a[2],y2=a[3],m=(x1+x2)/2;
+p=r==='hv'?[[x1,y1],[x2,y1],[x2,y2]]:r==='vh'?[[x1,y1],[x1,y2],[x2,y2]]:r==='elbow'?[[x1,y1],[m,y1],[m,y2],[x2,y2]]:[[x1,y1],[x2,y2]];}
+else{var vert=c.offsetWidth<=w&&c.offsetHeight>w;W=Math.max(c.offsetWidth,w*5);H=Math.max(c.offsetHeight,w*5);
+c.style.width=W+'px';c.style.height=H+'px';c.style.flex='none';
+p=vert?[[W/2,0],[W/2,H]]:[[0,H/2],[W,H/2]];}
+var v=document.createElementNS(N,'svg');v.setAttribute('width',W);v.setAttribute('height',H);v.style.display='block';v.style.overflow='visible';
+function el(t,o){var e=document.createElementNS(N,t);for(var k in o)e.setAttribute(k,o[k]);v.appendChild(e)}
+var q=p.map(function(x){return x.slice()});
+function head(i,j){var T=p[i],F=p[j],d=Math.hypot(T[0]-F[0],T[1]-F[1]);if(!d)return;
+var ux=(T[0]-F[0])/d,uy=(T[1]-F[1])/d,L=Math.max(w*3.5,10),bx=T[0]-ux*L,by=T[1]-uy*L;
+q[i]=[T[0]-ux*L*.8,T[1]-uy*L*.8];
+el('polygon',{points:T+' '+(bx-uy*L*.55)+','+(by+ux*L*.55)+' '+(bx+uy*L*.55)+','+(by-ux*L*.55),fill:col})}
+if(he)head(p.length-1,p.length-2);if(hs)head(0,1);
+el('polyline',{points:q.join(' '),fill:'none',stroke:col,'stroke-width':w,'stroke-dasharray':st==='dashed'?w*3+' '+w*2:st==='dotted'?w+' '+w:'none'});
+c.appendChild(v)})})();(function(){function f(){var w=Math.min(document.documentElement.clientWidth-32,1920),k=w/1920;document.querySelectorAll('.sld-frame').forEach(function(e){e.style.width=w+'px';e.style.height=1080*k+'px';e.firstElementChild.style.transform='scale('+k+')'})}addEventListener('resize',f);f()})();</script></body></html>

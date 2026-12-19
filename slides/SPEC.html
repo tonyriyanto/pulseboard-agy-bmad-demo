@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:; script-src 'sha256-36AKUC+aIgZFq/hpzwGHzzlm1NhUo6IRTFyWPHQenwQ='"><meta name="viewport" content="width=device-width, initial-scale=1"><title>PulseBoard — Démo AGY Cloud Execution × BMAD v7.2.1 × GitHub</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap"><style>
+:where(*){margin:0;padding:0;box-sizing:border-box}
+body{background:#3a3f47;font-family:Arial,sans-serif;padding:16px}
+body>h1.doc{color:#fff;font:600 20px/1.4 Arial,sans-serif;margin:0 auto 16px;max-width:1920px}
+.sld-wrap{margin:0 auto 20px;max-width:1920px}
+.sld-frame{overflow:hidden;margin:0 auto;background:#fff}
+.sld-stage{width:1920px;height:1080px;transform-origin:0 0;counter-reset:page var(--n)}
+.sld-stage>section{width:1920px;height:1080px;position:relative;overflow:hidden}
+details.notes{color:#e8ebf0;font:14px/1.5 Arial,sans-serif;margin:6px auto 0;max-width:1200px}
+x-shape{display:inline-block;flex:none}
+x-shape[kind=arrow-right]{clip-path:polygon(0 30%,55% 30%,55% 0,100% 50%,55% 100%,55% 70%,0 70%)}
+x-shape[kind=arrow-down]{clip-path:polygon(30% 0,70% 0,70% 55%,100% 55%,50% 100%,0 55%,30% 55%)}
+x-shape[kind=arrow-left]{clip-path:polygon(100% 30%,45% 30%,45% 0,0 50%,45% 100%,45% 70%,100% 70%)}
+x-shape[kind=arrow-up]{clip-path:polygon(30% 100%,70% 100%,70% 45%,100% 45%,50% 0,0 45%,30% 45%)}
+x-shape[kind=ellipse]{border-radius:50%}
+:where(x-connector){display:inline-block;border:0 solid;border-width:3px;width:64px;height:0;color:#14213D}
+x-icon{display:inline-block}
+x-icon svg{width:100%;height:100%;display:block}
+@media print{body{background:#fff;padding:0}details.notes{display:none}.sld-wrap{break-after:page;margin:0}}
+</style><style>section { box-sizing:border-box; padding:108px 128px; background:#F7F5F0; color:#14213D; font-family:'Inter', Arial, sans-serif; font-size:28px; display:flex; flex-direction:column; }
+section.dark { background:#14213D; color:#F7F5F0; }
+section.cover { justify-content:center; padding:128px; }
+
+.eyebrow { font-size:24px; font-weight:600; letter-spacing:3px; color:#B4531A; }
+.dark .eyebrow { color:#F2A65A; }
+h1 { font-family:'Space Grotesk', Arial, sans-serif; font-size:84px; font-weight:700; line-height:1.06; margin-top:24px; }
+h2 { font-family:'Space Grotesk', Arial, sans-serif; font-size:54px; font-weight:700; line-height:1.1; margin-top:12px; }
+h3 { font-family:'Space Grotesk', Arial, sans-serif; font-size:30px; font-weight:700; line-height:1.15; }
+.lead { font-size:30px; line-height:1.35; color:#4A5568; margin-top:18px; }
+.dark .lead { color:#C9D3E3; }
+.lead-s { font-size:24px; line-height:1.35; color:#4A5568; }
+.body { font-size:23px; line-height:1.35; color:#4A5568; }
+.note { font-size:23px; line-height:1.35; color:#4A5568; margin-top:24px; }
+.mono { font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:0.9em; background:#E9E5DC; color:#14213D; padding:2px 8px; border-radius:6px; }
+.dark .mono { background:rgba(255,255,255,0.12); color:#F2A65A; }
+.gate .mono { background:rgba(255,255,255,0.14); color:#F2A65A; }
+
+/* cover */
+.cover-row { display:flex; flex-direction:row; align-items:center; gap:88px; }
+.cover-text { flex:1; display:flex; flex-direction:column; }
+.cover-num { display:flex; flex-direction:column; align-items:flex-start; width:440px; border-left:4px solid rgba(242,166,90,0.45); padding-left:48px; }
+.big-kpi { font-family:'Space Grotesk', Arial, sans-serif; font-size:196px; font-weight:700; line-height:1; color:#F2A65A; letter-spacing:-0.03em; }
+.big-kpi-label { font-size:30px; line-height:1.45; color:#C9D3E3; margin-top:18px; }
+.cover-pills { display:flex; flex-direction:row; flex-wrap:wrap; gap:14px; margin-top:40px; }
+.cover-pill { font-size:22px; font-weight:600; background:rgba(242,166,90,0.14); color:#F2A65A; border:2px solid rgba(242,166,90,0.45); padding:8px 20px; border-radius:999px; }
+
+/* concepts (sandbox & tokens) */
+.concepts { display:flex; flex-direction:row; align-items:stretch; gap:56px; margin-top:40px; flex:1; }
+.nest-output { width:870px; box-sizing:border-box; border:3px dashed #8A93A3; border-radius:20px; padding:24px; display:flex; flex-direction:column; gap:16px; justify-content:center; }
+.nest-deliv { background:#FFFDF8; border:4px solid #14213D; border-radius:16px; padding:24px; display:flex; flex-direction:column; gap:16px; }
+.nest-artif { background:#DCE8F0; border-radius:12px; padding:18px 22px; display:flex; flex-direction:column; gap:12px; }
+.nest-bb { background:#F8E0CC; border-radius:12px; padding:18px 22px; display:flex; flex-direction:column; gap:12px; }
+.nest-label { font-size:22px; font-weight:700; letter-spacing:1px; color:#14213D; }
+.chips { display:flex; flex-direction:row; flex-wrap:wrap; gap:12px; }
+.chip { font-size:21px; font-weight:600; background:#FFFDF8; color:#14213D; padding:7px 18px; border-radius:24px; border:2px solid #14213D; }
+.tpl-tag { font-size:22px; font-weight:700; background:#14213D; color:#F2A65A; padding:10px 20px; border-radius:10px; align-self:flex-start; }
+.defs { flex:1; display:flex; flex-direction:column; gap:24px; justify-content:center; }
+.def { display:flex; flex-direction:column; gap:6px; border-left:6px solid #2A6F97; padding-left:24px; }
+.def-key { border-left-color:#B4531A; background:#FFFDF8; padding:16px 20px 16px 24px; border-radius:0 12px 12px 0; }
+
+/* comparison & demo tables */
+.vf { width:100%; border-collapse:separate; border-spacing:0 8px; margin-top:28px; font-size:23px; color:#14213D; font-family:'Inter', Arial, sans-serif; }
+.vf th { font-family:'Space Grotesk', Arial, sans-serif; font-size:25px; font-weight:700; text-align:left; padding:14px 20px; background:#E3DED3; color:#14213D; }
+.vf th:first-child { border-radius:10px 0 0 10px; }
+.vf th:last-child { border-radius:0 10px 10px 0; }
+.vf th.hl { background:#14213D; color:#F2A65A; }
+.vf td { padding:16px 20px; background:#FFFDF8; vertical-align:top; line-height:1.35; border-top:1px solid #E3DED3; border-bottom:1px solid #E3DED3; }
+.vf td:first-child { font-weight:700; color:#14213D; border-left:1px solid #E3DED3; border-radius:10px 0 0 10px; }
+.vf td:last-child { border-right:1px solid #E3DED3; border-radius:0 10px 10px 0; }
+.vf td.hl { background:#F8E0CC; color:#14213D; font-weight:600; border-color:#E8BE9A; }
+
+/* cards & gate banner */
+.cards { display:flex; flex-direction:row; gap:24px; margin-top:36px; flex:1; }
+.card { flex:1; background:#FFFDF8; border-top:8px solid #2A6F97; border-radius:6px; padding:26px 24px 22px; display:flex; flex-direction:column; gap:14px; }
+.card.accent { border-top-color:#B4531A; }
+.card.navy { border-top-color:#14213D; }
+.card.violet { border-top-color:#6B4C9A; }
+.card-num { font-family:'Space Grotesk', Arial, sans-serif; font-size:52px; font-weight:700; line-height:1; color:#2A6F97; }
+.card.accent .card-num { color:#B4531A; }
+.card.navy .card-num { color:#14213D; }
+.card.violet .card-num { color:#6B4C9A; }
+.card-q { font-size:23px; line-height:1.35; color:#4A5568; }
+.card-by { font-size:22px; line-height:1.3; color:#14213D; border-top:2px solid #E3DED3; padding-top:14px; }
+.spacer { flex:1; }
+
+.gate { display:flex; flex-direction:row; align-items:center; gap:24px; background:#14213D; border-radius:12px; padding:22px 32px; margin-top:28px; }
+.gate-tag { font-size:22px; font-weight:700; letter-spacing:2px; background:#F2A65A; color:#14213D; padding:8px 18px; border-radius:8px; white-space:nowrap; }
+.gate-text { font-size:25px; line-height:1.35; color:#F7F5F0; flex:1; }
+
+/* families (5 repo pillars) */
+.fam-row { display:flex; flex-direction:row; gap:22px; margin-top:36px; flex:1; }
+.fam { flex:1; background:#FFFDF8; border-top:10px solid #2A6F97; border-radius:6px; padding:26px 22px; display:flex; flex-direction:column; gap:14px; }
+.fam-2 { border-top-color:#B4531A; }
+.fam-3 { border-top-color:#14213D; }
+.fam-4 { border-top-color:#6B4C9A; }
+.fam-5 { border-top-color:#8A93A3; }
+.fam-ph { font-size:21px; font-weight:600; color:#4A5568; }
+.fam-item { font-size:22px; line-height:1.35; color:#14213D; }
+.fam-n { color:#B4531A; font-weight:700; }
+
+/* flow (6-step loop) */
+.flow { display:flex; flex-direction:row; align-items:stretch; gap:14px; margin-top:38px; flex:1; }
+.step { flex:1; background:#FFFDF8; border:3px solid #14213D; border-radius:16px; padding:18px 16px; display:flex; flex-direction:column; gap:12px; }
+.step-f { background:#14213D; }
+.step-hi { border-color:#B4531A; background:#FFF8F1; }
+.step-ph { font-family:'Space Grotesk', Arial, sans-serif; font-size:62px; font-weight:700; line-height:1; color:#2A6F97; }
+.step-hi .step-ph { color:#B4531A; }
+.step-ph-inv { font-family:'Space Grotesk', Arial, sans-serif; font-size:62px; font-weight:700; line-height:1; color:#F2A65A; }
+.step-name { font-family:'Space Grotesk', Arial, sans-serif; font-size:24px; font-weight:700; color:#14213D; }
+.step-name-inv { font-family:'Space Grotesk', Arial, sans-serif; font-size:24px; font-weight:700; color:#F7F5F0; }
+.step-body-inv { font-size:22px; line-height:1.35; color:#C9D3E3; }
+.arrow { width:34px; height:18px; align-self:center; background:#14213D; flex-shrink:0; }
+.pill { font-size:20px; font-weight:700; line-height:1.25; padding:9px 12px; border-radius:10px; text-align:center; }
+.pill-v { background:#F8E0CC; color:#7A3510; }
+.pill-d { background:#DCE8F0; color:#1D4E6B; }
+.pill-b { background:#F2A65A; color:#14213D; }
+
+/* gates (BMAD 4 personas) */
+.rail { display:flex; flex-direction:row; gap:12px; margin-top:32px; }
+.rail-sub { display:flex; flex-direction:row; gap:12px; margin-top:8px; }
+.rail-g { flex:1; font-family:'Space Grotesk', Arial, sans-serif; font-size:25px; font-weight:700; text-align:center; background:#F2A65A; color:#14213D; padding:12px 8px; border-radius:8px; }
+.rail-h { flex:1; font-family:'Space Grotesk', Arial, sans-serif; font-size:25px; font-weight:700; text-align:center; background:#14213D; color:#F7F5F0; padding:12px 8px; border-radius:8px; }
+.rail-l { flex:1; font-size:21px; font-weight:700; text-align:center; color:#B4531A; }
+.rail-l-h { flex:1; font-size:21px; font-weight:700; text-align:center; color:#1D4E6B; }
+.gcards { display:flex; flex-direction:row; gap:18px; margin-top:24px; flex:1; }
+.gcard { flex:1; background:#FFFDF8; border-top:8px solid #F2A65A; border-radius:6px; padding:22px 20px; display:flex; flex-direction:column; gap:10px; }
+.gcard-h { flex:1; background:#FFFDF8; border-top:8px solid #2A6F97; border-radius:6px; padding:22px 20px; display:flex; flex-direction:column; gap:10px; }
+.gcard-k { font-size:20px; font-weight:700; letter-spacing:1px; color:#B4531A; }
+.gcard-k-h { font-size:20px; font-weight:700; letter-spacing:1px; color:#1D4E6B; }
+
+/* 2-column setup grid */
+.two-col { display:grid; grid-template-columns:1fr 72px 1fr; align-items:stretch; margin-top:32px; flex:1; }
+.col-panel { background:#FFFDF8; border:3px solid #14213D; border-radius:16px; padding:28px 30px; display:flex; flex-direction:column; gap:16px; }
+.col-panel.cloud { border-color:#B4531A; background:#FFF9F3; }
+.panel-badge { font-size:20px; font-weight:700; letter-spacing:1.5px; padding:6px 14px; border-radius:8px; align-self:flex-start; }
+.badge-gh { background:#DCE8F0; color:#1D4E6B; }
+.badge-agy { background:#F8E0CC; color:#7A3510; }
+.chk-list { list-style:none; display:flex; flex-direction:column; gap:12px; margin-top:4px; }
+.chk-list li { font-size:22px; line-height:1.35; color:#14213D; padding-left:28px; position:relative; }
+.chk-list li::before { content:"✓"; position:absolute; left:0; font-weight:700; color:#2A6F97; }
+.col-panel.cloud .chk-list li::before { content:"→"; color:#B4531A; }
+.ef-arrow { width:44px; height:22px; align-self:center; justify-self:center; background:#14213D; }
+
+/* takeaways */
+.tk { display:flex; flex-direction:column; gap:24px; margin-top:36px; }
+.tk-row { display:flex; flex-direction:row; gap:32px; align-items:flex-start; }
+.tk-n { font-family:'Space Grotesk', Arial, sans-serif; font-size:54px; font-weight:700; line-height:1; color:#F2A65A; width:60px; flex-shrink:0; }
+.tk-text { display:flex; flex-direction:column; gap:4px; flex:1; }
+.tk-h { font-family:'Space Grotesk', Arial, sans-serif; font-size:30px; font-weight:700; color:#F7F5F0; }
+.tk-b { font-size:25px; line-height:1.35; color:#C9D3E3; }
+
+/* slide page number */
+.pg { position:absolute; right:56px; bottom:36px; font-family:'Space Grotesk', Arial, sans-serif; font-size:20px; font-weight:600; color:#8A93A3; }
+.dark .pg { color:rgba(201,211,227,0.55); }
+</style></head><body><h1 class="doc">PulseBoard — Démo AGY Cloud Execution × BMAD-METHOD v7.2.1 × GitHub</h1>
+
+<!-- SLIDE 1 : COVER -->
+<div class="sld-wrap"><div class="sld-frame"><div class="sld-stage" style="--n:1"><section id="cover" class="dark cover">
+<div class="cover-row">
+<div class="cover-text">
+<p class="eyebrow">GOOGLE ANTIGRAVITY CLOUD · BMAD-METHOD V7.2.1 · GITHUB</p>
+<h1>Développement autonome sur sandbox AGY Cloud</h1>
+<p class="lead">Un projet Python (<b>PulseBoard</b>) piloté par le framework <b>BMAD-METHOD</b>, exécuté chaque heure dans le <b>sandbox managé Antigravity</b> — avec les <b>jetons inclus dans l'abonnement AGY</b>.</p>
+<div class="cover-pills">
+<span class="cover-pill">Sandbox AGY isolé</span>
+<span class="cover-pill">Jetons inclus dans l'abonnement</span>
+<span class="cover-pill">Cron horaire 0 * * * *</span>
+<span class="cover-pill">26 skills BMAD v7.2.1</span>
+</div>
+</div>
+<div class="cover-num">
+<p class="big-kpi">0 €</p>
+<p class="big-kpi-label">de clé API externe<br>d'infra serveur à gérer<br>de PC local allumé</p>
+</div>
+</div>
+<span class="pg">01 / 10</span>
+</section>
+</div></div><details class="notes"><summary>Notes orateur</summary><p>Ouverture (30 s) : l'objectif de cette démo est de montrer qu'une simple demande métier posée dans une Issue GitHub déclenche un cycle complet d'ingénierie logicielle (spécification, architecture, code Python, tests, code review, Pull Request et déploiement live), le tout exécuté dans le sandbox cloud Google Antigravity avec les jetons déjà inclus dans l'abonnement AGY.</p></details></div>
+
+<!-- SLIDE 2 : SANDBOX AGY & JETONS INCLUS -->
+<div class="sld-wrap"><div class="sld-frame"><div class="sld-stage" style="--n:2"><section id="sandbox-tokens">
+<p class="eyebrow">EXÉCUTION CLOUD MANAGÉE · MODÈLE ANTIGRAVITY</p>
+<h2>Tout tourne sur le sandbox AGY, avec vos jetons d'abonnement</h2>
+<div class="concepts">
+<div class="nest-output">
+<p class="nest-label">ABONNEMENT GOOGLE ANTIGRAVITY · AI Pro · AI Ultra · Workspace / Team</p>
+<div class="nest-deliv">
+<p class="tpl-tag">JETONS &amp; QUOTA INCLUS · ZÉRO FACTURE API SÉPARÉE</p>
+<div class="nest-artif">
+<p class="nest-label">SANDBOX CLOUD AGY · Google-managed, isolé &amp; éphémère</p>
+<div class="chips"><p class="chip">Worktree Git isolé</p><p class="chip">Contexte vierge</p><p class="chip">Python + pytest + ruff</p></div>
+</div>
+<div class="nest-bb">
+<p class="nest-label">AUTOMATION HORAIRE (0 * * * *) × CONNECTEUR GITHUB OAUTH</p>
+<div class="chips"><p class="chip">Lecture Issues</p><p class="chip">Push branche feat/</p><p class="chip">Ouverture PR</p></div>
+</div>
+</div>
+</div>
+<div class="defs">
+<div class="def def-key"><h3>Jetons compris dans l'abonnement AGY</h3><p class="lead-s">Les <b>Remote Agents</b> et <b>Scheduled Automations</b> consomment directement le quota de votre abonnement Antigravity — <b>aucune clé <span class="mono">GEMINI_API_KEY</span></b> ni refacturation token externe.</p></div>
+<div class="def"><h3>Sandbox cloud sans serveur</h3><p class="lead-s">Google provisionne un environnement Linux isolé à chaque cycle horaire : zéro VM GCP, zéro conteneur, zéro runner self-hosted à maintenir.</p></div>
+<div class="def"><h3>Autonomie réelle hors poste local</h3><p class="lead-s">Votre ordinateur peut être fermé ou éteint : l'agent exécute ses tests et livre sa Pull Request depuis Gemini Cloud 24/7.</p></div>
+</div>
+</div>
+<span class="pg">02 / 10</span>
+</section>
+</div></div><details class="notes"><summary>Notes orateur</summary><p>Insister sur ce point clé : beaucoup d'équipes hésitent à automatiser des agents IA à cause du coût imprévisible des API au token et de la complexité des runners CI. Avec Google Antigravity Remote Agents + Automations, l'exécution tourne dans un sandbox managé par Google en consommant directement les jetons inclus dans l'abonnement AGY.</p></details></div>
+
+<!-- SLIDE 3 : COMPARATIF DES MODÈLES D'EXÉCUTION -->
+<div class="sld-wrap"><div class="sld-frame"><div class="sld-stage" style="--n:3"><section id="comparison">
+<p class="eyebrow">POURQUOI CE CHOIX D'ARCHITECTURE</p>
+<h2>Local vs Runner CI + API externe vs Sandbox AGY Cloud</h2>
+<table class="vf">
+<tr><th style="width:20%">Critère</th><th style="width:25%">Exécution locale (CLI / IDE)</th><th style="width:26%">CI + API LLM externe</th><th class="hl" style="width:29%">Sandbox AGY Cloud (Démo)</th></tr>
+<tr><td>Facturation &amp; Jetons</td><td>Inclus dans l'abonnement local</td><td>Clé API facturée au token (hors abonnement)</td><td class="hl">Jetons inclus dans l'abonnement AGY</td></tr>
+<tr><td>Infrastructure</td><td>Poste développeur allumé requis</td><td>Runner CI + scripts orchestrateurs à maintenir</td><td class="hl">Sandbox cloud Google managé, clé en main</td></tr>
+<tr><td>Planification horaire</td><td>S'arrête dès mise en veille du PC</td><td>Cron CI + gestion manuelle des retries/tokens</td><td class="hl">Automation native (<span class="mono">0 * * * *</span>) 24/7</td></tr>
+<tr><td>Sécurité &amp; Secrets</td><td>Accès direct au poste local</td><td>Secrets API + PAT GitHub à stocker &amp; rotater</td><td class="hl">Sandbox isolé + OAuth GitHub natif</td></tr>
+<tr><td>Méthode &amp; Contexte</td><td>Historique de chat volatil</td><td>Prompt statique sans cadre méthodologique</td><td class="hl">Skills officiels BMAD v7.2.1 dans Git</td></tr>
+</table>
+<div class="gate"><p class="gate-tag">AVANTAGE CLÉ</p><p class="gate-text">Vous combinez <b>coût maîtrisé</b> (jetons inclus dans l'abonnement AGY), <b>zéro ops</b> (sandbox managé) et <b>rigueur d'ingénierie</b> (BMAD + Pull Request + CI).</p></div>
+<span class="pg">03 / 10</span>
+</section>
+</div></div><details class="notes"><summary>Notes orateur</summary><p>Ce tableau répond immédiatement aux questions FinOps et DevSecOps : pas de dérive de facture API, pas de clé secrète GEMINI_API_KEY à gérer dans GitHub Secrets, et une isolation complète de chaque exécution dans un sandbox éphémère.</p></details></div>
+
+<!-- SLIDE 4 : LE PROJET PULSEBOARD -->
+<div class="sld-wrap"><div class="sld-frame"><div class="sld-stage" style="--n:4"><section id="pulseboard">
+<p class="eyebrow">LE PROJET DÉMO · PYTHON SIMPLE &amp; VISUEL</p>
+<h2>PulseBoard : un tableau de bord KPI auto-évolutif</h2>
+<p class="lead">Un générateur statique Python minimaliste (<span class="mono">Jinja2</span> + <span class="mono">PyYAML</span>) qui compile <span class="mono">dist/index.html</span> et publie automatiquement sur GitHub Pages : chaque modification GitHub est visible en 1 clic.</p>
+<div class="cards">
+<div class="card"><p class="card-num">01</p><h3>Données YAML</h3><p class="card-q">Les indicateurs (disponibilité, déploiements, MTTR, bugs, annonces) vivent dans <span class="mono">data/metrics.yaml</span>.</p><div class="spacer"></div><p class="card-by"><b>Zéro base de données</b> · versionné dans Git</p></div>
+<div class="card accent"><p class="card-num">02</p><h3>Moteur Python</h3><p class="card-q">4 modules typés (<span class="mono">models</span>, <span class="mono">loader</span>, <span class="mono">evaluator</span>, <span class="mono">renderer</span>) et une CLI <span class="mono">python -m pulseboard build</span>.</p><div class="spacer"></div><p class="card-by"><b>Python 3.11+</b> · 100 % testable via <span class="mono">pytest</span></p></div>
+<div class="card navy"><p class="card-num">03</p><h3>Hébergement gratuit</h3><p class="card-q">HTML autonome (zéro CDN bloquant) déployé automatiquement sur <b>GitHub Pages</b> à chaque merge sur <span class="mono">main</span>.</p><div class="spacer"></div><p class="card-by"><b>Preuve visuelle</b> en &lt; 40 s après merge</p></div>
+<div class="card violet"><p class="card-num">04</p><h3>Traçabilité BMAD</h3><p class="card-q">Le bas du dashboard lit <span class="mono">docs/stories/*.md</span> et affiche automatiquement la liste <i>« Livré par AGY × BMAD »</i>.</p><div class="spacer"></div><p class="card-by"><b>Historique vivant</b> visible par le public</p></div>
+</div>
+<div class="gate"><p class="gate-tag">LIVE DEMO</p><p class="gate-text">Site live : <b>tonyriyanto.github.io/pulseboard-agy-bmad-demo</b> · Code source : <b>github.com/tonyriyanto/pulseboard-agy-bmad-demo</b></p></div>
+<span class="pg">04 / 10</span>
+</section>
+</div></div><details class="notes"><summary>Notes orateur</summary><p>Pourquoi PulseBoard ? Parce qu'en démo il faut un projet immédiatement compréhensible par des décideurs comme par des développeurs. Pas de serveur à démarrer, pas de base de données : on rafraîchit simplement la page GitHub Pages et le nouveau composant (score de santé, bandeau d'annonce, mode sombre) apparaît.</p></details></div>
+
+<!-- SLIDE 5 : ARCHITECTURE DU DÉPÔT & BMAD V7.2.1 -->
+<div class="sld-wrap"><div class="sld-frame"><div class="sld-stage" style="--n:5"><section id="repo-arch">
+<p class="eyebrow">ARCHITECTURE DU DÉPÔT · SOURCE DE VÉRITÉ UNIQUE</p>
+<h2>Cinq piliers versionnés dans Git, chargés nativement par AGY</h2>
+<div class="fam-row">
+<div class="fam">
+<h3>BMAD v7.2.1</h3>
+<p class="fam-ph">.agents/ &amp; _bmad/</p>
+<p class="fam-item"><b class="fam-n">26</b> skills officiels Antigravity</p>
+<p class="fam-item"><b class="fam-n">PM/PO</b> <span class="mono">bmad-agent-pm</span></p>
+<p class="fam-item"><b class="fam-n">Archi</b> <span class="mono">bmad-agent-architect</span></p>
+<p class="fam-item"><b class="fam-n">Dev</b> <span class="mono">bmad-build-auto</span></p>
+<p class="fam-item"><b class="fam-n">QA</b> <span class="mono">bmad-code-review</span></p>
+<p class="fam-item"><b class="fam-n">Cfg</b> <span class="mono">_bmad/config.toml</span> + <span class="mono">AGENTS.md</span></p>
+</div>
+<div class="fam fam-2">
+<h3>Artefacts</h3>
+<p class="fam-ph">docs/</p>
+<p class="fam-item"><b class="fam-n">PRD</b> <span class="mono">docs/prd.md</span> (vision &amp; exigences)</p>
+<p class="fam-item"><b class="fam-n">Archi</b> <span class="mono">docs/architecture.md</span></p>
+<p class="fam-item"><b class="fam-n">Sprint</b> <span class="mono">docs/sprint-status.yaml</span></p>
+<p class="fam-item"><b class="fam-n">Stories</b> <span class="mono">docs/stories/story-NNN.md</span></p>
+</div>
+<div class="fam fam-3">
+<h3>Code Python</h3>
+<p class="fam-ph">src/ · templates/ · data/</p>
+<p class="fam-item"><b class="fam-n">Modèles</b> <span class="mono">models.py</span> (dataclasses)</p>
+<p class="fam-item"><b class="fam-n">YAML</b> <span class="mono">loader.py</span> + <span class="mono">metrics.yaml</span></p>
+<p class="fam-item"><b class="fam-n">Métier</b> <span class="mono">evaluator.py</span></p>
+<p class="fam-item"><b class="fam-n">Rendu</b> <span class="mono">renderer.py</span> + <span class="mono">index.html.j2</span></p>
+<p class="fam-item"><b class="fam-n">CLI</b> <span class="mono">cli.py</span> &amp; <span class="mono">__main__.py</span></p>
+</div>
+<div class="fam fam-4">
+<h3>Qualité</h3>
+<p class="fam-ph">tests/ &amp; pyproject.toml</p>
+<p class="fam-item"><b class="fam-n">Tests</b> <span class="mono">test_loader.py</span></p>
+<p class="fam-item"><b class="fam-n">Métier</b> <span class="mono">test_evaluator.py</span></p>
+<p class="fam-item"><b class="fam-n">HTML</b> <span class="mono">test_renderer.py</span></p>
+<p class="fam-item"><b class="fam-n">Lint</b> <span class="mono">ruff check .</span> (scripts BMad exclus)</p>
+</div>
+<div class="fam fam-5">
+<h3>GitHub CI/CD</h3>
+<p class="fam-ph">.github/</p>
+<p class="fam-item"><b class="fam-n">CI</b> <span class="mono">ci.yml</span> (ruff + pytest + build)</p>
+<p class="fam-item"><b class="fam-n">CD</b> <span class="mono">pages.yml</span> (GitHub Pages)</p>
+<p class="fam-item"><b class="fam-n">Issue</b> <span class="mono">bmad-story.md</span></p>
+<p class="fam-item"><b class="fam-n">Règle</b> <span class="mono">main</span> protégée par PR + CI</p>
+</div>
+</div>
+<p class="note"><b>Compatible sandbox hors ligne :</b> les skills BMAD v7.2.1 sont installés en mode <span class="mono">--copy</span> dans Git et le sandbox AGY utilise les paquets Python système (<span class="mono">jinja2</span>, <span class="mono">yaml</span>) sans dépendre de PyPI ni npm au runtime.</p>
+<span class="pg">05 / 10</span>
+</section>
+</div></div><details class="notes"><summary>Notes orateur</summary><p>Point technique important découvert lors de nos tests réels : la VM du sandbox AGY Cloud tourne hors ligne (sans accès PyPI). Comme les skills BMAD v7.2.1 sont copiés dans .agents/skills/ et que jinja2/yaml sont préinstallés dans le Python système, tout s'exécute sans aucune erreur réseau.</p></details></div>
+
+<!-- SLIDE 6 : LA BOUCLE AUTONOME HORAIRE -->
+<div class="sld-wrap"><div class="sld-frame"><div class="sld-stage" style="--n:6"><section id="loop">
+<p class="eyebrow">LA BOUCLE AUTONOME · CRON 0 * * * *</p>
+<h2>De l'Issue GitHub à la production, chaque heure dans le sandbox AGY</h2>
+<p class="lead">Zéro intervention locale : une simple Issue étiquetée <span class="mono">agy-ready</span> déclenche toute la chaîne d'ingénierie dans le cloud Gemini.</p>
+<div class="flow">
+<div class="step"><p class="step-ph">1</p><p class="step-name">Issue GitHub</p><p class="body">L'humain décrit le besoin métier et pose le label <span class="mono">agy-ready</span>.</p><div class="spacer"></div><p class="pill pill-d">Zéro code local</p></div>
+<x-shape kind="arrow-right" class="arrow"></x-shape>
+<div class="step step-hi"><p class="step-ph">2</p><p class="step-name">Sandbox AGY</p><p class="body">Cron horaire : VM isolée, contexte frais. Si backlog vide → sortie propre.</p><div class="spacer"></div><p class="pill pill-v">Jetons abo AGY</p></div>
+<x-shape kind="arrow-right" class="arrow"></x-shape>
+<div class="step"><p class="step-ph">3</p><p class="step-name">4 Phases BMAD</p><p class="body">PM/PO → Architect → Dev → Code Review sur branche <span class="mono">feat/</span>.</p><div class="spacer"></div><p class="pill pill-d">Skills v7.2.1</p></div>
+<x-shape kind="arrow-right" class="arrow"></x-shape>
+<div class="step"><p class="step-ph">4</p><p class="step-name">Tests &amp; QA</p><p class="body">Exécution <span class="mono">pytest</span>, <span class="mono">ruff</span> et <span class="mono">pulseboard build</span> dans le sandbox.</p><div class="spacer"></div><p class="pill pill-v">QA GATE: PASS</p></div>
+<x-shape kind="arrow-right" class="arrow"></x-shape>
+<div class="step"><p class="step-ph">5</p><p class="step-name">Pull Request</p><p class="body">PR créée (<span class="mono">Closes #N</span>), CI verte, label → <span class="mono">agy-pr-opened</span>.</p><div class="spacer"></div><p class="pill pill-d">main protégée</p></div>
+<x-shape kind="arrow-right" class="arrow"></x-shape>
+<div class="step step-f"><p class="step-ph-inv">6</p><p class="step-name-inv">Merge &amp; Live</p><p class="step-body-inv">Revue humaine, merge sur <span class="mono">main</span>, déploiement GitHub Pages auto.</p><div class="spacer"></div><p class="pill pill-b">En ligne &lt; 40 s</p></div>
+</div>
+<p class="note"><b>Garde-fous intégrés :</b> 1 seule Issue traitée par heure (PR atomique) · Idempotence totale · Si l'Issue est trop floue, l'agent pose ses questions et bascule le label sur <span class="mono">agy-blocked</span> au lieu d'halluciner.</p>
+<span class="pg">06 / 10</span>
+</section>
+</div></div><details class="notes"><summary>Notes orateur</summary><p>Décrire le flux de gauche à droite. Insister sur l'étape 2 (sandbox AGY avec jetons inclus + sortie propre si aucune Issue) et sur l'étape 6 (l'humain garde toujours la main sur le bouton Merge).</p></details></div>
+
+<!-- SLIDE 7 : LES 4 PERSONAS & QUALITY GATES BMAD -->
+<div class="sld-wrap"><div class="sld-frame"><div class="sld-stage" style="--n:7"><section id="bmad-gates">
+<p class="eyebrow">BMAD-METHOD V7.2.1 · TRAÇABILITÉ &amp; GOUVERNANCE</p>
+<h2>Quatre personas officiels, quatre Quality Gates visibles</h2>
+<div class="rail">
+<p class="rail-g">1 · PM / PO</p><p class="rail-g">2 · Architect</p><p class="rail-g">3 · Dev</p><p class="rail-g">4 · Code Review</p><p class="rail-h">5 · Merge Humain</p>
+</div>
+<div class="rail-sub">
+<p class="rail-l">Gate Spec</p><p class="rail-l">Gate Design</p><p class="rail-l">Gate Code + Tests</p><p class="rail-l">QA GATE: PASS</p><p class="rail-l-h">CI + Approbation</p>
+</div>
+<div class="gcards">
+<div class="gcard"><p class="gcard-k">JOHN &amp; SOFIA</p><h3>Spécifier</h3><p class="body">Lit <span class="mono">prd.md</span>, formalise User Story &amp; critères AC1..ACn, inscrit la story dans <span class="mono">sprint-status.yaml</span>.</p><div class="spacer"></div><p class="card-by"><span class="mono">bmad-agent-pm</span> / <span class="mono">po</span></p></div>
+<div class="gcard"><p class="gcard-k">WINSTON</p><h3>Concevoir</h3><p class="body">Vérifie les invariants de <span class="mono">architecture.md</span>, liste fichiers impactés, risques et cas limites.</p><div class="spacer"></div><p class="card-by"><span class="mono">bmad-agent-architect</span></p></div>
+<div class="gcard"><p class="gcard-k">AMELIA</p><h3>Implémenter</h3><p class="body">Développe Python + Jinja2 proprement et relie chaque critère AC à un test <span class="mono">pytest</span> dédié.</p><div class="spacer"></div><p class="card-by"><span class="mono">bmad-agent-dev</span> / <span class="mono">build-auto</span></p></div>
+<div class="gcard"><p class="gcard-k">ADVERSARIAL QA</p><h3>Auditer</h3><p class="body">Revue critique du diff (cas limites, sécurité, régressions), <span class="mono">ruff</span> + <span class="mono">pytest</span> + build, verdict <b>PASS</b>.</p><div class="spacer"></div><p class="card-by"><span class="mono">bmad-code-review</span></p></div>
+<div class="gcard-h"><p class="gcard-k-h">GOUVERNANCE</p><h3>Livrer</h3><p class="body">Tableau des 4 Gates dans la PR + check GitHub Actions <span class="mono">test-and-build</span> vert avant merge.</p><div class="spacer"></div><p class="card-by">Protection branche <span class="mono">main</span></p></div>
+</div>
+<span class="pg">07 / 10</span>
+</section>
+</div></div><details class="notes"><summary>Notes orateur</summary><p>C'est la grande différence entre le "vibe coding" et BMAD-METHOD v7.2.1 : la trace cloud, la story markdown, le sprint-status.yaml et la Pull Request conservent explicitement la signature et le contrôle qualité de chaque persona.</p></details></div>
+
+<!-- SLIDE 8 : PRÉREQUIS GITHUB & CONFIGURATION AGY CLOUD -->
+<div class="sld-wrap"><div class="sld-frame"><div class="sld-stage" style="--n:8"><section id="setup">
+<p class="eyebrow">MISE EN PLACE · PRÉREQUIS OPÉRATIONNELS</p>
+<h2>GitHub configuré via CLI, Antigravity Cloud activé en 1 minute</h2>
+<div class="two-col">
+<div class="col-panel">
+<span class="panel-badge badge-gh">CÔTÉ GITHUB · AUTOMATISÉ (gh CLI)</span>
+<h3>Prérequis dépôt &amp; gouvernance</h3>
+<ul class="chk-list">
+<li>Dépôt public <span class="mono">tonyriyanto/pulseboard-agy-bmad-demo</span></li>
+<li><b>GitHub Pages</b> activé en mode <span class="mono">GitHub Actions</span> (HTTPS forcé)</li>
+<li><b>Workflow permissions</b> en <span class="mono">Read &amp; Write</span></li>
+<li>5 labels : <span class="mono">agy-ready</span>, <span class="mono">agy-pr-opened</span>, <span class="mono">agy-blocked</span>, <span class="mono">bmad-story</span>, <span class="mono">demo</span></li>
+<li>Protection de <span class="mono">main</span> : PR obligatoire + check CI <span class="mono">test-and-build</span></li>
+</ul>
+</div>
+<x-shape kind="arrow-right" class="ef-arrow"></x-shape>
+<div class="col-panel cloud">
+<span class="panel-badge badge-agy">CÔTÉ ANTIGRAVITY CLOUD · ACTION MANUELLE</span>
+<h3>Connexion OAuth &amp; Automation horaire</h3>
+<ul class="chk-list">
+<li>Compte éligible <b>Antigravity Remote Agents</b> (AI Pro / Ultra / Workspace — <b>jetons inclus</b>)</li>
+<li>Créer le projet sur <b>antigravity.google.com</b> → <span class="mono">Add Resource → GitHub</span> (OAuth interactif)</li>
+<li>Créer l'Automation <span class="mono">PulseBoard Hourly BMAD Worker</span> en cron <b><span class="mono">0 * * * *</span></b> (<span class="mono">Europe/Paris</span>)</li>
+<li>Coller le prompt autonome 4 phases BMAD v7.2.1 (<span class="mono">SPEC.md</span> §5)</li>
+<li>Valider par un test <b>Run now</b> puis basculer sur <b>Active</b></li>
+</ul>
+</div>
+</div>
+<div class="gate"><p class="gate-tag">POURQUOI MANUEL ?</p><p class="gate-text">L'association GitHub OAuth et l'activation d'une <b>Scheduled Automation</b> sur le sandbox cloud exigent une validation humaine explicite (documenté dans <span class="mono">DEPLOY.md</span>).</p></div>
+<span class="pg">08 / 10</span>
+</section>
+</div></div><details class="notes"><summary>Notes orateur</summary><p>Tout le socle GitHub est reproductible et tracé dans DEPLOY.md. Seule la connexion OAuth + activation de l'Automation sur antigravity.google.com reste volontairement manuelle pour des raisons de sécurité.</p></details></div>
+
+<!-- SLIDE 9 : SCÉNARIO DE DÉMO LIVE -->
+<div class="sld-wrap"><div class="sld-frame"><div class="sld-stage" style="--n:9"><section id="demo-plan">
+<p class="eyebrow">CONDUCTEUR DE DÉMONSTRATION · 15 À 20 MINUTES</p>
+<h2>Cinq actes pour prouver la boucle en direct</h2>
+<table class="vf">
+<tr><th style="width:16%">Acte</th><th style="width:22%">Moment clé</th><th style="width:42%">Ce que l'on montre à l'écran</th><th class="hl" style="width:20%">Preuve visible</th></tr>
+<tr><td>Acte 1 · 3 min</td><td>Socle &amp; BMAD</td><td>PulseBoard live (GitHub Pages), <span class="mono">docs/prd.md</span>, <span class="mono">sprint-status.yaml</span> et les 26 skills <span class="mono">.agents/skills/</span>.</td><td class="hl">Méthode versionnée</td></tr>
+<tr><td>Acte 2 · 3 min</td><td>Sandbox AGY Cloud</td><td>Console <b>antigravity.google.com</b> : cron <span class="mono">0 * * * *</span>, historique de runs cloud et PR pré-démo #2 déjà livrée.</td><td class="hl">Autonomie horaire</td></tr>
+<tr><td>Acte 3 · 2 min</td><td>Demande GitHub</td><td>Création d'une Issue en direct (ex. <i>Mode sombre</i>) avec le label vert <span class="mono">agy-ready</span> — zéro IDE ouvert.</td><td class="hl">Pilotage GitHub</td></tr>
+<tr><td>Acte 4 · 5 min</td><td>Cycle 4 phases BMAD</td><td>Déclenchement (heure pile ou <b>Run now</b>) : suivi live de John/Sofia → Winston → Amelia → QA Gate dans le sandbox AGY.</td><td class="hl">Trace BMAD + pytest</td></tr>
+<tr><td>Acte 5 · 3 min</td><td>Merge &amp; Live</td><td>Revue du diff et des 4 Gates sur la PR, CI verte, clic sur <b>Merge</b> → rafraîchissement GitHub Pages.</td><td class="hl">Effet immédiat live</td></tr>
+</table>
+<div class="gate"><p class="gate-tag">DÉJÀ VALIDÉ</p><p class="gate-text">Premier cycle réel réussi : <b>Issue #1 → PR #2</b> (<span class="mono">STORY-002</span> Score de santé <b>90/100</b>, 12 tests <span class="mono">pytest</span> verts, déployé sur GitHub Pages) · <b>Issue #3</b> prête pour valider la trace BMAD v7.2.1.</p></div>
+<span class="pg">09 / 10</span>
+</section>
+</div></div><details class="notes"><summary>Notes orateur</summary><p>Astuce de timing : ne jamais faire attendre la salle 45 minutes. On montre l'historique réel du cron horaire (Acte 2) pour prouver la planification, puis on utilise Run now (ou on cale l'Acte 3 à H-2 min) pour voir le sandbox AGY travailler en direct.</p></details></div>
+
+<!-- SLIDE 10 : SYNTHÈSE / KEY TAKEAWAYS -->
+<div class="sld-wrap"><div class="sld-frame"><div class="sld-stage" style="--n:10"><section id="takeaways" class="dark">
+<p class="eyebrow">SYNTHÈSE · CE QU'IL FAUT RETENIR</p>
+<h2>Cinq raisons d'adopter AGY Cloud × BMAD × GitHub</h2>
+<div class="tk">
+<div class="tk-row"><p class="tk-n">1</p><div class="tk-text"><p class="tk-h">Sandbox AGY Cloud avec jetons inclus dans l'abonnement</p><p class="tk-b">Exécution managée par Google sans VM à opérer et sans facture API token externe : votre abonnement Antigravity couvre les cycles autonomes.</p></div></div>
+<div class="tk-row"><p class="tk-n">2</p><div class="tk-text"><p class="tk-h">Exécution horaire 24/7 indépendante du poste local</p><p class="tk-b">L'Automation <span class="mono">0 * * * *</span> traite les Issues <span class="mono">agy-ready</span> même PC éteint, dans un contexte vierge et isolé, sans bruit si le backlog est vide.</p></div></div>
+<div class="tk-row"><p class="tk-n">3</p><div class="tk-text"><p class="tk-h">Ingénierie BMAD-METHOD v7.2.1 officielle et traçable</p><p class="tk-b">26 skills natifs dans <span class="mono">.agents/skills/</span>, 4 personas (PM/PO, Architect, Dev, Code Review), <span class="mono">sprint-status.yaml</span> et revue adversariale <span class="mono">QA GATE: PASS</span>.</p></div></div>
+<div class="tk-row"><p class="tk-n">4</p><div class="tk-text"><p class="tk-h">Gouvernance GitHub prête pour l'entreprise</p><p class="tk-b">Branche dédiée, protection de <span class="mono">main</span>, CI <span class="mono">ruff</span> + <span class="mono">pytest</span> bloquante et validation humaine obligatoire avant toute mise en production.</p></div></div>
+<div class="tk-row"><p class="tk-n">5</p><div class="tk-text"><p class="tk-h">Démonstration simple, visuelle et transposable</p><p class="tk-b">PulseBoard prouve la boucle complète en &lt; 15 min sur GitHub Pages ; le même pattern s'applique à des microservices, Cloud Run, GKE ou Jira.</p></div></div>
+</div>
+<span class="pg">10 / 10</span>
+</section>
+</div></div><details class="notes"><summary>Notes orateur</summary><p>Conclusion : ouvrir sur les cas d'usage entreprise (maintenance de microservices, traitement nocturne de bugs mineurs, enrichissement de suites de tests, documentation continue) toujours sous contrôle Pull Request + CI + jetons inclus dans les licences équipes Antigravity.</p></details></div>
+
+<script>(function(){var N='http://www.w3.org/2000/svg';
+document.querySelectorAll('x-connector').forEach(function(c){
+var s=getComputedStyle(c),w=parseFloat(s.borderTopWidth)||3,st=s.borderTopStyle,col=s.color,
+a=['x1','y1','x2','y2'].map(function(k){return c.getAttribute(k)}),abs=a.every(function(v){return v!==null}),
+W,H,p,h=c.getAttribute('head')||'end',hs=h==='both'||h==='start',he=h==='both'||h==='end';
+if(c.hasAttribute('head-start'))hs=c.getAttribute('head-start')!=='none';
+if(c.hasAttribute('head-end'))he=c.getAttribute('head-end')!=='none';
+c.style.border='0';
+if(abs){a=a.map(Number);W=1920;H=1080;
+c.style.cssText+=';position:absolute;left:0;top:0;width:1920px;height:1080px;margin:0;padding:0;pointer-events:none';
+var r=c.getAttribute('route'),x1=a[0],y1=a[1],x2=a[2],y2=a[3],m=(x1+x2)/2;
+p=r==='hv'?[[x1,y1],[x2,y1],[x2,y2]]:r==='vh'?[[x1,y1],[x1,y2],[x2,y2]]:r==='elbow'?[[x1,y1],[m,y1],[m,y2],[x2,y2]]:[[x1,y1],[x2,y2]];}
+else{var vert=c.offsetWidth<=w&&c.offsetHeight>w;W=Math.max(c.offsetWidth,w*5);H=Math.max(c.offsetHeight,w*5);
+c.style.width=W+'px';c.style.height=H+'px';c.style.flex='none';
+p=vert?[[W/2,0],[W/2,H]]:[[0,H/2],[W,H/2]];}
+var v=document.createElementNS(N,'svg');v.setAttribute('width',W);v.setAttribute('height',H);v.style.display='block';v.style.overflow='visible';
+function el(t,o){var e=document.createElementNS(N,t);for(var k in o)e.setAttribute(k,o[k]);v.appendChild(e)}
+var q=p.map(function(x){return x.slice()});
+function head(i,j){var T=p[i],F=p[j],d=Math.hypot(T[0]-F[0],T[1]-F[1]);if(!d)return;
+var ux=(T[0]-F[0])/d,uy=(T[1]-F[1])/d,L=Math.max(w*3.5,10),bx=T[0]-ux*L,by=T[1]-uy*L;
+q[i]=[T[0]-ux*L*.8,T[1]-uy*L*.8];
+el('polygon',{points:T+' '+(bx-uy*L*.55)+','+(by+ux*L*.55)+' '+(bx+uy*L*.55)+','+(by-ux*L*.55),fill:col})}
+if(he)head(p.length-1,p.length-2);if(hs)head(0,1);
+el('polyline',{points:q.join(' '),fill:'none',stroke:col,'stroke-width':w,'stroke-dasharray':st==='dashed'?w*3+' '+w*2:st==='dotted'?w+' '+w:'none'});
+c.appendChild(v)})})();(function(){function f(){var w=Math.min(document.documentElement.clientWidth-32,1920),k=w/1920;document.querySelectorAll('.sld-frame').forEach(function(e){e.style.width=w+'px';e.style.height=1080*k+'px';e.firstElementChild.style.transform='scale('+k+')'})}addEventListener('resize',f);f()})();</script></body></html>

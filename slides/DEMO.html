@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:; script-src 'sha256-36AKUC+aIgZFq/hpzwGHzzlm1NhUo6IRTFyWPHQenwQ='"><meta name="viewport" content="width=device-width, initial-scale=1"><title>PulseBoard — Conducteur de Démo Live, Logs Réels BMAD v7.2.1 &amp; 3 Nouveaux Cas</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap"><style>
+:where(*){margin:0;padding:0;box-sizing:border-box}
+body{background:#3a3f47;font-family:Arial,sans-serif;padding:16px}
+body>h1.doc{color:#fff;font:600 20px/1.4 Arial,sans-serif;margin:0 auto 16px;max-width:1920px}
+.sld-wrap{margin:0 auto 20px;max-width:1920px}
+.sld-frame{overflow:hidden;margin:0 auto;background:#fff}
+.sld-stage{width:1920px;height:1080px;transform-origin:0 0;counter-reset:page var(--n)}
+.sld-stage>section{width:1920px;height:1080px;position:relative;overflow:hidden}
+details.notes{color:#e8ebf0;font:14px/1.5 Arial,sans-serif;margin:6px auto 0;max-width:1200px}
+x-shape{display:inline-block;flex:none}
+x-shape[kind=arrow-right]{clip-path:polygon(0 30%,55% 30%,55% 0,100% 50%,55% 100%,55% 70%,0 70%)}
+x-shape[kind=arrow-down]{clip-path:polygon(30% 0,70% 0,70% 55%,100% 55%,50% 100%,0 55%,30% 55%)}
+x-shape[kind=arrow-left]{clip-path:polygon(100% 30%,45% 30%,45% 0,0 50%,45% 100%,45% 70%,100% 70%)}
+x-shape[kind=arrow-up]{clip-path:polygon(30% 100%,70% 100%,70% 45%,100% 45%,50% 0,0 45%,30% 45%)}
+x-shape[kind=ellipse]{border-radius:50%}
+:where(x-connector){display:inline-block;border:0 solid;border-width:3px;width:64px;height:0;color:#14213D}
+x-icon{display:inline-block}
+x-icon svg{width:100%;height:100%;display:block}
+@media print{body{background:#fff;padding:0}details.notes{display:none}.sld-wrap{break-after:page;margin:0}}
+</style><style>section { box-sizing:border-box; padding:96px 120px; background:#F7F5F0; color:#14213D; font-family:'Inter', Arial, sans-serif; font-size:26px; display:flex; flex-direction:column; }
+section.dark { background:#14213D; color:#F7F5F0; }
+section.cover { justify-content:center; padding:120px 128px; }
+
+.eyebrow { font-size:22px; font-weight:600; letter-spacing:3px; color:#B4531A; }
+.dark .eyebrow { color:#F2A65A; }
+h1 { font-family:'Space Grotesk', Arial, sans-serif; font-size:82px; font-weight:700; line-height:1.06; margin-top:22px; }
+h2 { font-family:'Space Grotesk', Arial, sans-serif; font-size:50px; font-weight:700; line-height:1.1; margin-top:10px; }
+h3 { font-family:'Space Grotesk', Arial, sans-serif; font-size:28px; font-weight:700; line-height:1.15; }
+.lead { font-size:27px; line-height:1.35; color:#4A5568; margin-top:16px; }
+.dark .lead { color:#C9D3E3; }
+.body { font-size:21px; line-height:1.36; color:#4A5568; }
+.note { font-size:21px; line-height:1.35; color:#4A5568; margin-top:18px; }
+.mono { font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:0.88em; background:#E9E5DC; color:#14213D; padding:2px 7px; border-radius:6px; }
+.dark .mono { background:rgba(255,255,255,0.12); color:#F2A65A; }
+.gate .mono { background:rgba(255,255,255,0.14); color:#F2A65A; }
+
+/* cover */
+.cover-row { display:flex; flex-direction:row; align-items:center; gap:84px; }
+.cover-text { flex:1; display:flex; flex-direction:column; }
+.cover-num { display:flex; flex-direction:column; align-items:flex-start; width:460px; border-left:4px solid rgba(242,166,90,0.45); padding-left:44px; }
+.big-kpi { font-family:'Space Grotesk', Arial, sans-serif; font-size:158px; font-weight:700; line-height:1; color:#F2A65A; letter-spacing:-0.03em; }
+.big-kpi-label { font-size:28px; line-height:1.45; color:#C9D3E3; margin-top:18px; }
+.cover-pills { display:flex; flex-direction:row; flex-wrap:wrap; gap:12px; margin-top:36px; }
+.cover-pill { font-size:21px; font-weight:600; background:rgba(242,166,90,0.14); color:#F2A65A; border:2px solid rgba(242,166,90,0.45); padding:8px 18px; border-radius:999px; }
+
+/* cards & gate */
+.cards { display:flex; flex-direction:row; gap:24px; margin-top:32px; flex:1; }
+.card { flex:1; background:#FFFDF8; border-top:8px solid #2A6F97; border-radius:6px; padding:26px 24px 22px; display:flex; flex-direction:column; gap:14px; }
+.card.accent { border-top-color:#B4531A; }
+.card.navy { border-top-color:#14213D; }
+.card.violet { border-top-color:#6B4C9A; }
+.card-num { font-family:'Space Grotesk', Arial, sans-serif; font-size:48px; font-weight:700; line-height:1; color:#2A6F97; }
+.card.accent .card-num { color:#B4531A; }
+.card.navy .card-num { color:#14213D; }
+.card.violet .card-num { color:#6B4C9A; }
+.card-q { font-size:21px; line-height:1.4; color:#4A5568; }
+.card-by { font-size:20px; line-height:1.32; color:#14213D; border-top:2px solid #E3DED3; padding-top:14px; }
+.spacer { flex:1; }
+
+.gate { display:flex; flex-direction:row; align-items:center; gap:22px; background:#14213D; border-radius:12px; padding:20px 30px; margin-top:24px; }
+.gate-tag { font-size:20px; font-weight:700; letter-spacing:2px; background:#F2A65A; color:#14213D; padding:8px 16px; border-radius:8px; white-space:nowrap; }
+.gate-text { font-size:23px; line-height:1.35; color:#F7F5F0; flex:1; }
+
+/* 2-column layouts */
+.two-col { display:grid; grid-template-columns:1fr 48px 1fr; align-items:stretch; margin-top:28px; flex:1; }
+.two-col-wide { display:grid; grid-template-columns:1.25fr 36px 0.85fr; align-items:stretch; margin-top:24px; flex:1; }
+.col-panel { background:#FFFDF8; border:3px solid #14213D; border-radius:16px; padding:26px 28px; display:flex; flex-direction:column; gap:14px; }
+.col-panel.cloud { border-color:#B4531A; background:#FFF9F3; }
+.col-panel.blue { border-color:#2A6F97; background:#F4F9FC; }
+.panel-badge { font-size:18px; font-weight:700; letter-spacing:1.4px; padding:6px 14px; border-radius:8px; align-self:flex-start; }
+.badge-gh { background:#DCE8F0; color:#1D4E6B; }
+.badge-agy { background:#F8E0CC; color:#7A3510; }
+.badge-dark { background:#14213D; color:#F2A65A; }
+.badge-ok { background:#DCFCE7; color:#166534; }
+.chk-list { list-style:none; display:flex; flex-direction:column; gap:12px; margin-top:4px; }
+.chk-list li { font-size:21px; line-height:1.36; color:#14213D; padding-left:28px; position:relative; }
+.chk-list li::before { content:"✓"; position:absolute; left:0; font-weight:700; color:#2A6F97; }
+.col-panel.cloud .chk-list li::before { content:"→"; color:#B4531A; }
+.ef-arrow { width:36px; height:18px; align-self:center; justify-self:center; background:#14213D; }
+
+/* real log showcase */
+.log-shell { background:#0F172A; color:#E2E8F0; border-radius:16px; padding:24px 28px; margin-top:22px; flex:1; display:flex; flex-direction:column; gap:16px; border:2px solid #1E293B; box-shadow:0 8px 24px rgba(15,23,42,0.14); }
+.log-bar { display:flex; flex-direction:row; align-items:center; justify-content:space-between; border-bottom:1px solid #334155; padding-bottom:12px; }
+.log-dots { display:flex; gap:8px; align-items:center; }
+.dot { width:13px; height:13px; border-radius:50%; display:inline-block; }
+.dot-r { background:#EF4444; }
+.dot-y { background:#F59E0B; }
+.dot-g { background:#22C55E; }
+.log-title { font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:19px; color:#94A3B8; margin-left:10px; }
+.log-pill { font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:17px; font-weight:700; background:rgba(34,197,94,0.18); color:#86EFAC; border:1px solid rgba(34,197,94,0.45); padding:4px 12px; border-radius:999px; }
+.log-grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; flex:1; }
+.log-block { background:#1E293B; border-radius:12px; padding:18px 20px; border-left:6px solid #F2A65A; display:flex; flex-direction:column; gap:10px; }
+.log-block.b-blue { border-left-color:#38BDF8; }
+.log-block.b-green { border-left-color:#4ADE80; }
+.log-block.b-violet { border-left-color:#C084FC; }
+.log-block.span2 { grid-column:1 / 3; }
+.log-head { font-family:'Space Grotesk', Arial, sans-serif; font-size:21px; font-weight:700; color:#F2A65A; display:flex; justify-content:space-between; align-items:center; }
+.log-block.b-blue .log-head { color:#7DD3FC; }
+.log-block.b-green .log-head { color:#86EFAC; }
+.log-block.b-violet .log-head { color:#D8B4FE; }
+.log-ul { list-style:none; display:flex; flex-direction:column; gap:7px; }
+.log-ul li { font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:16.5px; line-height:1.38; color:#E2E8F0; padding-left:18px; position:relative; }
+.log-ul li::before { content:"›"; position:absolute; left:0; color:#F2A65A; font-weight:700; }
+.log-hl { color:#FDE68A; font-weight:700; }
+.log-ok { color:#86EFAC; font-weight:700; }
+.log-code { color:#93C5FD; }
+
+/* code box */
+.code-box { background:#14213D; color:#E2E8F0; border-radius:14px; padding:20px 24px; font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:18px; line-height:1.45; white-space:pre; overflow:hidden; border-left:6px solid #F2A65A; }
+.code-c { color:#94A3B8; }
+.code-k { color:#F2A65A; font-weight:700; }
+.code-s { color:#86EFAC; }
+
+/* issue mockup card */
+.issue-card { background:#FFFDF8; border:3px solid #14213D; border-radius:16px; padding:24px 26px; display:flex; flex-direction:column; gap:12px; }
+.issue-top { display:flex; flex-direction:row; justify-content:space-between; align-items:center; gap:12px; border-bottom:2px solid #E3DED3; padding-bottom:12px; }
+.issue-title { font-family:'Space Grotesk', Arial, sans-serif; font-size:24px; font-weight:700; color:#14213D; }
+.lbl-row { display:flex; flex-direction:row; flex-wrap:wrap; gap:8px; }
+.lbl { font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:16px; font-weight:700; color:#fff; padding:4px 10px; border-radius:999px; }
+.ac-list { list-style:none; display:flex; flex-direction:column; gap:9px; margin-top:4px; }
+.ac-list li { font-size:19.5px; line-height:1.35; color:#14213D; padding-left:26px; position:relative; }
+.ac-list li::before { content:"☐"; position:absolute; left:0; color:#B4531A; font-weight:700; }
+
+/* takeaways */
+.tk { display:flex; flex-direction:column; gap:22px; margin-top:34px; }
+.tk-row { display:flex; flex-direction:row; gap:28px; align-items:flex-start; }
+.tk-n { font-family:'Space Grotesk', Arial, sans-serif; font-size:50px; font-weight:700; line-height:1; color:#F2A65A; width:58px; flex-shrink:0; }
+.tk-text { display:flex; flex-direction:column; gap:4px; flex:1; }
+.tk-h { font-family:'Space Grotesk', Arial, sans-serif; font-size:29px; font-weight:700; color:#F7F5F0; }
+.tk-b { font-size:24px; line-height:1.36; color:#C9D3E3; }
+
+/* page number */
+.pg { position:absolute; right:56px; bottom:32px; font-family:'Space Grotesk', Arial, sans-serif; font-size:20px; font-weight:600; color:#8A93A3; }
+.dark .pg { color:rgba(201,211,227,0.55); }
+</style></head><body><h1 class="doc">PulseBoard — Conducteur de Démo Live, Logs Réels BMAD v7.2.1 &amp; 3 Nouveaux Cas</h1>
+
+<!-- SLIDE 1 : COVER -->
+<div class="sld-wrap"><div class="sld-frame"><div class="sld-stage" style="--n:1"><section id="cover" class="dark cover">
+<div class="cover-row">
+<div class="cover-text">
+<p class="eyebrow">CONDUCTEUR DE DÉMONSTRATION LIVE · AGY CLOUD × BMAD V7.2.1</p>
+<h1>Déroulé pas à pas, logs réels &amp; 3 cas prêts à jouer</h1>
+<p class="lead">Tout le scénario de scène (15–20 min) pour démontrer le cycle <b>GitHub Issue → Sandbox AGY (jetons inclus) → 4 Personas BMAD → PR + CI → GitHub Pages</b>, illustré par la trace authentique de l'<b>Issue #3 / PR #4</b>.</p>
+<div class="cover-pills">
+<span class="cover-pill">5 actes chronométrés</span>
+<span class="cover-pill">Trace réelle Issue #3 (25 tests)</span>
+<span class="cover-pill">QA GATE: PASS</span>
+<span class="cover-pill">3 nouveaux cas GitHub</span>
+</div>
+</div>
+<div class="cover-num">
+<p class="big-kpi">15 min</p>
+<p class="big-kpi-label">de démo fluide<br>0 code tapé en local<br>Preuve visuelle en live</p>
+</div>
+</div>
+<span class="pg">01 / 11</span>
+</section>
+</div></div><details class="notes"><summary>Notes orateur</summary><p>Ce deck accompagne la présentation en direct : les slides 2 à 4 donnent le conducteur précis, les slides 5 et 6 montrent une vraie trace BMAD v7.2.1 obtenue sur l'Issue #3 (PR #4), et les slides 7 à 10 fournissent 3 nouveaux cas prêts à injecter dans GitHub.</p></details></div>
+
+<!-- SLIDE 2 : PRÉPARATION 4 ONGLETS & ÉTAT AVANT -->
+<div class="sld-wrap"><div class="sld-frame"><div class="sld-stage" style="--n:2"><section id="setup-stage">
+<p class="eyebrow">PRÉPARATION H-10 MIN · MISE EN SCÈNE</p>
+<h2>Quatre onglets ouverts et 4 repères « AVANT » à montrer</h2>
+<div class="two-col">
+<div class="col-panel">
+<span class="panel-badge badge-gh">ORDRE EXACT DES 4 ONGLETS (ZOOM 115 %)</span>
+<h3>Navigation fluide devant le public</h3>
+<ul class="chk-list">
+<li><b>Onglet 1 · Site live (GitHub Pages)</b><br><span class="mono">tonyriyanto.github.io/pulseboard-agy-bmad-demo/</span></li>
+<li><b>Onglet 2 · Dépôt GitHub (Code &amp; BMAD)</b><br><span class="mono">github.com/tonyriyanto/pulseboard-agy-bmad-demo</span></li>
+<li><b>Onglet 3 · Issues &amp; Pull Requests</b><br><span class="mono">.../issues</span> et <span class="mono">.../pulls</span></li>
+<li><b>Onglet 4 · Console Antigravity Cloud</b><br><span class="mono">antigravity.google.com</span> → <i>Automations</i></li>
+</ul>
+</div>
+<x-shape kind="arrow-right" class="ef-arrow"></x-shape>
+<div class="col-panel cloud">
+<span class="panel-badge badge-agy">GESTES DE VÉRIFICATION « AVANT »</span>
+<h3>Matérialiser l'état initial (30 secondes)</h3>
+<ul class="chk-list">
+<li><b>Site live :</b> montrer les 4 KPI, le score de santé, et constater l'<b>absence</b> de la nouvelle fonctionnalité choisie</li>
+<li><b>Bas de page :</b> noter le compteur <i>« Livré par AGY × BMAD »</i> (ex. 2 ou 3 stories avant votre ajout)</li>
+<li><b>Issues GitHub :</b> aucune Issue <span class="mono">agy-ready</span> non traitée (prêt pour la création live)</li>
+<li><b>Pull Requests :</b> montrer les PR précédentes mergées (#2, #4) comme historique réel de runs cloud</li>
+</ul>
+</div>
+</div>
+<div class="gate"><p class="gate-tag">ASTUCE CRON</p><p class="gate-text">Ne faites jamais attendre 45 min : montrez l'horodatage réel des runs horaires passés (<b>preuve asynchrone</b>), puis utilisez <b>Run now</b> (ou calez l'Acte 3 à H-2 min) pour la démo live.</p></div>
+<span class="pg">02 / 11</span>
+</section>
+</div></div><details class="notes"><summary>Notes orateur</summary><p>Ouvrir les 4 onglets dans cet ordre exact évite de chercher ses fenêtres devant le public. Faire constater visuellement l'absence de la feature (ex. pas de bouton Mode sombre) est indispensable pour maximiser l'effet « waouh » en Acte 5.</p></details></div>
+
+<!-- SLIDE 3 : ACTES 1, 2 & 3 -->
+<div class="sld-wrap"><div class="sld-frame"><div class="sld-stage" style="--n:3"><section id="acts-123">
+<p class="eyebrow">DÉROULÉ LIVE · PREMIÈRE PARTIE (0 À 8 MIN)</p>
+<h2>Actes 1 à 3 : cadrer BMAD, prouver le cloud, créer l'Issue</h2>
+<div class="cards">
+<div class="card"><p class="card-num">01</p><h3>Acte 1 · Socle &amp; BMAD (3 min)</h3><p class="card-q"><b>Onglet 1 :</b> présenter PulseBoard live.<br><br><b>Onglet 2 :</b> ouvrir <span class="mono">.agents/skills/</span> (26 skills officiels BMAD v7.2.1), <span class="mono">docs/prd.md</span>, <span class="mono">docs/sprint-status.yaml</span> et <span class="mono">AGENTS.md</span>.</p><div class="spacer"></div><p class="card-by"><i>« La mémoire produit et architecture vit dans Git, pas dans un chat éphémère. »</i></p></div>
+<div class="card accent"><p class="card-num">02</p><h3>Acte 2 · Sandbox AGY (3 min)</h3><p class="card-q"><b>Onglet 4 :</b> montrer <span class="mono">PulseBoard Hourly BMAD Worker</span> : cron <b><span class="mono">0 * * * *</span></b>, statut <b>Active</b>, sandbox managé avec <b>jetons inclus dans l'abonnement AGY</b>, et historique des runs passés.</p><div class="spacer"></div><p class="card-by"><i>« Mon PC peut être éteint : l'agent veille chaque heure sur Gemini Cloud. »</i></p></div>
+<div class="card navy"><p class="card-num">03</p><h3>Acte 3 · Demande GitHub (2 min)</h3><p class="card-q"><b>Onglet 3 :</b> cliquer sur <b>New Issue</b> → template <i>BMAD Story</i> → coller l'un des <b>3 cas (slides 8–10)</b> → poser les labels <span class="mono">agy-ready</span>, <span class="mono">bmad-story</span>, <span class="mono">demo</span> → <b>Create</b>.</p><div class="spacer"></div><p class="card-by"><i>« Zéro IDE, zéro terminal local : je n'ai exprimé qu'un besoin métier. »</i></p></div>
+</div>
+<div class="gate"><p class="gate-tag">RYTHME</p><p class="gate-text">À T+8 min, le public a compris la discipline <b>BMAD v7.2.1</b>, le modèle <b>sandbox AGY à jetons inclus</b>, et vient de voir le déclencheur créé en direct sur GitHub.</p></div>
+<span class="pg">03 / 11</span>
+</section>
+</div></div><details class="notes"><summary>Notes orateur</summary><p>Garder l'Acte 1 et l'Acte 2 dynamiques (3 min chacun). Ne pas lire tout le code Python : montrer simplement que les fichiers sont courts, propres et structurés.</p></details></div>
+
+<!-- SLIDE 4 : ACTES 4 & 5 -->
+<div class="sld-wrap"><div class="sld-frame"><div class="sld-stage" style="--n:4"><section id="acts-45">
+<p class="eyebrow">DÉROULÉ LIVE · SECONDE PARTIE (8 À 16 MIN)</p>
+<h2>Actes 4 &amp; 5 : suivre les 4 personas BMAD, merger et prouver en live</h2>
+<div class="two-col">
+<div class="col-panel cloud">
+<span class="panel-badge badge-agy">ACTE 4 · EXÉCUTION SANDBOX AGY (5 MIN)</span>
+<h3>Observer le cycle BMAD v7.2.1 en direct</h3>
+<ul class="chk-list">
+<li><b>Déclencher :</b> attendre l'heure pile ou cliquer sur <b>Run now</b> dans l'Onglet 4, puis ouvrir le run en cours</li>
+<li><b>Commenter les 4 phases visibles :</b><br>1. <b>John &amp; Sofia (PM/PO)</b> → story + <span class="mono">sprint-status.yaml</span><br>2. <b>Winston (Architect)</b> → invariants &amp; cas limites<br>3. <b>Amelia (Dev)</b> → Python + tests <span class="mono">pytest</span><br>4. <b>Code Review (QA)</b> → revue adversariale → <b><span class="mono">QA GATE: PASS</span></b></li>
+<li><b>Astuce 0 temps mort (~60 s) :</b> pendant que le sandbox tourne, montrer la <b>PR #4</b> et les logs réels (slides 5–6)</li>
+</ul>
+</div>
+<x-shape kind="arrow-right" class="ef-arrow"></x-shape>
+<div class="col-panel">
+<span class="panel-badge badge-ok">ACTE 5 · REVUE, MERGE &amp; PREUVE LIVE (3 MIN)</span>
+<h3>Boucler de GitHub jusqu'au navigateur</h3>
+<ul class="chk-list">
+<li><b>Rafraîchir l'Issue :</b> label basculé <span class="mono">agy-ready</span> → <b><span class="mono">agy-pr-opened</span></b> + commentaire avec tableau des 4 Gates BMAD</li>
+<li><b>Ouvrir la Pull Request :</b> montrer <i>Files changed</i> (story, <span class="mono">sprint-status.yaml</span>, code, tests) + check CI <span class="mono">test-and-build</span> <b>vert ✅</b></li>
+<li><b>Cliquer sur Merge pull request</b> (l'humain reste décideur)</li>
+<li><b>Attendre ~35 s</b> dans <i>Actions</i> (<i>Deploy PulseBoard to GitHub Pages</i>)</li>
+<li><b>Onglet 1 + <span class="mono">Ctrl+F5</span> :</b> la nouvelle feature fonctionne en live + nouvelle story en bas de page !</li>
+</ul>
+</div>
+</div>
+<div class="gate"><p class="gate-tag">EFFET WAOUH</p><p class="gate-text">Le public voit littéralement son besoin GitHub traverser les <b>4 rôles BMAD</b>, passer la CI, puis transformer le site live <b>sans une seule commande locale</b>.</p></div>
+<span class="pg">04 / 11</span>
+</section>
+</div></div><details class="notes"><summary>Notes orateur</summary><p>Pendant les 60 à 90 secondes d'exécution d'AGY Cloud, ne jamais rester silencieux devant un spinner : c'est exactement le moment d'afficher la PR #4 (ou les slides 5 et 6) pour commenter la richesse de la revue adversariale BMAD.</p></details></div>
+
+<!-- SLIDE 5 : LOGS RÉELS 1/2 (ISSUE #3 -> PR #4) -->
+<div class="sld-wrap"><div class="sld-frame"><div class="sld-stage" style="--n:5"><section id="logs-1">
+<p class="eyebrow">PREUVE RÉELLE · LOGS AGENT SANDBOX AGY CLOUD (1 / 2)</p>
+<h2>Trace authentique Issue #3 : Synchronisation, PM/PO &amp; Architect</h2>
+<div class="log-shell">
+<div class="log-bar">
+<div class="log-dots"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span><span class="log-title">antigravity-cloud :: PulseBoard Hourly BMAD Worker · feat/issue-3-announcement-banner</span></div>
+<span class="log-pill">BMAD-METHOD v7.2.1 · ISSUE #3</span>
+</div>
+<div class="log-grid">
+<div class="log-block b-blue span2">
+<div class="log-head"><span>ÉTAPE 0 — Synchronisation &amp; Backlog GitHub</span><span class="log-ok">SYNC OK</span></div>
+<ul class="log-ul">
+<li>Exécution autonome BMAD-METHOD v7.2.1 terminée pour l'<span class="log-hl">Issue GitHub #3</span> (<i>[BMAD] Ajouter un bandeau d'annonce configurable dans data/metrics.yaml</i>) sur la branche <span class="log-code">feat/issue-3-announcement-banner</span>.</li>
+<li>Dépôt synchronisé sur <span class="log-code">main</span> ; lecture de <span class="log-code">AGENTS.md</span>, <span class="log-code">_bmad/config.toml</span>, <span class="log-code">prd.md</span>, <span class="log-code">architecture.md</span>, <span class="log-code">sprint-status.yaml</span> et des stories existantes (<span class="log-code">story-001-mvp.md</span>, <span class="log-code">story-002-health-score.md</span>).</li>
+<li>Issue sélectionnée : <span class="log-hl">#3</span> (<span class="log-ok">agy-ready</span>, aucune PR associée).</li>
+</ul>
+</div>
+<div class="log-block">
+<div class="log-head"><span>Phase 1/4 — [BMAD · John (PM) &amp; Sofia (PO)]</span><span class="log-ok">✅ PASS</span></div>
+<ul class="log-ul">
+<li>Skills : <span class="log-code">bmad-agent-pm</span> / <span class="log-code">bmad-agent-po</span></li>
+<li>Création de la branche <span class="log-code">feat/issue-3-announcement-banner</span> depuis <span class="log-code">main</span>.</li>
+<li>Création de <span class="log-code">story-003-announcement-banner.md</span> avec frontmatter YAML standardisé (<span class="log-hl">id: "STORY-003"</span>, <span class="log-hl">issue: "#3"</span>, <span class="log-hl">delivered_by: "AGY Cloud × BMAD v7.2.1"</span>).</li>
+<li>Rédaction de <span class="log-code">## 1. Spécification Produit (BMAD · PM/PO)</span> : User Story, critères d'acceptation testables <span class="log-hl">AC1–AC6</span> et hors-périmètre.</li>
+<li>Enregistrement initial dans <span class="log-code">sprint-status.yaml</span> (<span class="log-hl">status: in-progress</span>).</li>
+</ul>
+</div>
+<div class="log-block b-violet">
+<div class="log-head"><span>Phase 2/4 — [BMAD · Winston (Architect)]</span><span class="log-ok">✅ PASS</span></div>
+<ul class="log-ul">
+<li>Skill : <span class="log-code">bmad-agent-architect</span></li>
+<li>Validation des invariants de <span class="log-code">architecture.md</span> : modularité Python stricte, typage immuable (<span class="log-code">frozen=True</span>), zéro CDN externe et rétrocompatibilité des signatures.</li>
+<li>Risques &amp; cas limites tracés dans <span class="log-code">## 2. Conception Technique</span> :</li>
+<li><span class="log-hl">Piège YAML null</span> (<span class="log-code">dict.get("announcement", "")</span> retournant <span class="log-code">None</span> et non <span class="log-code">""</span>).</li>
+<li>Chaînes blanches (<span class="log-code">"   "</span>), types YAML invalides (<span class="log-code">dict</span>, <span class="log-code">list</span>, <span class="log-code">bool</span>) et <span class="log-hl">protection XSS</span> par auto-échappement Jinja2.</li>
+<li>Mise à jour de <span class="log-code">architecture.md</span> pour documenter le champ optionnel <span class="log-code">announcement</span>.</li>
+</ul>
+</div>
+</div>
+</div>
+<span class="pg">05 / 11</span>
+</section>
+</div></div><details class="notes"><summary>Notes orateur</summary><p>Attirer l'attention du public sur le bloc Winston (Architect) : avant même d'écrire une ligne de code, l'agent identifie le vrai piège Python/YAML (dict.get retourne None quand la clé vaut null dans YAML) ainsi que les types invalides et le risque XSS.</p></details></div>
+
+<!-- SLIDE 6 : LOGS RÉELS 2/2 (ISSUE #3 -> PR #4) -->
+<div class="sld-wrap"><div class="sld-frame"><div class="sld-stage" style="--n:6"><section id="logs-2">
+<p class="eyebrow">PREUVE RÉELLE · LOGS AGENT SANDBOX AGY CLOUD (2 / 2)</p>
+<h2>Implémentation Amelia, Revue Adversariale QA &amp; Livraison PR #4</h2>
+<div class="log-shell">
+<div class="log-bar">
+<div class="log-dots"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span><span class="log-title">antigravity-cloud :: feat(story-003): ajouter le bandeau d'annonce configurable</span></div>
+<span class="log-pill">QA GATE: PASS · 25 PASSED · PR #4</span>
+</div>
+<div class="log-grid">
+<div class="log-block b-blue">
+<div class="log-head"><span>Phase 3/4 — [BMAD · Amelia (Dev)]</span><span class="log-ok">✅ PASS</span></div>
+<ul class="log-ul">
+<li>Skills : <span class="log-code">bmad-agent-dev</span> / <span class="log-code">bmad-build-auto</span></li>
+<li><span class="log-code">models.py</span> : ajout de <span class="log-code">announcement: str = ""</span> à <span class="log-code">BoardData</span> &amp; <span class="log-code">DashboardViewModel</span>.</li>
+<li><span class="log-code">loader.py</span> : gestion de <span class="log-code">None</span>, rejet <span class="log-code">dict/list/bool</span> par <span class="log-code">ValueError</span>, <span class="log-code">.strip()</span>.</li>
+<li><span class="log-code">evaluator.py</span> : propagation normalisée <span class="log-code">board.announcement.strip()</span>.</li>
+<li><span class="log-code">index.html.j2</span> : CSS autonome <span class="log-code">.announcement-banner</span> + <span class="log-code">{% if board.announcement | trim %}</span> (<span class="log-code">data-testid="announcement-banner"</span>).</li>
+<li><span class="log-code">metrics.yaml</span> : texte démo <i>AGY Cloud × BMAD-METHOD v7.2.1</i>.</li>
+<li><span class="log-hl">8 tests pytest ajoutés</span> (<span class="log-code">test_loader</span>, <span class="log-code">test_evaluator</span>, <span class="log-code">test_renderer</span> : présent, vide/null, types invalides, échappement HTML).</li>
+</ul>
+</div>
+<div class="log-block b-green">
+<div class="log-head"><span>Phase 4/4 — [Adversarial Code Review &amp; QA]</span><span class="log-ok">✅ QA PASS</span></div>
+<ul class="log-ul">
+<li>Skill : <span class="log-code">bmad-code-review</span> · <span class="log-hl">3 défauts corrigés avant clôture :</span></li>
+<li>1. Ajout <span class="log-code">min-width: 0; overflow-wrap: anywhere;</span> sur <span class="log-code">.announcement-text</span> (anti-débordement mobile).</li>
+<li>2. Paramétrisation complète des types invalides (<span class="log-code">list, dict, bool</span>) dans <span class="log-code">test_loader.py</span>.</li>
+<li>3. Test direct du garde-fou <span class="log-code">| trim</span> dans le template (en contournant <span class="log-code">build_view_model</span>) + vérif <span class="log-code">STORY-003</span> dans <span class="log-code">dist/index.html</span>.</li>
+<li><span class="log-ok">pytest -v : 25 passed in 0.15s</span> · <span class="log-ok">ruff check . : All checks passed!</span></li>
+<li><span class="log-ok">python3 -m pulseboard build</span> : 4 KPIs, 3 BMAD stories (sandbox hors ligne).</li>
+<li>Verdict : <span class="log-ok">QA GATE: PASS</span> · <span class="log-code">story-003</span> &amp; <span class="log-code">sprint-status.yaml</span> → <span class="log-hl">Done (pr: "#4")</span>.</li>
+</ul>
+</div>
+<div class="log-block span2">
+<div class="log-head"><span>Livraison GitHub — Pull Request &amp; Gouvernance</span><span class="log-ok">PR #4 OUVERTE</span></div>
+<ul class="log-ul">
+<li><span class="log-hl">Pull Request #4</span> ouverte vers <span class="log-code">main</span> : <i>feat(story-003): ajouter le bandeau d'annonce configurable</i> (<span class="log-code">Closes #3</span>).</li>
+<li><span class="log-hl">Issue #3 mise à jour :</span> label <span class="log-code">agy-ready</span> retiré, label <span class="log-ok">agy-pr-opened</span> ajouté, commentaire posté avec lien PR + tableau des 4 Gates BMAD.</li>
+</ul>
+</div>
+</div>
+</div>
+<span class="pg">06 / 11</span>
+</section>
+</div></div><details class="notes"><summary>Notes orateur</summary><p>C'est le moment le plus impressionnant pour un public technique : la Phase 4 (bmad-code-review) ne se contente pas de dire « tout est bon » — elle trouve 3 améliorations concrètes (CSS mobile overflow-wrap, couverture exhaustive des types invalides, test du garde-fou | trim directement sur le template) et les corrige avant d'ouvrir la PR #4 !</p></details></div>
+
+<!-- SLIDE 7 : COMMENT INSÉRER UN NOUVEAU CAS DANS GITHUB -->
+<div class="sld-wrap"><div class="sld-frame"><div class="sld-stage" style="--n:7"><section id="how-to-insert">
+<p class="eyebrow">INJECTER UN NOUVEAU CAS DE DÉMO DANS GITHUB</p>
+<h2>Deux façons simples de déclencher le prochain cycle AGY</h2>
+<div class="two-col">
+<div class="col-panel">
+<span class="panel-badge badge-gh">OPTION A · INTERFACE WEB GITHUB (IDÉAL EN DIRECT)</span>
+<h3>Créer l'Issue devant la salle (30 s)</h3>
+<ul class="chk-list">
+<li>Ouvrir <span class="mono">github.com/tonyriyanto/pulseboard-agy-bmad-demo/issues</span></li>
+<li>Cliquer sur <b>New issue</b> → choisir le template <b>BMAD Story (AGY Autonomous Task)</b></li>
+<li>Copier-coller le <b>Titre</b> et la <b>Description</b> de l'un des 3 cas des slides suivants (8, 9 ou 10)</li>
+<li>Vérifier dans la colonne droite <i>Labels</i> la présence de :<br><b><span class="mono">agy-ready</span></b> <i>(déclencheur obligatoire)</i> + <span class="mono">bmad-story</span> + <span class="mono">demo</span></li>
+<li>Cliquer sur <b>Create</b> → prêt pour le cron horaire ou <b>Run now</b> !</li>
+</ul>
+</div>
+<x-shape kind="arrow-right" class="ef-arrow"></x-shape>
+<div class="col-panel blue">
+<span class="panel-badge badge-dark">OPTION B · LIGNE DE COMMANDE (gh CLI · 5 SECONDES)</span>
+<h3>Créer l'Issue proprement via stdin (<span class="mono">--body-file -</span>)</h3>
+<div class="code-box"><span class="code-c"># PowerShell : évite tout conflit de guillemets / backticks</span>
+<span class="code-k">$body</span> = <span class="code-s">@'
+## Besoin utilisateur
+En tant qu'utilisateur de PulseBoard, je veux ...
+
+## Critères d'acceptation souhaités
+- [ ] AC1 : ...
+- [ ] AC2 : ...
+- [ ] Tests pytest ajoutés et passants.
+'@</span>
+
+<span class="code-k">$body</span> | <span class="code-k">gh</span> issue create `
+  --repo tonyriyanto/pulseboard-agy-bmad-demo `
+  --title <span class="code-s">"[BMAD] Titre du cas de démo"</span> `
+  --body-file - `
+  --label <span class="code-s">"agy-ready,bmad-story,demo"</span></div>
+</div>
+</div>
+<div class="gate"><p class="gate-tag">IMPORTANT</p><p class="gate-text">Ne créez qu'<b>une seule Issue <span class="mono">agy-ready</span></b> à la fois pour une démo ciblée : l'agent traite toujours l'Issue <span class="mono">agy-ready</span> la plus ancienne (1 PR atomique par cycle).</p></div>
+<span class="pg">07 / 11</span>
+</section>
+</div></div><details class="notes"><summary>Notes orateur</summary><p>En live, l'Option A (interface Web GitHub) est la plus parlante pour un public mixte car elle prouve qu'on peut piloter le développement même depuis un navigateur ou un téléphone. L'Option B est idéale pour préparer une Issue pré-démo en 5 secondes.</p></details></div>
+
+<!-- SLIDE 8 : NOUVEAU CAS #1 — MODE SOMBRE -->
+<div class="sld-wrap"><div class="sld-frame"><div class="sld-stage" style="--n:8"><section id="case-1">
+<p class="eyebrow">NOUVEAU CAS DE DÉMO 1 / 3 · IMPACT VISUEL IMMÉDIAT</p>
+<h2>Cas #1 : Mode Sombre (Dark Mode) avec persistance navigateur</h2>
+<div class="two-col-wide">
+<div class="issue-card">
+<div class="issue-top">
+<span class="issue-title">[BMAD] Ajouter un mode sombre (Dark Mode) avec bouton de bascule</span>
+</div>
+<div class="lbl-row">
+<span class="lbl" style="background:#0E8A16">agy-ready</span>
+<span class="lbl" style="background:#5319E7">bmad-story</span>
+<span class="lbl" style="background:#B45309">demo</span>
+</div>
+<p class="body"><b>Besoin utilisateur :</b> En tant qu'utilisateur de PulseBoard, je veux basculer entre un thème clair et un thème sombre afin de consulter le dashboard confortablement sur écran projeté ou en environnement peu lumineux.</p>
+<ul class="ac-list">
+<li><b>AC1 (Bouton d'en-tête) :</b> Ajouter un bouton accessible (<span class="mono">data-testid="theme-toggle"</span>, <span class="mono">aria-pressed</span>) dans l'en-tête de <span class="mono">templates/index.html.j2</span>.</li>
+<li><b>AC2 (Variables CSS) :</b> Définir les tokens sombres sur <span class="mono">[data-theme="dark"]</span> (zéro CDN externe, contraste lisible pour cartes, badges et bandeau d'annonce).</li>
+<li><b>AC3 (Persistance) :</b> Mémoriser le choix dans <span class="mono">localStorage</span> (clé <span class="mono">pulseboard-theme</span>) ; thème clair conservé par défaut si absent.</li>
+<li><b>AC4 (Tests &amp; BMAD) :</b> Tests <span class="mono">pytest</span> dans <span class="mono">test_renderer.py</span> vérifiant bouton, tokens <span class="mono">[data-theme="dark"]</span> et script ; créer la story BMAD + MAJ <span class="mono">sprint-status.yaml</span>.</li>
+</ul>
+</div>
+<div class="spacer"></div>
+<div class="col-panel cloud">
+<span class="panel-badge badge-agy">POURQUOI CE CAS EN LIVE ?</span>
+<h3>Effet « Waouh » en 1 clic</h3>
+<ul class="chk-list">
+<li><b>Public visé :</b> tous publics (direction, métier, tech)</li>
+<li><b>Ce que Winston vérifie :</b> zéro dépendance externe, compatibilité avec le bandeau d'annonce et le score de santé</li>
+<li><b>Ce que QA vérifie :</b> gestion d'erreur si <span class="mono">localStorage</span> est bloqué, accessibilité <span class="mono">aria-label</span></li>
+<li><b>Moment fort en Acte 5 :</b> vous cliquez sur le bouton devant la salle et tout le site bascule instantanément en Dark Mode !</li>
+</ul>
+</div>
+</div>
+<div class="gate"><p class="gate-tag">INSERTION GITHUB</p><p class="gate-text">Issues → <b>New issue</b> → <i>BMAD Story</i> → coller le titre et les 4 AC ci-dessus → vérifier les 3 labels (<span class="mono">agy-ready</span>, <span class="mono">bmad-story</span>, <span class="mono">demo</span>) → <b>Create</b>.</p></div>
+<span class="pg">08 / 11</span>
+</section>
+</div></div><details class="notes"><summary>Notes orateur</summary><p>C'est le meilleur cas n°1 pour une démonstration grand public ou exécutive : aucun jargon technique nécessaire pour apprécier le changement avant/après sur GitHub Pages.</p></details></div>
+
+<!-- SLIDE 9 : NOUVEAU CAS #2 — FILTRES INTERACTIFS KPI -->
+<div class="sld-wrap"><div class="sld-frame"><div class="sld-stage" style="--n:9"><section id="case-2">
+<p class="eyebrow">NOUVEAU CAS DE DÉMO 2 / 3 · UX INTERACTIVE &amp; CAS LIMITES</p>
+<h2>Cas #2 : Barre de filtres interactifs par statut KPI</h2>
+<div class="two-col-wide">
+<div class="issue-card">
+<div class="issue-top">
+<span class="issue-title">[BMAD] Ajouter des filtres interactifs par statut KPI dans le dashboard</span>
+</div>
+<div class="lbl-row">
+<span class="lbl" style="background:#0E8A16">agy-ready</span>
+<span class="lbl" style="background:#5319E7">bmad-story</span>
+<span class="lbl" style="background:#B45309">demo</span>
+</div>
+<p class="body"><b>Besoin utilisateur :</b> En tant que responsable d'équipe, je veux filtrer en un clic les cartes KPI par statut afin d'isoler immédiatement les indicateurs <i>À surveiller</i> ou <i>Critiques</i>.</p>
+<ul class="ac-list">
+<li><b>AC1 (Barre de filtres) :</b> Ajouter 4 boutons (<span class="mono">Tous</span>, <span class="mono">OK</span>, <span class="mono">À surveiller</span>, <span class="mono">Critiques</span>) au-dessus de la grille KPI avec <span class="mono">data-filter="all|ok|warning|critical"</span>.</li>
+<li><b>AC2 (Attributs DOM) :</b> Exposer <span class="mono">data-kpi-status="{{ kpi.status }}"</span> sur chaque carte <span class="mono">.kpi-card</span> et mettre à jour un compteur dynamique (<span class="mono">data-testid="kpi-visible-count"</span>).</li>
+<li><b>AC3 (État vide propre) :</b> Si un filtre ne correspond à aucun KPI (ex. <i>Critiques</i> = 0), afficher un message dédié <i>« Aucun KPI dans cette catégorie »</i>.</li>
+<li><b>AC4 (Tests &amp; BMAD) :</b> Tests <span class="mono">pytest</span> dans <span class="mono">test_renderer.py</span> vérifiant les 4 boutons, <span class="mono">data-kpi-status</span>, le message vide et zéro CDN ; story BMAD + <span class="mono">sprint-status.yaml</span>.</li>
+</ul>
+</div>
+<div class="spacer"></div>
+<div class="col-panel blue">
+<span class="panel-badge badge-gh">POURQUOI CE CAS EN LIVE ?</span>
+<h3>Manipulable sur scène</h3>
+<ul class="chk-list">
+<li><b>Public visé :</b> Product Owners, PM, équipes Agile &amp; Frontend</li>
+<li><b>Cas limite visible :</b> avec nos données actuelles, <i>À surveiller</i> isole 1 carte (MTTR) et <i>Critiques</i> affiche l'état vide proprement !</li>
+<li><b>Revue adversariale attendue :</b> synchronisation <span class="mono">aria-pressed</span>, focus clavier et maintien de l'état au clic</li>
+<li><b>Moment fort en Acte 5 :</b> cliquer successivement sur <i>À surveiller</i>, <i>Critiques</i> puis <i>Tous</i> en direct.</li>
+</ul>
+</div>
+</div>
+<div class="gate"><p class="gate-tag">INSERTION GITHUB</p><p class="gate-text">Issues → <b>New issue</b> → <i>BMAD Story</i> → coller titre + AC1–AC4 → vérifier <span class="mono">agy-ready</span> → <b>Create</b> (ou via <span class="mono">gh issue create --body-file -</span>, slide 7).</p></div>
+<span class="pg">09 / 11</span>
+</section>
+</div></div><details class="notes"><summary>Notes orateur</summary><p>Ce cas met particulièrement en valeur les critères d'acceptation orientés UX (notamment AC3 : état vide quand on clique sur Critiques alors que bugs critiques = 0).</p></details></div>
+
+<!-- SLIDE 10 : NOUVEAU CAS #3 — EXPORT JSON STATIQUE -->
+<div class="sld-wrap"><div class="sld-frame"><div class="sld-stage" style="--n:10"><section id="case-3">
+<p class="eyebrow">NOUVEAU CAS DE DÉMO 3 / 3 · ORIENTÉ DEV, ARCHITECTURE &amp; OPS</p>
+<h2>Cas #3 : Exporter un endpoint statique <span class="mono">dist/status.json</span></h2>
+<div class="two-col-wide">
+<div class="issue-card">
+<div class="issue-top">
+<span class="issue-title">[BMAD] Générer un export machine-readable dist/status.json et son lien</span>
+</div>
+<div class="lbl-row">
+<span class="lbl" style="background:#0E8A16">agy-ready</span>
+<span class="lbl" style="background:#5319E7">bmad-story</span>
+<span class="lbl" style="background:#B45309">demo</span>
+</div>
+<p class="body"><b>Besoin utilisateur :</b> En tant qu'ingénieur DevOps / SRE, je veux que <span class="mono">python -m pulseboard build</span> génère aussi un fichier <span class="mono">dist/status.json</span> afin d'interroger la santé et le score du projet depuis un script ou un outil de monitoring.</p>
+<ul class="ac-list">
+<li><b>AC1 (Sérialisation Python) :</b> Ajouter <span class="mono">write_status_json(view_model, output_dir)</span> dans <span class="mono">renderer.py</span> produisant un JSON UTF-8 indenté (<span class="mono">project_name</span>, <span class="mono">overall_status</span>, <span class="mono">health_score</span>, <span class="mono">summary</span>, <span class="mono">kpis</span>, <span class="mono">delivered_stories</span>, <span class="mono">generated_at_utc</span>).</li>
+<li><b>AC2 (Intégration CLI) :</b> Appeler <span class="mono">write_status_json</span> depuis <span class="mono">cli.py</span> lors de <span class="mono">pulseboard build</span> (déployé automatiquement sur GitHub Pages dans <span class="mono">dist/</span>).</li>
+<li><b>AC3 (Lien UI) :</b> Ajouter un lien discret <span class="mono">status.json</span> (<span class="mono">data-testid="status-json-link"</span>) dans le pied de page de <span class="mono">index.html.j2</span>.</li>
+<li><b>AC4 (Tests &amp; BMAD) :</b> Tests <span class="mono">pytest</span> validant le schéma JSON, l'encodage UTF-8 et le lien HTML ; MAJ <span class="mono">architecture.md</span>, story BMAD + <span class="mono">sprint-status.yaml</span>.</li>
+</ul>
+</div>
+<div class="spacer"></div>
+<div class="col-panel">
+<span class="panel-badge badge-dark">POURQUOI CE CAS EN LIVE ?</span>
+<h3>Preuve back-end + API live</h3>
+<ul class="chk-list">
+<li><b>Public visé :</b> Architectes, DevOps, SRE, Lead Devs Python</li>
+<li><b>Traverse toute la stack :</b> <span class="mono">renderer.py</span>, <span class="mono">cli.py</span>, <span class="mono">index.html.j2</span>, <span class="mono">architecture.md</span>, <span class="mono">tests/</span></li>
+<li><b>Vérification live bluffante :</b> après merge, ouvrir <span class="mono">.../pulseboard-agy-bmad-demo/status.json</span> dans le navigateur affiche une vraie API JSON statique !</li>
+<li><b>Revue adversariale :</b> déterminisme JSON, <span class="mono">ensure_ascii=False</span> pour les accents français.</li>
+</ul>
+</div>
+</div>
+<div class="gate"><p class="gate-tag">INSERTION GITHUB</p><p class="gate-text">Issues → <b>New issue</b> → <i>BMAD Story</i> → coller titre + AC1–AC4 → labels <span class="mono">agy-ready</span>, <span class="mono">bmad-story</span>, <span class="mono">demo</span> → <b>Create</b>.</p></div>
+<span class="pg">10 / 11</span>
+</section>
+</div></div><details class="notes"><summary>Notes orateur</summary><p>Ce 3e cas séduit particulièrement les architectes et DevOps : il transforme un simple site statique en mini-API de supervision GitHub Pages (status.json), tout en testant la conception Python pure et la mise à jour de docs/architecture.md.</p></details></div>
+
+<!-- SLIDE 11 : PLAN B & CLÔTURE -->
+<div class="sld-wrap"><div class="sld-frame"><div class="sld-stage" style="--n:11"><section id="plan-b" class="dark">
+<p class="eyebrow">PLAN B &amp; PHRASES CLÉS DE CLÔTURE</p>
+<h2>Garder la maîtrise de bout en bout en direct</h2>
+<div class="tk">
+<div class="tk-row"><p class="tk-n">1</p><div class="tk-text"><p class="tk-h">Si le run live prend plus de 2 minutes</p><p class="tk-b">Basculer sur la <b>PR #4</b> (<span class="mono">STORY-003</span> bandeau d'annonce) et ses logs BMAD v7.2.1 (slides 5–6), commenter les 3 corrections adversariales, puis revenir voir la PR live terminée.</p></div></div>
+<div class="tk-row"><p class="tk-n">2</p><div class="tk-text"><p class="tk-h">Si GitHub Pages garde l'ancien cache après merge</p><p class="tk-b">Vérifier la coche verte dans l'onglet <i>Actions</i> (30–45 s), puis faire <span class="mono">Ctrl+F5</span> ou ajouter <span class="mono">?v=2</span> à l'URL.</p></div></div>
+<div class="tk-row"><p class="tk-n">3</p><div class="tk-text"><p class="tk-h">Si l'agent pose le label agy-blocked</p><p class="tk-b">Transformez-le en atout : l'agent applique BMAD au lieu d'halluciner. Répondez à sa question en commentaire, remettez <span class="mono">agy-ready</span> et relancez.</p></div></div>
+<div class="tk-row"><p class="tk-n">4</p><div class="tk-text"><p class="tk-h">Si on vous demande « Combien ça coûte en tokens / infra ? »</p><p class="tk-b">Rappelez le point différenciant : <b>sandbox cloud managé Google Antigravity + jetons inclus dans l'abonnement AGY</b> — zéro clé API externe, zéro VM GCP.</p></div></div>
+<div class="tk-row"><p class="tk-n">5</p><div class="tk-text"><p class="tk-h">Conclusion en une phrase</p><p class="tk-b"><i>« Une Issue GitHub → 4 personas BMAD v7.2.1 dans le sandbox AGY → 25+ tests pytest &amp; QA GATE: PASS → PR gouvernée par la CI → site live en 40 s. »</i></p></div></div>
+</div>
+<span class="pg">11 / 11</span>
+</section>
+</div></div><details class="notes"><summary>Notes orateur</summary><p>Terminer en laissant le site live GitHub Pages affiché à l'écran (ou en partageant l'URL du dépôt public pour que les participants puissent rejouer la démo chez eux grâce à slides/CONFIG.html).</p></details></div>
+
+<script>(function(){var N='http://www.w3.org/2000/svg';
+document.querySelectorAll('x-connector').forEach(function(c){
+var s=getComputedStyle(c),w=parseFloat(s.borderTopWidth)||3,st=s.borderTopStyle,col=s.color,
+a=['x1','y1','x2','y2'].map(function(k){return c.getAttribute(k)}),abs=a.every(function(v){return v!==null}),
+W,H,p,h=c.getAttribute('head')||'end',hs=h==='both'||h==='start',he=h==='both'||h==='end';
+if(c.hasAttribute('head-start'))hs=c.getAttribute('head-start')!=='none';
+if(c.hasAttribute('head-end'))he=c.getAttribute('head-end')!=='none';
+c.style.border='0';
+if(abs){a=a.map(Number);W=1920;H=1080;
+c.style.cssText+=';position:absolute;left:0;top:0;width:1920px;height:1080px;margin:0;padding:0;pointer-events:none';
+var r=c.getAttribute('route'),x1=a[0],y1=a[1],x2=a[2],y2=a[3],m=(x1+x2)/2;
+p=r==='hv'?[[x1,y1],[x2,y1],[x2,y2]]:r==='vh'?[[x1,y1],[x1,y2],[x2,y2]]:r==='elbow'?[[x1,y1],[m,y1],[m,y2],[x2,y2]]:[[x1,y1],[x2,y2]];}
+else{var vert=c.offsetWidth<=w&&c.offsetHeight>w;W=Math.max(c.offsetWidth,w*5);H=Math.max(c.offsetHeight,w*5);
+c.style.width=W+'px';c.style.height=H+'px';c.style.flex='none';
+p=vert?[[W/2,0],[W/2,H]]:[[0,H/2],[W,H/2]];}
+var v=document.createElementNS(N,'svg');v.setAttribute('width',W);v.setAttribute('height',H);v.style.display='block';v.style.overflow='visible';
+function el(t,o){var e=document.createElementNS(N,t);for(var k in o)e.setAttribute(k,o[k]);v.appendChild(e)}
+var q=p.map(function(x){return x.slice()});
+function head(i,j){var T=p[i],F=p[j],d=Math.hypot(T[0]-F[0],T[1]-F[1]);if(!d)return;
+var ux=(T[0]-F[0])/d,uy=(T[1]-F[1])/d,L=Math.max(w*3.5,10),bx=T[0]-ux*L,by=T[1]-uy*L;
+q[i]=[T[0]-ux*L*.8,T[1]-uy*L*.8];
+el('polygon',{points:T+' '+(bx-uy*L*.55)+','+(by+ux*L*.55)+' '+(bx+uy*L*.55)+','+(by-ux*L*.55),fill:col})}
+if(he)head(p.length-1,p.length-2);if(hs)head(0,1);
+el('polyline',{points:q.join(' '),fill:'none',stroke:col,'stroke-width':w,'stroke-dasharray':st==='dashed'?w*3+' '+w*2:st==='dotted'?w+' '+w:'none'});
+c.appendChild(v)})})();(function(){function f(){var w=Math.min(document.documentElement.clientWidth-32,1920),k=w/1920;document.querySelectorAll('.sld-frame').forEach(function(e){e.style.width=w+'px';e.style.height=1080*k+'px';e.firstElementChild.style.transform='scale('+k+')'})}addEventListener('resize',f);f()})();</script></body></html>
