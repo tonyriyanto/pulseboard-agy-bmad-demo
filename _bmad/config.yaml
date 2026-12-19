@@ -1,0 +1,37 @@
+# Configuration BMAD-METHOD pour PulseBoard
+project:
+  name: PulseBoard
+  language: python
+  python_version: "3.11+"
+  methodology: BMAD-METHOD
+
+artifacts:
+  prd: docs/prd.md
+  architecture: docs/architecture.md
+  stories_dir: docs/stories
+
+workflow:
+  trigger_label: agy-ready
+  pr_opened_label: agy-pr-opened
+  blocked_label: agy-blocked
+  max_issues_per_run: 1
+  branch_prefix: "feat/issue-"
+  require_tests_passing: true
+  build_command: "python -m pulseboard build"
+  test_command: "pytest"
+  lint_command: "ruff check ."
+
+story_conventions:
+  filename_pattern: "story-NNN-slug.md"
+  valid_statuses:
+    - Draft
+    - Ready
+    - In Progress
+    - Ready for Review
+    - Done
+  frontmatter_required_fields:
+    - id
+    - title
+    - status
+    - issue
+    - delivered_by
