@@ -1,6 +1,7 @@
 project_name: "PulseBoard"
 subtitle: "Tableau de bord KPI & Santé — Piloté par AGY Cloud × BMAD"
 environment: "Production · GitHub Pages"
+announcement: "Démo live AGY Cloud × BMAD-METHOD v7.2.1 — Tableau de bord mis à jour automatiquement via GitHub"
 
 kpis:
   - id: uptime

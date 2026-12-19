@@ -46,6 +46,40 @@
       margin: 0 auto;
     }
 
+    .announcement-banner {
+      background: linear-gradient(135deg, #eff6ff 0%, #eef2ff 100%);
+      border: 1px solid #bfdbfe;
+      border-left: 4px solid var(--accent);
+      border-radius: 12px;
+      padding: 14px 20px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--text-primary);
+      font-size: 0.94rem;
+    }
+
+    .announcement-badge {
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .announcement-text {
+      font-weight: 500;
+      color: var(--text-primary);
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
     .header {
       background: var(--bg-card);
       border: 1px solid var(--border-color);
@@ -332,6 +366,10 @@
     }
 
     @media (max-width: 640px) {
+      .announcement-banner {
+        flex-wrap: wrap;
+        padding: 12px 16px;
+      }
       .header {
         padding: 20px;
       }
@@ -346,6 +384,12 @@
 </head>
 <body>
   <div class="container">
+    {% if board.announcement | trim %}
+    <div class="announcement-banner" role="status" data-testid="announcement-banner">
+      <span class="announcement-badge">Annonce</span>
+      <span class="announcement-text">{{ board.announcement | trim }}</span>
+    </div>
+    {% endif %}
     <header class="header">
       <div>
         <div class="header-meta">

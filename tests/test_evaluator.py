@@ -97,3 +97,28 @@ def test_build_view_model_formats_timestamp_and_label() -> None:
     assert vm.health_score_level == "good"
     assert vm.generated_at_utc == "2026-12-19 15:00 UTC"
     assert len(vm.delivered_stories) == 1
+    assert vm.announcement == ""
+
+
+def test_build_view_model_strips_announcement() -> None:
+    fixed_dt = datetime(2026, 12, 19, 15, 0, tzinfo=timezone.utc)
+    board_with_msg = BoardData(
+        project_name="PulseBoard",
+        subtitle="Demo",
+        environment="Prod",
+        kpis=(_kpi("ok", 1),),
+        announcement="  Déploiement en cours  ",
+    )
+    vm_with_msg = build_view_model(board_with_msg, (), generated_at=fixed_dt)
+    assert vm_with_msg.announcement == "Déploiement en cours"
+
+    board_whitespace = BoardData(
+        project_name="PulseBoard",
+        subtitle="Demo",
+        environment="Prod",
+        kpis=(_kpi("ok", 1),),
+        announcement="   \n  ",
+    )
+    vm_whitespace = build_view_model(board_whitespace, (), generated_at=fixed_dt)
+    assert vm_whitespace.announcement == ""
+

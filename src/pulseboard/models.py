@@ -34,6 +34,7 @@ class BoardData:
     subtitle: str
     environment: str
     kpis: tuple[KpiMetric, ...] = field(default_factory=tuple)
+    announcement: str = ""
 
 
 @dataclass(frozen=True)
@@ -73,3 +74,4 @@ class DashboardViewModel:
     summary: StatusSummary
     delivered_stories: tuple[BmadStory, ...]
     generated_at_utc: str
+    announcement: str = ""
