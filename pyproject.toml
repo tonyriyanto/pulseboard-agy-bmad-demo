@@ -32,6 +32,7 @@ testpaths = ["tests"]
 [tool.ruff]
 line-length = 100
 target-version = "py311"
+exclude = [".agents", "_bmad", "_bmad-output", "dist"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "W"]

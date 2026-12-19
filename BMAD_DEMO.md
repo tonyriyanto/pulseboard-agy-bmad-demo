@@ -144,15 +144,16 @@ Avant de déclencher (ou laisser passer) le cycle `agy`, vérifiez ces **4 point
 1. **Déclenchement :**
    - Si vous êtes à 1–2 min de l'heure pile : attendez le déclenchement naturel du cron horaire.
    - Sinon : allez sur l'**Onglet 4 (Antigravity Cloud)**, rappelez que le prochain passage automatique aura lieu à l'heure pile, puis cliquez sur **Run now** pour lancer le cycle immédiatement devant le public.
-2. **Commenter en direct les étapes visibles dans les logs du run cloud :**
-   - **Étape 1 (Découverte GitHub)** : `agy` détecte la nouvelle Issue `agy-ready`.
-   - **Étape 2 (BMAD — PM & Architect)** : lecture de `docs/prd.md` & `docs/architecture.md`, puis création automatique de `docs/stories/story-00X-dark-mode.md` avec critères d'acceptation structurés.
-   - **Étape 3 (BMAD — Dev Python)** : création de la branche `feat/issue-X-dark-mode`, modification du template `templates/index.html.j2` (et du code Python si nécessaire), écriture des tests dans `tests/`.
-   - **Étape 4 (BMAD — QA)** : exécution de `pytest` et `python -m pulseboard build` directement dans le sandbox cloud.
-   - **Étape 5 (Livraison GitHub)** : push de la branche, ouverture de la Pull Request, commentaire sur l'Issue et bascule du label `agy-ready` → `agy-pr-opened`.
+2. **Commenter en direct les 4 phases BMAD-METHOD v7.2.1 visibles dans les logs du run cloud :**
+   - **Découverte GitHub** : `agy` détecte la nouvelle Issue `agy-ready` et charge `AGENTS.md`, `_bmad/config.toml` et `docs/sprint-status.yaml`.
+   - **Phase 1/4 — `[BMAD · John (PM) & Sofia (PO)]`** : lecture de `.agents/skills/bmad-agent-pm` + `docs/prd.md`, création de `docs/stories/story-00X-dark-mode.md` (critères d'acceptation AC1..ACn) et inscription dans `docs/sprint-status.yaml`.
+   - **Phase 2/4 — `[BMAD · Winston (Architect)]`** : lecture de `.agents/skills/bmad-agent-architect` + `docs/architecture.md`, rédaction de la section Conception Technique & risques.
+   - **Phase 3/4 — `[BMAD · Amelia (Dev)]`** : création de la branche `feat/issue-X-dark-mode`, modification du template `templates/index.html.j2` / code Python, écriture des tests `pytest` reliés 1-à-1 aux AC.
+   - **Phase 4/4 — `[BMAD · Adversarial Code Review & QA Gate]`** : revue critique du diff, exécution de `pytest`, `ruff check .` et `python -m pulseboard build` dans le sandbox cloud, verdict **`QA GATE: PASS`**, passage du statut à `Done` dans la story et `docs/sprint-status.yaml`.
+   - **Livraison GitHub** : push de la branche, ouverture de la Pull Request avec le tableau des **4 Quality Gates BMAD**, commentaire sur l'Issue et bascule du label `agy-ready` → `agy-pr-opened`.
 
 > **Astuce d'animation pendant les ~60–90 s d'exécution de l'agent :**
-> Ne restez pas silencieux devant un spinner ! Profitez de ce moment pour revenir sur l'**Onglet 3** et inspecter en détail la **PR pré-démo (H-1)** : montrez le diff de la story BMAD, les tests unitaires écrits par l'agent et le respect des règles d'architecture.
+> Ne restez pas silencieux devant un spinner ! Profitez de ce moment pour revenir sur l'**Onglet 3** et montrer le dossier `.agents/skills/` (les 26 skills officiels BMAD v7.2.1 installés pour Antigravity), `docs/sprint-status.yaml`, ainsi que l'historique de la **PR #2** (`https://github.com/tonyriyanto/pulseboard-agy-bmad-demo/pull/2`).
 
 ---
 
