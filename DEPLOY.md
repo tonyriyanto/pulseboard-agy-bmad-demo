@@ -113,17 +113,35 @@ Commande exécutée (payload JSON envoyé à `PUT /repos/tonyriyanto/pulseboard-
 
 ---
 
-## 3. Dernière étape manuelle : Antigravity Cloud (`agy`)
+## 3. Étape finale OBLIGATOIREMENT MANUELLE : Antigravity Cloud (`agy`)
 
-La configuration GitHub est 100 % terminée. Il ne reste plus qu'à connecter le dépôt dans **Google Antigravity Cloud** :
+> **⚠️ ACTION MANUELLE REQUISE — NON AUTOMATISABLE VIA CLI/API**
+>
+> Contrairement à toute la configuration GitHub ci-dessus, la connexion du dépôt à **Google Antigravity Cloud (Remote Agents)** et l'activation de l'**Automation planifiée** doivent **impérativement être réalisées manuellement par un humain** :
+> 1. **Autorisation GitHub OAuth interactive** : l'association du dépôt à un projet Remote Agents exige une validation OAuth explicite.
+> 2. **Activation de la tâche planifiée Cloud** : la CLI `agy` ne propose pas de commande non-interactive pour créer et activer une *Scheduled Automation* dans le cloud (un timer local `/schedule` ne convient pas car il s'arrête dès que le poste local est éteint).
 
-1. Ouvrir **https://antigravity.google.com** et connecter le dépôt `tonyriyanto/pulseboard-agy-bmad-demo` (avec les droits `Contents`, `Issues`, `Pull requests` en lecture/écriture).
-2. Créer une **Automation planifiée** (`/automation` ou onglet *Automations*) :
+La configuration GitHub est 100 % terminée. Choisissez l'une des **2 procédures manuelles** ci-dessous (< 1 minute) :
+
+### Option A — Via l'interface web (recommandé, le plus rapide)
+1. Ouvrir **https://antigravity.google.com** et se connecter avec un compte éligible aux Remote Agents (Google AI Pro/Ultra, Workspace éligible ou projet GCP).
+2. Cliquer sur **Create Project** (ex. `pulseboard-agy-bmad-demo`) → **Add Resource → GitHub**.
+3. Valider l'autorisation **GitHub OAuth** et sélectionner le dépôt **`tonyriyanto/pulseboard-agy-bmad-demo`** (droits `Contents`, `Issues`, `Pull requests` en lecture/écriture).
+4. Ouvrir l'onglet **Automations** → **Create with Prompt** (ou taper `/automation` dans une conversation de ce projet) :
    - **Nom** : `PulseBoard Hourly BMAD Worker`
    - **Fréquence (Cron)** : `0 * * * *` (toutes les heures, fuseau `Europe/Paris`)
-   - **Prompt** : copier-coller le prompt autonome défini dans la **section 5 de [SPEC.md](SPEC.md)**
-   - **Statut** : `Active`
-3. Lancer un **test manuel (*Run now*)** pour vérifier le comportement à vide, puis suivre le déroulé de [BMAD_DEMO.md](BMAD_DEMO.md).
+   - **Prompt** : copier-coller intégralement le prompt autonome de la **section 5 de [SPEC.md](SPEC.md)**
+5. Cliquer sur **Run now** pour valider une première exécution à vide, puis basculer manuellement l'Automation de **Paused** à **Active**.
+
+### Option B — Depuis le terminal via une session interactive `agy --remote-agent`
+1. Lancer une session cloud interactive dédiée au projet :
+   ```powershell
+   agy --remote-agent --new-project
+   ```
+2. Dans la session interactive, exécuter `/projects` → **Add Resource → GitHub**, compléter l'autorisation OAuth et sélectionner **`tonyriyanto/pulseboard-agy-bmad-demo`**.
+3. Dans cette même session remote, exécuter `/automation`, configurer la cadence horaire (`0 * * * *`, fuseau `Europe/Paris`), fournir le prompt autonome de la **section 5 de [SPEC.md](SPEC.md)**, puis valider et activer l'Automation (**Active**).
+
+Une fois l'Automation active, suivez le déroulé de **[BMAD_DEMO.md](BMAD_DEMO.md)** pour tester une première Issue `agy-ready` et préparer la démonstration.
 
 ---
 
