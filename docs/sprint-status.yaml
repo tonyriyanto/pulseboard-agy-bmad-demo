@@ -35,6 +35,7 @@ stories:
     slug: announcement-banner
     file: docs/stories/story-003-announcement-banner.md
     issue: "#3"
+    pr: "#4"
     status: done
     gates:
       pm: pass
