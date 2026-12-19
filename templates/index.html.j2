@@ -95,6 +95,13 @@
       gap: 8px;
     }
 
+    .header-badges {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
     .status-badge {
       display: inline-flex;
       align-items: center;
@@ -113,32 +120,38 @@
     }
 
     .status-operational,
-    .status-ok {
+    .status-ok,
+    .health-good {
       background: var(--ok-bg);
       color: var(--ok-text);
     }
     .status-operational .status-dot,
-    .status-ok .status-dot {
+    .status-ok .status-dot,
+    .health-good .status-dot {
       background: var(--ok-dot);
     }
 
     .status-degraded,
-    .status-warning {
+    .status-warning,
+    .health-moderate {
       background: var(--warning-bg);
       color: var(--warning-text);
     }
     .status-degraded .status-dot,
-    .status-warning .status-dot {
+    .status-warning .status-dot,
+    .health-moderate .status-dot {
       background: var(--warning-dot);
     }
 
     .status-outage,
-    .status-critical {
+    .status-critical,
+    .health-poor {
       background: var(--critical-bg);
       color: var(--critical-text);
     }
     .status-outage .status-dot,
-    .status-critical .status-dot {
+    .status-critical .status-dot,
+    .health-poor .status-dot {
       background: var(--critical-dot);
     }
 
@@ -325,6 +338,9 @@
       .header-right {
         align-items: flex-start;
       }
+      .header-badges {
+        justify-content: flex-start;
+      }
     }
   </style>
 </head>
@@ -340,9 +356,15 @@
         <p>{{ board.subtitle }}</p>
       </div>
       <div class="header-right">
-        <div class="status-badge status-{{ board.overall_status }}" data-testid="overall-status">
-          <span class="status-dot"></span>
-          <span>Statut global : {{ board.overall_label }}</span>
+        <div class="header-badges">
+          <div class="status-badge health-{{ board.health_score_level }}" data-testid="health-score">
+            <span class="status-dot"></span>
+            <span>Score de santé : {{ board.health_score }}/100</span>
+          </div>
+          <div class="status-badge status-{{ board.overall_status }}" data-testid="overall-status">
+            <span class="status-dot"></span>
+            <span>Statut global : {{ board.overall_label }}</span>
+          </div>
         </div>
         <span class="timestamp">Dernière génération : {{ board.generated_at_utc }}</span>
       </div>

@@ -7,6 +7,7 @@ from typing import Literal
 
 KpiStatus = Literal["ok", "warning", "critical"]
 OverallStatus = Literal["operational", "degraded", "outage"]
+HealthScoreLevel = Literal["good", "moderate", "poor"]
 
 VALID_KPI_STATUSES: frozenset[str] = frozenset({"ok", "warning", "critical"})
 
@@ -66,6 +67,8 @@ class DashboardViewModel:
     environment: str
     overall_status: OverallStatus
     overall_label: str
+    health_score: int
+    health_score_level: HealthScoreLevel
     kpis: tuple[KpiMetric, ...]
     summary: StatusSummary
     delivered_stories: tuple[BmadStory, ...]

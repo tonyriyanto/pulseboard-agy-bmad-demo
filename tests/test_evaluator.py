@@ -2,7 +2,13 @@
 
 from datetime import datetime, timezone
 
-from pulseboard.evaluator import build_view_model, compute_overall_status, summarize_kpis
+from pulseboard.evaluator import (
+    build_view_model,
+    compute_health_score,
+    compute_health_score_level,
+    compute_overall_status,
+    summarize_kpis,
+)
 from pulseboard.models import BmadStory, BoardData, KpiMetric
 
 
@@ -24,6 +30,35 @@ def test_compute_overall_status_rules() -> None:
         compute_overall_status((_kpi("ok", 1), _kpi("warning", 2), _kpi("critical", 3)))
         == "outage"
     )
+
+
+def test_compute_health_score_rules() -> None:
+    assert compute_health_score(()) == 0
+    assert compute_health_score([]) == 0
+    assert compute_health_score((_kpi("ok", 1), _kpi("ok", 2))) == 100
+    assert compute_health_score((_kpi("critical", 1), _kpi("critical", 2))) == 20
+    assert (
+        compute_health_score((_kpi("ok", 1), _kpi("warning", 2), _kpi("critical", 3)))
+        == 60
+    )
+    assert (
+        compute_health_score(
+            (_kpi("ok", 1), _kpi("ok", 2), _kpi("warning", 3), _kpi("ok", 4))
+        )
+        == 90
+    )
+    # 260 / 3 = 86.666... -> rounded to 87
+    assert compute_health_score((_kpi("ok", 1), _kpi("ok", 2), _kpi("warning", 3))) == 87
+
+
+def test_compute_health_score_level_thresholds() -> None:
+    assert compute_health_score_level(100) == "good"
+    assert compute_health_score_level(80) == "good"
+    assert compute_health_score_level(79) == "moderate"
+    assert compute_health_score_level(50) == "moderate"
+    assert compute_health_score_level(49) == "poor"
+    assert compute_health_score_level(20) == "poor"
+    assert compute_health_score_level(0) == "poor"
 
 
 def test_summarize_kpis_counts_accurately() -> None:
@@ -58,5 +93,7 @@ def test_build_view_model_formats_timestamp_and_label() -> None:
     vm = build_view_model(board, stories, generated_at=fixed_dt)
     assert vm.overall_status == "degraded"
     assert vm.overall_label == "Dégradé"
+    assert vm.health_score == 80
+    assert vm.health_score_level == "good"
     assert vm.generated_at_utc == "2026-12-19 15:00 UTC"
     assert len(vm.delivered_stories) == 1

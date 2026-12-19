@@ -53,6 +53,40 @@ def test_render_dashboard_html_contains_kpis_and_stories() -> None:
     assert "STORY-001" in html
     assert "Socle MVP" in html
     assert "Statut global : Opérationnel" in html
+    assert "Score de santé : 100/100" in html
+    assert "health-good" in html
+
+
+def test_render_dashboard_html_health_score_levels() -> None:
+    fixed_dt = datetime(2026, 12, 19, 16, 0, tzinfo=timezone.utc)
+
+    moderate_board = BoardData(
+        project_name="PulseBoard",
+        subtitle="Moderate",
+        environment="CI",
+        kpis=(
+            KpiMetric(id="k1", name="Latence", value=250, unit="ms", status="warning"),
+        ),
+    )
+    moderate_html = render_dashboard_html(
+        build_view_model(moderate_board, (), generated_at=fixed_dt), TEMPLATES_DIR
+    )
+    assert "Score de santé : 60/100" in moderate_html
+    assert "health-moderate" in moderate_html
+
+    poor_board = BoardData(
+        project_name="PulseBoard",
+        subtitle="Poor",
+        environment="CI",
+        kpis=(
+            KpiMetric(id="k1", name="Erreurs", value=50, unit="%", status="critical"),
+        ),
+    )
+    poor_html = render_dashboard_html(
+        build_view_model(poor_board, (), generated_at=fixed_dt), TEMPLATES_DIR
+    )
+    assert "Score de santé : 20/100" in poor_html
+    assert "health-poor" in poor_html
 
 
 def test_cli_build_creates_index_html(tmp_path: Path) -> None:
@@ -76,4 +110,7 @@ def test_cli_build_creates_index_html(tmp_path: Path) -> None:
     assert index_file.is_file()
     content = index_file.read_text(encoding="utf-8")
     assert "PulseBoard" in content
+    assert "Score de santé : 90/100" in content
+    assert "health-good" in content
     assert "STORY-001" in content
+    assert "STORY-002" in content
