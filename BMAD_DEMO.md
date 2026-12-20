@@ -27,7 +27,7 @@ Ce document est le **conducteur complet** pour présenter en direct la démo **P
 - [ ] Le dépôt GitHub est à jour sur `main` et **GitHub Pages** affiche bien PulseBoard v0.1.
 - [ ] L'Automation horaire `PulseBoard Hourly BMAD Worker` (`0 * * * *`) est **Active** sur Antigravity Cloud.
 - [ ] Un run à vide (sans Issue `agy-ready`) apparaît dans l'historique des exécutions (prouve le comportement propre sans bruit).
-- [ ] La protection de branche `main` + le workflow CI (`pytest`) sont actifs et testés.
+- [ ] La protection de branche `main` (`enforce_admins: true` + CI `test-and-build`) et le **relecteur requis** sur l'environnement `github-pages` sont actifs et testés (HITL 4 portes).
 
 ### H-2 (Préparation de la preuve horaire)
 - [ ] Créer une **Issue pré-démo** (ex. *Scénario B — Carte KPI Couverture de tests*) avec le label `agy-ready`.
@@ -170,8 +170,8 @@ Avant de déclencher (ou laisser passer) le cycle `agy`, vérifiez ces **4 point
      2. `templates/index.html.j2` / `src/pulseboard/...` (l'implémentation)
      3. `tests/test_renderer.py` (les nouveaux tests `pytest`)
    - Vérifier que le check **GitHub Actions CI (`test-and-build`)** est **vert ✅**.
-3. **Cliquer sur `Merge pull request` → `Confirm merge`** :
-   - Aller rapidement dans l'onglet **Actions** pour montrer le workflow `Deploy GitHub Pages` qui tourne automatiquement (~20 à 40 secondes).
+3. **Cliquer sur `Merge pull request` → `Confirm merge` (HITL #3), puis approuver le déploiement (HITL #4)** :
+   - Aller dans l'onglet **Actions** → ouvrir le run `Deploy PulseBoard to GitHub Pages` en attente → cliquer sur **Review deployments → `github-pages` → Approve and deploy** (~20 à 40 secondes).
 4. **Revenir sur l'Onglet 1 (GitHub Pages — PulseBoard live)** :
    - Faire un rechargement forcé (`Ctrl+F5` / `Cmd+Shift+R`).
    - **Effet « Waouh » :**
@@ -239,7 +239,7 @@ Choisissez le scénario le mieux adapté à votre public (ou enchaînez-en deux 
 - **« Quelle est la différence entre BMAD et un simple prompt donné à une IA ? »**
   > Un prompt unique perd le contexte d'une exécution à l'autre et génère souvent du code incohérent. BMAD impose une mémoire structurée dans Git (PRD, Architecture, Stories avec critères d'acceptation) et sépare les responsabilités (analyse, conception, implémentation, QA), ce qui rend l'exécution autonome fiable sur la durée.
 - **« Est-ce que l'agent peut casser la production ? »**
-  > Non : il s'exécute dans un sandbox cloud isolé, travaille sur une branche dédiée, ne peut pas pusher sur `main` (branche protégée), doit faire passer la CI (`pytest` + lint), et la décision finale de merge reste humaine.
+  > Non : notre architecture applique un **HITL (Human-in-the-Loop) en 4 portes** : déclenchement explicite par label `agy-ready` (#1), escalade `agy-blocked` si ambigu (#2), protection de `main` (`enforce_admins: true` + CI obligatoire + interdiction d'auto-merge, #3) et **approbation humaine du déploiement** sur l'environnement `github-pages` (#4). En démo solo, l'agent partage l'identité OAuth du mainteneur ; en entreprise, un second compte relecteur verrouille strictement la séparation des rôles.
 - **« Que se passe-t-il si aucune Issue n'est prête pendant plusieurs heures ? »**
   > L'agent vérifie les Issues `agy-ready`, constate que le backlog est vide et s'arrête immédiatement sans créer ni branche ni commit.
 - **« Peut-on transposer ce modèle en entreprise ? »**

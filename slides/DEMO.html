@@ -179,7 +179,7 @@ h3 { font-family:'Space Grotesk', Arial, sans-serif; font-size:28px; font-weight
 <h3>Matérialiser l'état initial (30 secondes)</h3>
 <ul class="chk-list">
 <li><b>Site live :</b> montrer les 4 KPI, le score de santé, et constater l'<b>absence</b> de la nouvelle fonctionnalité choisie</li>
-<li><b>Bas de page :</b> noter le compteur <i>« Livré par AGY × BMAD »</i> (ex. 2 ou 3 stories avant votre ajout)</li>
+<li><b>Bas de page :</b> noter le compteur <i>« Livré par AGY × BMAD »</i> (<b>3 stories</b> : <span class="mono">STORY-001</span> à <span class="mono">STORY-003</span> + bandeau d'annonce déjà actifs)</li>
 <li><b>Issues GitHub :</b> aucune Issue <span class="mono">agy-ready</span> non traitée (prêt pour la création live)</li>
 <li><b>Pull Requests :</b> montrer les PR précédentes mergées (#2, #4) comme historique réel de runs cloud</li>
 </ul>
@@ -197,7 +197,7 @@ h3 { font-family:'Space Grotesk', Arial, sans-serif; font-size:28px; font-weight
 <div class="cards">
 <div class="card"><p class="card-num">01</p><h3>Acte 1 · Socle &amp; BMAD (3 min)</h3><p class="card-q"><b>Onglet 1 :</b> présenter PulseBoard live.<br><br><b>Onglet 2 :</b> ouvrir <span class="mono">.agents/skills/</span> (26 skills officiels BMAD v7.2.1), <span class="mono">docs/prd.md</span>, <span class="mono">docs/sprint-status.yaml</span> et <span class="mono">AGENTS.md</span>.</p><div class="spacer"></div><p class="card-by"><i>« La mémoire produit et architecture vit dans Git, pas dans un chat éphémère. »</i></p></div>
 <div class="card accent"><p class="card-num">02</p><h3>Acte 2 · Sandbox AGY (3 min)</h3><p class="card-q"><b>Onglet 4 :</b> montrer <span class="mono">PulseBoard Hourly BMAD Worker</span> : cron <b><span class="mono">0 * * * *</span></b>, statut <b>Active</b>, sandbox managé avec <b>jetons inclus dans l'abonnement AGY</b>, et historique des runs passés.</p><div class="spacer"></div><p class="card-by"><i>« Mon PC peut être éteint : l'agent veille chaque heure sur Gemini Cloud. »</i></p></div>
-<div class="card navy"><p class="card-num">03</p><h3>Acte 3 · Demande GitHub (2 min)</h3><p class="card-q"><b>Onglet 3 :</b> cliquer sur <b>New Issue</b> → template <i>BMAD Story</i> → coller l'un des <b>3 cas (slides 8–10)</b> → poser les labels <span class="mono">agy-ready</span>, <span class="mono">bmad-story</span>, <span class="mono">demo</span> → <b>Create</b>.</p><div class="spacer"></div><p class="card-by"><i>« Zéro IDE, zéro terminal local : je n'ai exprimé qu'un besoin métier. »</i></p></div>
+<div class="card navy"><p class="card-num">03</p><h3>Acte 3 · Issue GitHub (HITL #1)</h3><p class="card-q"><b>Onglet 3 :</b> cliquer sur <b>New Issue</b> → template <i>BMAD Story</i> → coller l'un des <b>3 cas (slides 8–10)</b> → ajouter explicitement <span class="mono">agy-ready</span> (+ <span class="mono">demo</span>) → <b>Create</b>.</p><div class="spacer"></div><p class="card-by"><i>« Zéro IDE, zéro code local : l'humain déclenche explicitement le besoin métier. »</i></p></div>
 </div>
 <div class="gate"><p class="gate-tag">RYTHME</p><p class="gate-text">À T+8 min, le public a compris la discipline <b>BMAD v7.2.1</b>, le modèle <b>sandbox AGY à jetons inclus</b>, et vient de voir le déclencheur créé en direct sur GitHub.</p></div>
 <span class="pg">03 / 11</span>
@@ -220,18 +220,18 @@ h3 { font-family:'Space Grotesk', Arial, sans-serif; font-size:28px; font-weight
 </div>
 <x-shape kind="arrow-right" class="ef-arrow"></x-shape>
 <div class="col-panel">
-<span class="panel-badge badge-ok">ACTE 5 · REVUE, MERGE &amp; PREUVE LIVE (3 MIN)</span>
+<span class="panel-badge badge-ok">ACTE 5 · HITL : REVUE, MERGE &amp; PREUVE LIVE (3 MIN)</span>
 <h3>Boucler de GitHub jusqu'au navigateur</h3>
 <ul class="chk-list">
 <li><b>Rafraîchir l'Issue :</b> label basculé <span class="mono">agy-ready</span> → <b><span class="mono">agy-pr-opened</span></b> + commentaire avec tableau des 4 Gates BMAD</li>
 <li><b>Ouvrir la Pull Request :</b> montrer <i>Files changed</i> (story, <span class="mono">sprint-status.yaml</span>, code, tests) + check CI <span class="mono">test-and-build</span> <b>vert ✅</b></li>
-<li><b>Cliquer sur Merge pull request</b> (l'humain reste décideur)</li>
-<li><b>Attendre ~35 s</b> dans <i>Actions</i> (<i>Deploy PulseBoard to GitHub Pages</i>)</li>
-<li><b>Onglet 1 + <span class="mono">Ctrl+F5</span> :</b> la nouvelle feature fonctionne en live + nouvelle story en bas de page !</li>
+<li><b>Cliquer sur Merge pull request</b> (<b>HITL #3</b> : auto-merge interdit, <span class="mono">enforce_admins: true</span>)</li>
+<li><b>Approuver le déploiement</b> dans <i>Actions → Review deployments → Approve</i> (<b>HITL #4</b> · <span class="mono">github-pages</span>)</li>
+<li><b>Onglet 1 + <span class="mono">Ctrl+F5</span> :</b> la nouvelle feature fonctionne en live + 4e story en bas de page !</li>
 </ul>
 </div>
 </div>
-<div class="gate"><p class="gate-tag">EFFET WAOUH</p><p class="gate-text">Le public voit littéralement son besoin GitHub traverser les <b>4 rôles BMAD</b>, passer la CI, puis transformer le site live <b>sans une seule commande locale</b>.</p></div>
+<div class="gate"><p class="gate-tag">EFFET WAOUH + HITL</p><p class="gate-text">Le public voit son besoin GitHub traverser les <b>4 rôles BMAD</b>, passer la CI, puis être validé par un humain (<b>HITL</b>) avant de transformer le site live <b>sans une seule commande locale</b>.</p></div>
 <span class="pg">04 / 11</span>
 </section>
 </div></div><details class="notes"><summary>Notes orateur</summary><p>Pendant les 60 à 90 secondes d'exécution d'AGY Cloud, ne jamais rester silencieux devant un spinner : c'est exactement le moment d'afficher la PR #4 (ou les slides 5 et 6) pour commenter la richesse de la revue adversariale BMAD.</p></details></div>
@@ -300,7 +300,7 @@ h3 { font-family:'Space Grotesk', Arial, sans-serif; font-size:28px; font-weight
 <li><span class="log-code">evaluator.py</span> : propagation normalisée <span class="log-code">board.announcement.strip()</span>.</li>
 <li><span class="log-code">index.html.j2</span> : CSS autonome <span class="log-code">.announcement-banner</span> + <span class="log-code">{% if board.announcement | trim %}</span> (<span class="log-code">data-testid="announcement-banner"</span>).</li>
 <li><span class="log-code">metrics.yaml</span> : texte démo <i>AGY Cloud × BMAD-METHOD v7.2.1</i>.</li>
-<li><span class="log-hl">8 tests pytest ajoutés</span> (<span class="log-code">test_loader</span>, <span class="log-code">test_evaluator</span>, <span class="log-code">test_renderer</span> : présent, vide/null, types invalides, échappement HTML).</li>
+<li><span class="log-hl">7 fonctions / 13 cas pytest ajoutés</span> (<span class="log-code">test_loader</span>, <span class="log-code">test_evaluator</span>, <span class="log-code">test_renderer</span> : présent, vide/null, types invalides, échappement HTML — total <b>25 passed</b>).</li>
 </ul>
 </div>
 <div class="log-block b-green">
@@ -316,9 +316,9 @@ h3 { font-family:'Space Grotesk', Arial, sans-serif; font-size:28px; font-weight
 </ul>
 </div>
 <div class="log-block span2">
-<div class="log-head"><span>Livraison GitHub — Pull Request &amp; Gouvernance</span><span class="log-ok">PR #4 OUVERTE</span></div>
+<div class="log-head"><span>Livraison GitHub — Pull Request &amp; Gouvernance HITL</span><span class="log-ok">PR #4 · HITL MERGE</span></div>
 <ul class="log-ul">
-<li><span class="log-hl">Pull Request #4</span> ouverte vers <span class="log-code">main</span> : <i>feat(story-003): ajouter le bandeau d'annonce configurable</i> (<span class="log-code">Closes #3</span>).</li>
+<li><span class="log-hl">Pull Request #4</span> ouverte vers <span class="log-code">main</span> : <i>feat(story-003): ajouter le bandeau d'annonce configurable</i> (<span class="log-code">Closes #3</span>) — <span class="log-ok">auto-merge interdit (attente revue humaine)</span>.</li>
 <li><span class="log-hl">Issue #3 mise à jour :</span> label <span class="log-code">agy-ready</span> retiré, label <span class="log-ok">agy-pr-opened</span> ajouté, commentaire posté avec lien PR + tableau des 4 Gates BMAD.</li>
 </ul>
 </div>
@@ -340,7 +340,7 @@ h3 { font-family:'Space Grotesk', Arial, sans-serif; font-size:28px; font-weight
 <li>Ouvrir <span class="mono">github.com/tonyriyanto/pulseboard-agy-bmad-demo/issues</span></li>
 <li>Cliquer sur <b>New issue</b> → choisir le template <b>BMAD Story (AGY Autonomous Task)</b></li>
 <li>Copier-coller le <b>Titre</b> et la <b>Description</b> de l'un des 3 cas des slides suivants (8, 9 ou 10)</li>
-<li>Vérifier dans la colonne droite <i>Labels</i> la présence de :<br><b><span class="mono">agy-ready</span></b> <i>(déclencheur obligatoire)</i> + <span class="mono">bmad-story</span> + <span class="mono">demo</span></li>
+<li>Ajouter explicitement dans la colonne droite <i>Labels</i> :<br><b><span class="mono">agy-ready</span></b> <i>(HITL #1 — non pré-coché par sécurité)</i> + <span class="mono">bmad-story</span> + <span class="mono">demo</span></li>
 <li>Cliquer sur <b>Create</b> → prêt pour le cron horaire ou <b>Run now</b> !</li>
 </ul>
 </div>
@@ -405,7 +405,7 @@ En tant qu'utilisateur de PulseBoard, je veux ...
 </ul>
 </div>
 </div>
-<div class="gate"><p class="gate-tag">INSERTION GITHUB</p><p class="gate-text">Issues → <b>New issue</b> → <i>BMAD Story</i> → coller le titre et les 4 AC ci-dessus → vérifier les 3 labels (<span class="mono">agy-ready</span>, <span class="mono">bmad-story</span>, <span class="mono">demo</span>) → <b>Create</b>.</p></div>
+<div class="gate"><p class="gate-tag">INSERTION GITHUB</p><p class="gate-text">Issues → <b>New issue</b> → <i>BMAD Story</i> → coller le titre et les 4 AC ci-dessus → ajouter explicitement <span class="mono">agy-ready</span> (HITL #1) + <span class="mono">demo</span> → <b>Create</b>.</p></div>
 <span class="pg">08 / 11</span>
 </section>
 </div></div><details class="notes"><summary>Notes orateur</summary><p>C'est le meilleur cas n°1 pour une démonstration grand public ou exécutive : aucun jargon technique nécessaire pour apprécier le changement avant/après sur GitHub Pages.</p></details></div>
@@ -444,7 +444,7 @@ En tant qu'utilisateur de PulseBoard, je veux ...
 </ul>
 </div>
 </div>
-<div class="gate"><p class="gate-tag">INSERTION GITHUB</p><p class="gate-text">Issues → <b>New issue</b> → <i>BMAD Story</i> → coller titre + AC1–AC4 → vérifier <span class="mono">agy-ready</span> → <b>Create</b> (ou via <span class="mono">gh issue create --body-file -</span>, slide 7).</p></div>
+<div class="gate"><p class="gate-tag">INSERTION GITHUB</p><p class="gate-text">Issues → <b>New issue</b> → <i>BMAD Story</i> → coller titre + AC1–AC4 → ajouter explicitement <span class="mono">agy-ready</span> (HITL #1) → <b>Create</b> (ou via <span class="mono">gh issue create --body-file -</span>, slide 7).</p></div>
 <span class="pg">09 / 11</span>
 </section>
 </div></div><details class="notes"><summary>Notes orateur</summary><p>Ce cas met particulièrement en valeur les critères d'acceptation orientés UX (notamment AC3 : état vide quand on clique sur Critiques alors que bugs critiques = 0).</p></details></div>
@@ -483,7 +483,7 @@ En tant qu'utilisateur de PulseBoard, je veux ...
 </ul>
 </div>
 </div>
-<div class="gate"><p class="gate-tag">INSERTION GITHUB</p><p class="gate-text">Issues → <b>New issue</b> → <i>BMAD Story</i> → coller titre + AC1–AC4 → labels <span class="mono">agy-ready</span>, <span class="mono">bmad-story</span>, <span class="mono">demo</span> → <b>Create</b>.</p></div>
+<div class="gate"><p class="gate-tag">INSERTION GITHUB</p><p class="gate-text">Issues → <b>New issue</b> → <i>BMAD Story</i> → coller titre + AC1–AC4 → ajouter explicitement <span class="mono">agy-ready</span> (HITL #1) + <span class="mono">demo</span> → <b>Create</b>.</p></div>
 <span class="pg">10 / 11</span>
 </section>
 </div></div><details class="notes"><summary>Notes orateur</summary><p>Ce 3e cas séduit particulièrement les architectes et DevOps : il transforme un simple site statique en mini-API de supervision GitHub Pages (status.json), tout en testant la conception Python pure et la mise à jour de docs/architecture.md.</p></details></div>
@@ -495,9 +495,9 @@ En tant qu'utilisateur de PulseBoard, je veux ...
 <div class="tk">
 <div class="tk-row"><p class="tk-n">1</p><div class="tk-text"><p class="tk-h">Si le run live prend plus de 2 minutes</p><p class="tk-b">Basculer sur la <b>PR #4</b> (<span class="mono">STORY-003</span> bandeau d'annonce) et ses logs BMAD v7.2.1 (slides 5–6), commenter les 3 corrections adversariales, puis revenir voir la PR live terminée.</p></div></div>
 <div class="tk-row"><p class="tk-n">2</p><div class="tk-text"><p class="tk-h">Si GitHub Pages garde l'ancien cache après merge</p><p class="tk-b">Vérifier la coche verte dans l'onglet <i>Actions</i> (30–45 s), puis faire <span class="mono">Ctrl+F5</span> ou ajouter <span class="mono">?v=2</span> à l'URL.</p></div></div>
-<div class="tk-row"><p class="tk-n">3</p><div class="tk-text"><p class="tk-h">Si l'agent pose le label agy-blocked</p><p class="tk-b">Transformez-le en atout : l'agent applique BMAD au lieu d'halluciner. Répondez à sa question en commentaire, remettez <span class="mono">agy-ready</span> et relancez.</p></div></div>
+<div class="tk-row"><p class="tk-n">3</p><div class="tk-text"><p class="tk-h">Si l'agent pose le label agy-blocked (HITL #2)</p><p class="tk-b">Transformez-le en atout : c'est la porte d'escalade <b>HITL</b> au lieu d'halluciner. Répondez à sa question en commentaire, remettez <span class="mono">agy-ready</span> et relancez.</p></div></div>
 <div class="tk-row"><p class="tk-n">4</p><div class="tk-text"><p class="tk-h">Si on vous demande « Combien ça coûte en tokens / infra ? »</p><p class="tk-b">Rappelez le point différenciant : <b>sandbox cloud managé Google Antigravity + jetons inclus dans l'abonnement AGY</b> — zéro clé API externe, zéro VM GCP.</p></div></div>
-<div class="tk-row"><p class="tk-n">5</p><div class="tk-text"><p class="tk-h">Conclusion en une phrase</p><p class="tk-b"><i>« Une Issue GitHub → 4 personas BMAD v7.2.1 dans le sandbox AGY → 25+ tests pytest &amp; QA GATE: PASS → PR gouvernée par la CI → site live en 40 s. »</i></p></div></div>
+<div class="tk-row"><p class="tk-n">5</p><div class="tk-text"><p class="tk-h">Conclusion en une phrase</p><p class="tk-b"><i>« Issue GitHub (HITL #1) → 4 personas BMAD v7.2.1 → 25+ tests &amp; QA PASS → PR + Merge (HITL #3) → Approbation Pages (HITL #4) → live ! »</i></p></div></div>
 </div>
 <span class="pg">11 / 11</span>
 </section>
