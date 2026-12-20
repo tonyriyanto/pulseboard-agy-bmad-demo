@@ -201,7 +201,7 @@ h3 { font-family:'Space Grotesk', Arial, sans-serif; font-size:29px; font-weight
 .venv/Scripts/python -m pulseboard build</div>
 </div>
 </div>
-<div class="gate"><p class="gate-tag">PRÊT À L'EMPLOI</p><p class="gate-text">Le fork contient déjà le socle Python, 12 tests <span class="mono">pytest</span>, <span class="mono">AGENTS.md</span>, les 26 skills <b>BMAD v7.2.1</b> et les workflows GitHub Actions : <b>rien à installer dans le code</b>.</p></div>
+<div class="gate"><p class="gate-tag">PRÊT À L'EMPLOI</p><p class="gate-text">Le fork contient déjà le socle Python, <b>25 tests <span class="mono">pytest</span></b>, <span class="mono">AGENTS.md</span> (règles HITL), les 26 skills <b>BMAD v7.2.1</b> et les workflows GitHub Actions : <b>rien à installer dans le code</b>.</p></div>
 <span class="pg">03 / 10</span>
 </section>
 </div></div><details class="notes"><summary>Notes orateur</summary><p>Rappeler que tout le framework BMAD v7.2.1 est déjà versionné dans .agents/skills/ et _bmad/ en mode copie (--copy). Le fork est immédiatement opérationnel sans relancer npx bmad-method.</p></details></div>
@@ -222,9 +222,9 @@ h3 { font-family:'Space Grotesk', Arial, sans-serif; font-size:29px; font-weight
 <span class="lbl" style="background:#B45309">demo</span>
 </div>
 <div class="spacer"></div><p class="card-by">Déclencheur principal : <span class="mono">agy-ready</span></p></div>
-<div class="card violet"><p class="card-num">D</p><h3>Protection de main</h3><p class="card-q"><b>Settings → Branches</b><br>Ajouter une règle sur <span class="mono">main</span> :<br>• Require a Pull Request<br>• Require status check <span class="mono">test-and-build</span><br>• <i>0 approval</i> si vous testez seul</p><div class="spacer"></div><p class="card-by">Bloque tout push direct sur <span class="mono">main</span></p></div>
+<div class="card violet"><p class="card-num">D</p><h3>Verrous HITL (main &amp; Pages)</h3><p class="card-q"><b>Branches → <span class="mono">main</span> :</b> PR + check <span class="mono">test-and-build</span> + <span class="mono">enforce_admins</span>.<br><br><b>Environments → <span class="mono">github-pages</span> :</b> cocher <b>Required reviewers</b> (approbation avant mise en ligne).</p><div class="spacer"></div><p class="card-by">HITL #3 (Merge) &amp; #4 (Publier)</p></div>
 </div>
-<div class="gate"><p class="gate-tag">CHECKPOINT</p><p class="gate-text">Ouvrez votre URL GitHub Pages : vous devez voir <b>PulseBoard</b> (4 KPI, score 90/100, 2 stories BMAD) en <b>HTTP 200</b> avant de passer à l'étape 3.</p></div>
+<div class="gate"><p class="gate-tag">CHECKPOINT</p><p class="gate-text">Ouvrez votre URL GitHub Pages : vous devez voir <b>PulseBoard</b> (4 KPI, score 90/100, bandeau d'annonce, <b>3 stories BMAD</b>) en <b>HTTP 200</b> avant de passer à l'étape 3.</p></div>
 <span class="pg">04 / 10</span>
 </section>
 </div></div><details class="notes"><summary>Notes orateur</summary><p>Sur un fork tout neuf, GitHub désactive parfois les Actions par défaut : penser à aller dans l'onglet Actions de votre fork et cliquer sur "I understand my workflows, go ahead and enable them" si GitHub le demande.</p></details></div>
@@ -249,7 +249,7 @@ gh api --method POST repos/$REPO/pages -f build_type=workflow
 
 <span class="code-c"># 3. Déclencher le premier déploiement GitHub Pages</span>
 gh workflow run pages.yml --repo $REPO</div>
-<p class="note"><b>Protection de branche <span class="mono">main</span> :</b> la commande JSON complète (<span class="mono">PUT /repos/$REPO/branches/main/protection</span>) est prête dans <span class="mono">DEPLOY.md</span> §2.5.</p>
+<p class="note"><b>Verrous HITL (<span class="mono">main</span> + <span class="mono">github-pages</span>) :</b> les commandes JSON complètes (<span class="mono">enforce_admins: true</span> et <span class="mono">required_reviewers</span>) sont prêtes dans <span class="mono">DEPLOY.md</span> §2.5–2.6.</p>
 <span class="pg">05 / 10</span>
 </section>
 </div></div><details class="notes"><summary>Notes orateur</summary><p>Ce slide est un gain de temps énorme pour les développeurs qui veulent rejouer le setup en atelier ou en POC client : 3 blocs de commandes gh et toute la partie GitHub est prête.</p></details></div>
@@ -313,13 +313,13 @@ gh workflow run pages.yml --repo $REPO</div>
 <h2>Déclencher votre première évolution 100 % depuis GitHub</h2>
 <table class="vf">
 <tr><th style="width:17%">Étape</th><th style="width:41%">Action à effectuer</th><th class="hl" style="width:42%">Ce que vous observez (Preuve)</th></tr>
-<tr><td>1 · État AVANT</td><td>Ouvrir votre URL GitHub Pages (<span class="mono">&lt;user&gt;.github.io/pulseboard-agy-bmad-demo/</span>).</td><td class="hl">Pas de bouton Mode sombre · 2 stories affichées en bas de page.</td></tr>
-<tr><td>2 · Nouvelle Issue</td><td>GitHub → <b>Issues → New Issue</b> (template <i>BMAD Story</i>). Coller le <b>Scénario A (Mode sombre)</b> de <span class="mono">BMAD_DEMO.md</span> §3 et poser le label <span class="mono">agy-ready</span>.</td><td class="hl">Issue ouverte avec label vert <span class="mono">agy-ready</span> · 0 ligne codée en local.</td></tr>
+<tr><td>1 · État AVANT</td><td>Ouvrir votre URL GitHub Pages (<span class="mono">&lt;user&gt;.github.io/pulseboard-agy-bmad-demo/</span>).</td><td class="hl">Pas de bouton Mode sombre · bandeau d'annonce actif · <b>3 stories</b> en bas de page.</td></tr>
+<tr><td>2 · Issue (HITL #1)</td><td>GitHub → <b>Issues → New Issue</b> (template <i>BMAD Story</i>). Coller le <b>Scénario A (Mode sombre)</b> de <span class="mono">BMAD_DEMO.md</span> §3 et poser explicitement <span class="mono">agy-ready</span>.</td><td class="hl">Issue ouverte avec label vert <span class="mono">agy-ready</span> (non pré-coché) · 0 ligne codée en local.</td></tr>
 <tr><td>3 · Run Sandbox AGY</td><td>Attendre l'heure pile (cron <span class="mono">0 * * * *</span>) <b>ou</b> cliquer sur <b>Run now</b> dans Antigravity Automations.</td><td class="hl">Trace cloud visible par 4 personas : <b>John/Sofia → Winston → Amelia → QA GATE: PASS</b>.</td></tr>
-<tr><td>4 · Revue de la PR</td><td>Rafraîchir l'Issue puis ouvrir la Pull Request générée par AGY (<span class="mono">feat/issue-…</span>).</td><td class="hl">Label passé à <span class="mono">agy-pr-opened</span> · tableau des 4 Gates BMAD · CI <span class="mono">test-and-build</span> <b>verte ✅</b>.</td></tr>
-<tr><td>5 · Merge &amp; Live</td><td>Cliquer sur <b>Merge pull request</b>, attendre ~40 s (onglet <i>Actions</i>), puis recharger GitHub Pages (<span class="mono">Ctrl+F5</span>).</td><td class="hl">Bouton <b>Mode sombre</b> fonctionnel en direct + nouvelle story ajoutée en bas de page !</td></tr>
+<tr><td>4 · Revue de la PR</td><td>Rafraîchir l'Issue puis ouvrir la Pull Request générée par AGY (<span class="mono">feat/issue-…</span>).</td><td class="hl">Label passé à <span class="mono">agy-pr-opened</span> · tableau des 4 Gates BMAD · CI <span class="mono">test-and-build</span> <b>verte ✅</b> (auto-merge interdit).</td></tr>
+<tr><td>5 · Merge &amp; Publier (HITL #3/#4)</td><td>Cliquer sur <b>Merge pull request</b>, puis dans <i>Actions</i> → <b>Review deployments → Approve and deploy</b> (<span class="mono">github-pages</span>), puis recharger (<span class="mono">Ctrl+F5</span>).</td><td class="hl">Bouton <b>Mode sombre</b> fonctionnel en direct + 4e story ajoutée en bas de page !</td></tr>
 </table>
-<div class="gate"><p class="gate-tag">ASTUCE REPLAY</p><p class="gate-text">Vous pouvez enchaîner d'autres tests en créant une nouvelle Issue <span class="mono">agy-ready</span> (ex. <i>Bandeau d'annonce</i>, <i>Filtre par statut</i>, <i>Nouveau KPI</i>) : <span class="mono">docs/sprint-status.yaml</span> s'incrémente automatiquement.</p></div>
+<div class="gate"><p class="gate-tag">ASTUCE REPLAY</p><p class="gate-text">Vous pouvez enchaîner d'autres tests en créant une nouvelle Issue <span class="mono">agy-ready</span> (ex. <i>Filtres par statut KPI</i>, <i>Export status.json</i>, <i>Nouveau KPI</i>) : <span class="mono">docs/sprint-status.yaml</span> s'incrémente automatiquement.</p></div>
 <span class="pg">08 / 10</span>
 </section>
 </div></div><details class="notes"><summary>Notes orateur</summary><p>Rappeler à la personne qui teste chez elle de ne pas oublier le label agy-ready sur l'Issue : sans ce label, l'Automation ignore volontairement l'Issue (ce qui permet de garder des brouillons ou discussions dans GitHub Issues sans déclencher l'agent).</p></details></div>
@@ -345,11 +345,11 @@ gh workflow run pages.yml --repo $REPO</div>
 <h2>Six coches vertes : votre environnement est 100 % opérationnel</h2>
 <div class="tk">
 <div class="tk-row"><p class="tk-n">1</p><div class="tk-text"><p class="tk-h">Fork public créé et site GitHub Pages accessible en HTTP 200</p><p class="tk-b">Votre tableau de bord initial s'affiche sur <span class="mono">https://&lt;VOTRE_USER&gt;.github.io/pulseboard-agy-bmad-demo/</span>.</p></div></div>
-<div class="tk-row"><p class="tk-n">2</p><div class="tk-text"><p class="tk-h">Labels, permissions Actions et protection de main configurés</p><p class="tk-b">Les 5 labels existent, Actions est en <span class="mono">write</span>, et <span class="mono">main</span> exige PR + check CI <span class="mono">test-and-build</span>.</p></div></div>
+<div class="tk-row"><p class="tk-n">2</p><div class="tk-text"><p class="tk-h">Labels, Actions et verrous HITL (main &amp; github-pages) configurés</p><p class="tk-b">Les 5 labels existent, <span class="mono">main</span> exige PR + CI + <span class="mono">enforce_admins</span>, et <span class="mono">github-pages</span> impose un relecteur requis.</p></div></div>
 <div class="tk-row"><p class="tk-n">3</p><div class="tk-text"><p class="tk-h">Fork connecté à Google Antigravity Cloud via OAuth</p><p class="tk-b">Votre projet sur <b>antigravity.google.com</b> pointe sur le bon compte GitHub avec votre abonnement AGY (jetons inclus).</p></div></div>
 <div class="tk-row"><p class="tk-n">4</p><div class="tk-text"><p class="tk-h">Automation horaire (0 * * * *) active et dry-run validé</p><p class="tk-b">Le prompt BMAD v7.2.1 (<span class="mono">SPEC.md</span> §5) est en place et le test à vide sort proprement sans bruit.</p></div></div>
 <div class="tk-row"><p class="tk-n">5</p><div class="tk-text"><p class="tk-h">Première Issue agy-ready transformée en PR BMAD verte</p><p class="tk-b">Trace des 4 personas (<span class="mono">QA GATE: PASS</span>), <span class="mono">docs/sprint-status.yaml</span> mis à jour, CI <span class="mono">pytest</span> + <span class="mono">ruff</span> verte.</p></div></div>
-<div class="tk-row"><p class="tk-n">6</p><div class="tk-text"><p class="tk-h">Merge validé et évolution visible en live sur GitHub Pages</p><p class="tk-b">En moins d'une minute après le merge, la fonctionnalité et sa nouvelle story apparaissent dans votre navigateur.</p></div></div>
+<div class="tk-row"><p class="tk-n">6</p><div class="tk-text"><p class="tk-h">Merge (HITL #3) &amp; déploiement (HITL #4) approuvés, site live à jour</p><p class="tk-b">Après merge puis approbation <span class="mono">github-pages</span>, la fonctionnalité et sa nouvelle story apparaissent dans votre navigateur.</p></div></div>
 </div>
 <span class="pg">10 / 10</span>
 </section>

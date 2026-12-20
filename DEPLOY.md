@@ -85,13 +85,13 @@ gh workflow run pages.yml --repo tonyriyanto/pulseboard-agy-bmad-demo
 
 ---
 
-### 2.5 Protection de la branche `main`
-Une règle de protection a été appliquée sur `main` via l'API GitHub afin de garantir la gouvernance en démonstration (aucun push direct autorisé pour l'agent, passage obligatoire par Pull Request + CI verte) :
+### 2.5 Protection de la branche `main` (Gouvernance HITL)
+Une règle de protection stricte a été appliquée sur `main` via l'API GitHub afin de garantir le **HITL (Human-in-the-Loop)** techniquement (aucun push direct autorisé même via un token OAuth admin, passage obligatoire par Pull Request + CI verte) :
 
-- **Pull Request obligatoire avant merge** (`required_pull_request_reviews`, `required_approving_review_count: 0` afin que le propriétaire du dépôt puisse merger seul pendant la démo).
+- **Pull Request obligatoire avant merge** (`required_pull_request_reviews`, `required_approving_review_count: 0` en mode démo solo afin que le propriétaire du dépôt puisse reviewer et merger lui-même ; à passer à `>= 1` avec compte bot dédié en entreprise).
 - **Check CI obligatoire** : `test-and-build` (job du workflow `.github/workflows/ci.yml`).
 - **Force push et suppression de branche désactivés** (`allow_force_pushes: false`, `allow_deletions: false`).
-- `enforce_admins: false` (permet au propriétaire du dépôt d'effectuer un ajustement d'urgence si nécessaire, tout en protégeant la branche pour tout contributeur/agent).
+- **`enforce_admins: true`** : applique strictement la protection y compris aux administrateurs (empêche techniquement l'agent connecté via l'OAuth du propriétaire de pusher directement sur `main` ou de contourner la CI).
 
 Commande exécutée (payload JSON envoyé à `PUT /repos/tonyriyanto/pulseboard-agy-bmad-demo/branches/main/protection`) :
 ```json
@@ -100,7 +100,7 @@ Commande exécutée (payload JSON envoyé à `PUT /repos/tonyriyanto/pulseboard-
     "strict": false,
     "contexts": ["test-and-build"]
   },
-  "enforce_admins": false,
+  "enforce_admins": true,
   "required_pull_request_reviews": {
     "required_approving_review_count": 0,
     "dismiss_stale_reviews": false
@@ -108,6 +108,29 @@ Commande exécutée (payload JSON envoyé à `PUT /repos/tonyriyanto/pulseboard-
   "restrictions": null,
   "allow_force_pushes": false,
   "allow_deletions": false
+}
+```
+
+---
+
+### 2.6 Environnement `github-pages` avec relecteur requis (HITL #4 — Publier)
+Un verrou d'approbation humaine a été activé sur l'environnement GitHub Actions `github-pages` : après le merge d'une PR sur `main`, le job `deploy` de `.github/workflows/pages.yml` passe en état **Waiting** jusqu'à ce que le mainteneur clique sur **Actions → Review deployments → Approve and deploy**.
+
+- **Relecteur requis** : `tonyriyanto` (`id: 116257920`).
+- **`can_admins_bypass: false`** : les administrateurs ne peuvent pas contourner l'approbation.
+- **`prevent_self_review: false`** : autorise le mainteneur solo à approuver en démo (en entreprise, passer `prevent_self_review: true` et désigner un second compte relecteur).
+- **Politique de branche préservée** : `custom_branch_policies: true` (compatibilité GitHub Pages).
+
+Commande exécutée (`PUT /repos/tonyriyanto/pulseboard-agy-bmad-demo/environments/github-pages`) :
+```json
+{
+  "can_admins_bypass": false,
+  "prevent_self_review": false,
+  "reviewers": [{ "type": "User", "id": 116257920 }],
+  "deployment_branch_policy": {
+    "protected_branches": false,
+    "custom_branch_policies": true
+  }
 }
 ```
 

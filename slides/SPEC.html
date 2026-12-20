@@ -165,8 +165,8 @@ h3 { font-family:'Space Grotesk', Arial, sans-serif; font-size:30px; font-weight
 <div class="cover-pills">
 <span class="cover-pill">Sandbox AGY isolé</span>
 <span class="cover-pill">Jetons inclus dans l'abonnement</span>
-<span class="cover-pill">Cron horaire 0 * * * *</span>
 <span class="cover-pill">26 skills BMAD v7.2.1</span>
+<span class="cover-pill">HITL · 4 portes humaines</span>
 </div>
 </div>
 <div class="cover-num">
@@ -174,7 +174,7 @@ h3 { font-family:'Space Grotesk', Arial, sans-serif; font-size:30px; font-weight
 <p class="big-kpi-label">de clé API externe<br>d'infra serveur à gérer<br>de PC local allumé</p>
 </div>
 </div>
-<span class="pg">01 / 10</span>
+<span class="pg">01 / 11</span>
 </section>
 </div></div><details class="notes"><summary>Notes orateur</summary><p>Ouverture (30 s) : l'objectif de cette démo est de montrer qu'une simple demande métier posée dans une Issue GitHub déclenche un cycle complet d'ingénierie logicielle (spécification, architecture, code Python, tests, code review, Pull Request et déploiement live), le tout exécuté dans le sandbox cloud Google Antigravity avec les jetons déjà inclus dans l'abonnement AGY.</p></details></div>
 
@@ -203,7 +203,7 @@ h3 { font-family:'Space Grotesk', Arial, sans-serif; font-size:30px; font-weight
 <div class="def"><h3>Autonomie réelle hors poste local</h3><p class="lead-s">Votre ordinateur peut être fermé ou éteint : l'agent exécute ses tests et livre sa Pull Request depuis Gemini Cloud 24/7.</p></div>
 </div>
 </div>
-<span class="pg">02 / 10</span>
+<span class="pg">02 / 11</span>
 </section>
 </div></div><details class="notes"><summary>Notes orateur</summary><p>Insister sur ce point clé : beaucoup d'équipes hésitent à automatiser des agents IA à cause du coût imprévisible des API au token et de la complexité des runners CI. Avec Google Antigravity Remote Agents + Automations, l'exécution tourne dans un sandbox managé par Google en consommant directement les jetons inclus dans l'abonnement AGY.</p></details></div>
 
@@ -220,7 +220,7 @@ h3 { font-family:'Space Grotesk', Arial, sans-serif; font-size:30px; font-weight
 <tr><td>Méthode &amp; Contexte</td><td>Historique de chat volatil</td><td>Prompt statique sans cadre méthodologique</td><td class="hl">Skills officiels BMAD v7.2.1 dans Git</td></tr>
 </table>
 <div class="gate"><p class="gate-tag">AVANTAGE CLÉ</p><p class="gate-text">Vous combinez <b>coût maîtrisé</b> (jetons inclus dans l'abonnement AGY), <b>zéro ops</b> (sandbox managé) et <b>rigueur d'ingénierie</b> (BMAD + Pull Request + CI).</p></div>
-<span class="pg">03 / 10</span>
+<span class="pg">03 / 11</span>
 </section>
 </div></div><details class="notes"><summary>Notes orateur</summary><p>Ce tableau répond immédiatement aux questions FinOps et DevSecOps : pas de dérive de facture API, pas de clé secrète GEMINI_API_KEY à gérer dans GitHub Secrets, et une isolation complète de chaque exécution dans un sandbox éphémère.</p></details></div>
 
@@ -236,7 +236,7 @@ h3 { font-family:'Space Grotesk', Arial, sans-serif; font-size:30px; font-weight
 <div class="card violet"><p class="card-num">04</p><h3>Traçabilité BMAD</h3><p class="card-q">Le bas du dashboard lit <span class="mono">docs/stories/*.md</span> et affiche automatiquement la liste <i>« Livré par AGY × BMAD »</i>.</p><div class="spacer"></div><p class="card-by"><b>Historique vivant</b> visible par le public</p></div>
 </div>
 <div class="gate"><p class="gate-tag">LIVE DEMO</p><p class="gate-text">Site live : <b>tonyriyanto.github.io/pulseboard-agy-bmad-demo</b> · Code source : <b>github.com/tonyriyanto/pulseboard-agy-bmad-demo</b></p></div>
-<span class="pg">04 / 10</span>
+<span class="pg">04 / 11</span>
 </section>
 </div></div><details class="notes"><summary>Notes orateur</summary><p>Pourquoi PulseBoard ? Parce qu'en démo il faut un projet immédiatement compréhensible par des décideurs comme par des développeurs. Pas de serveur à démarrer, pas de base de données : on rafraîchit simplement la page GitHub Pages et le nouveau composant (score de santé, bandeau d'annonce, mode sombre) apparaît.</p></details></div>
 
@@ -290,7 +290,7 @@ h3 { font-family:'Space Grotesk', Arial, sans-serif; font-size:30px; font-weight
 </div>
 </div>
 <p class="note"><b>Compatible sandbox hors ligne :</b> les skills BMAD v7.2.1 sont installés en mode <span class="mono">--copy</span> dans Git et le sandbox AGY utilise les paquets Python système (<span class="mono">jinja2</span>, <span class="mono">yaml</span>) sans dépendre de PyPI ni npm au runtime.</p>
-<span class="pg">05 / 10</span>
+<span class="pg">05 / 11</span>
 </section>
 </div></div><details class="notes"><summary>Notes orateur</summary><p>Point technique important découvert lors de nos tests réels : la VM du sandbox AGY Cloud tourne hors ligne (sans accès PyPI). Comme les skills BMAD v7.2.1 sont copiés dans .agents/skills/ et que jinja2/yaml sont préinstallés dans le Python système, tout s'exécute sans aucune erreur réseau.</p></details></div>
 
@@ -300,7 +300,7 @@ h3 { font-family:'Space Grotesk', Arial, sans-serif; font-size:30px; font-weight
 <h2>De l'Issue GitHub à la production, chaque heure dans le sandbox AGY</h2>
 <p class="lead">Zéro intervention locale : une simple Issue étiquetée <span class="mono">agy-ready</span> déclenche toute la chaîne d'ingénierie dans le cloud Gemini.</p>
 <div class="flow">
-<div class="step"><p class="step-ph">1</p><p class="step-name">Issue GitHub</p><p class="body">L'humain décrit le besoin métier et pose le label <span class="mono">agy-ready</span>.</p><div class="spacer"></div><p class="pill pill-d">Zéro code local</p></div>
+<div class="step"><p class="step-ph">1</p><p class="step-name">Issue GitHub</p><p class="body">L'humain décrit le besoin métier et pose explicitement <span class="mono">agy-ready</span>.</p><div class="spacer"></div><p class="pill pill-d">HITL #1 · Trigger</p></div>
 <x-shape kind="arrow-right" class="arrow"></x-shape>
 <div class="step step-hi"><p class="step-ph">2</p><p class="step-name">Sandbox AGY</p><p class="body">Cron horaire : VM isolée, contexte frais. Si backlog vide → sortie propre.</p><div class="spacer"></div><p class="pill pill-v">Jetons abo AGY</p></div>
 <x-shape kind="arrow-right" class="arrow"></x-shape>
@@ -308,12 +308,12 @@ h3 { font-family:'Space Grotesk', Arial, sans-serif; font-size:30px; font-weight
 <x-shape kind="arrow-right" class="arrow"></x-shape>
 <div class="step"><p class="step-ph">4</p><p class="step-name">Tests &amp; QA</p><p class="body">Exécution <span class="mono">pytest</span>, <span class="mono">ruff</span> et <span class="mono">pulseboard build</span> dans le sandbox.</p><div class="spacer"></div><p class="pill pill-v">QA GATE: PASS</p></div>
 <x-shape kind="arrow-right" class="arrow"></x-shape>
-<div class="step"><p class="step-ph">5</p><p class="step-name">Pull Request</p><p class="body">PR créée (<span class="mono">Closes #N</span>), CI verte, label → <span class="mono">agy-pr-opened</span>.</p><div class="spacer"></div><p class="pill pill-d">main protégée</p></div>
+<div class="step"><p class="step-ph">5</p><p class="step-name">Pull Request</p><p class="body">PR créée (<span class="mono">Closes #N</span>), CI verte, auto-merge interdit.</p><div class="spacer"></div><p class="pill pill-d">enforce_admins</p></div>
 <x-shape kind="arrow-right" class="arrow"></x-shape>
-<div class="step step-f"><p class="step-ph-inv">6</p><p class="step-name-inv">Merge &amp; Live</p><p class="step-body-inv">Revue humaine, merge sur <span class="mono">main</span>, déploiement GitHub Pages auto.</p><div class="spacer"></div><p class="pill pill-b">En ligne &lt; 40 s</p></div>
+<div class="step step-f"><p class="step-ph-inv">6</p><p class="step-name-inv">Merge &amp; Publier</p><p class="step-body-inv">Merge humain, puis approbation <span class="mono">github-pages</span> avant mise en ligne.</p><div class="spacer"></div><p class="pill pill-b">HITL #3 &amp; #4</p></div>
 </div>
-<p class="note"><b>Garde-fous intégrés :</b> 1 seule Issue traitée par heure (PR atomique) · Idempotence totale · Si l'Issue est trop floue, l'agent pose ses questions et bascule le label sur <span class="mono">agy-blocked</span> au lieu d'halluciner.</p>
-<span class="pg">06 / 10</span>
+<p class="note"><b>HITL (Human-in-the-Loop) en 4 portes :</b> #1 <span class="mono">agy-ready</span> · #2 Escalade <span class="mono">agy-blocked</span> · #3 Merge PR humain (<span class="mono">enforce_admins</span>) · #4 Approbation déploiement <span class="mono">github-pages</span>.</p>
+<span class="pg">06 / 11</span>
 </section>
 </div></div><details class="notes"><summary>Notes orateur</summary><p>Décrire le flux de gauche à droite. Insister sur l'étape 2 (sandbox AGY avec jetons inclus + sortie propre si aucune Issue) et sur l'étape 6 (l'humain garde toujours la main sur le bouton Merge).</p></details></div>
 
@@ -322,24 +322,41 @@ h3 { font-family:'Space Grotesk', Arial, sans-serif; font-size:30px; font-weight
 <p class="eyebrow">BMAD-METHOD V7.2.1 · TRAÇABILITÉ &amp; GOUVERNANCE</p>
 <h2>Quatre personas officiels, quatre Quality Gates visibles</h2>
 <div class="rail">
-<p class="rail-g">1 · PM / PO</p><p class="rail-g">2 · Architect</p><p class="rail-g">3 · Dev</p><p class="rail-g">4 · Code Review</p><p class="rail-h">5 · Merge Humain</p>
+<p class="rail-g">1 · PM / PO</p><p class="rail-g">2 · Architect</p><p class="rail-g">3 · Dev</p><p class="rail-g">4 · Code Review</p><p class="rail-h">5 · HITL Humain</p>
 </div>
 <div class="rail-sub">
-<p class="rail-l">Gate Spec</p><p class="rail-l">Gate Design</p><p class="rail-l">Gate Code + Tests</p><p class="rail-l">QA GATE: PASS</p><p class="rail-l-h">CI + Approbation</p>
+<p class="rail-l">Gate Spec</p><p class="rail-l">Gate Design</p><p class="rail-l">Gate Code + Tests</p><p class="rail-l">QA GATE: PASS</p><p class="rail-l-h">CI + Merge Humain</p>
 </div>
 <div class="gcards">
 <div class="gcard"><p class="gcard-k">JOHN &amp; SOFIA</p><h3>Spécifier</h3><p class="body">Lit <span class="mono">prd.md</span>, formalise User Story &amp; critères AC1..ACn, inscrit la story dans <span class="mono">sprint-status.yaml</span>.</p><div class="spacer"></div><p class="card-by"><span class="mono">bmad-agent-pm</span> / <span class="mono">po</span></p></div>
 <div class="gcard"><p class="gcard-k">WINSTON</p><h3>Concevoir</h3><p class="body">Vérifie les invariants de <span class="mono">architecture.md</span>, liste fichiers impactés, risques et cas limites.</p><div class="spacer"></div><p class="card-by"><span class="mono">bmad-agent-architect</span></p></div>
 <div class="gcard"><p class="gcard-k">AMELIA</p><h3>Implémenter</h3><p class="body">Développe Python + Jinja2 proprement et relie chaque critère AC à un test <span class="mono">pytest</span> dédié.</p><div class="spacer"></div><p class="card-by"><span class="mono">bmad-agent-dev</span> / <span class="mono">build-auto</span></p></div>
 <div class="gcard"><p class="gcard-k">ADVERSARIAL QA</p><h3>Auditer</h3><p class="body">Revue critique du diff (cas limites, sécurité, régressions), <span class="mono">ruff</span> + <span class="mono">pytest</span> + build, verdict <b>PASS</b>.</p><div class="spacer"></div><p class="card-by"><span class="mono">bmad-code-review</span></p></div>
-<div class="gcard-h"><p class="gcard-k-h">GOUVERNANCE</p><h3>Livrer</h3><p class="body">Tableau des 4 Gates dans la PR + check GitHub Actions <span class="mono">test-and-build</span> vert avant merge.</p><div class="spacer"></div><p class="card-by">Protection branche <span class="mono">main</span></p></div>
+<div class="gcard-h"><p class="gcard-k-h">HITL · GOUVERNANCE</p><h3>Valider &amp; Livrer</h3><p class="body">Tableau des 4 Gates + CI <span class="mono">test-and-build</span> verte ; auto-merge interdit, décision humaine obligatoire.</p><div class="spacer"></div><p class="card-by"><span class="mono">main</span> · <span class="mono">enforce_admins</span></p></div>
 </div>
-<span class="pg">07 / 10</span>
+<span class="pg">07 / 11</span>
 </section>
 </div></div><details class="notes"><summary>Notes orateur</summary><p>C'est la grande différence entre le "vibe coding" et BMAD-METHOD v7.2.1 : la trace cloud, la story markdown, le sprint-status.yaml et la Pull Request conservent explicitement la signature et le contrôle qualité de chaque persona.</p></details></div>
 
-<!-- SLIDE 8 : PRÉREQUIS GITHUB & CONFIGURATION AGY CLOUD -->
-<div class="sld-wrap"><div class="sld-frame"><div class="sld-stage" style="--n:8"><section id="setup">
+<!-- SLIDE 8 : HUMAN IN THE LOOP — QUI DÉCIDE QUOI -->
+<div class="sld-wrap"><div class="sld-frame"><div class="sld-stage" style="--n:8"><section id="hitl">
+<p class="eyebrow">HUMAN IN THE LOOP · QUI DÉCIDE QUOI</p>
+<h2>L'agent propose, le mainteneur décide</h2>
+<table class="vf" style="margin-top:40px; border-spacing:0 14px; font-size:25px;">
+<tr><th style="width:20%">Point de contrôle</th><th style="width:36%">Geste humain</th><th class="hl" style="width:44%">Ce qui l'impose</th></tr>
+<tr><td>1 · Lancer</td><td>Poser <span class="mono">agy-ready</span></td><td class="hl">GitHub : seuls les collaborateurs étiquettent (non pré-coché)</td></tr>
+<tr><td>2 · Clarifier</td><td>Répondre quand l'agent pose <span class="mono">agy-blocked</span></td><td class="hl">Règle du prompt &amp; <span class="mono">AGENTS.md</span></td></tr>
+<tr><td>3 · Merger</td><td>Relire la PR, puis <b>Merge</b></td><td class="hl">PR + CI (<span class="mono">enforce_admins</span>) exigées par GitHub ; interdiction de merger dans le prompt</td></tr>
+<tr><td>4 · Publier</td><td><b>Approuver</b> le déploiement</td><td class="hl">Environnement <span class="mono">github-pages</span> : relecteur requis</td></tr>
+</table>
+<div class="spacer"></div>
+<div class="gate"><p class="gate-tag">LIMITE ASSUMÉE</p><p class="gate-text">L'agent agit avec <b>l'identité OAuth du mainteneur</b> : GitHub ne peut pas les distinguer. Pour un verrou strict, faire relire par un <b>second compte</b> (ou un bot non-admin dédié).</p></div>
+<span class="pg">08 / 11</span>
+</section>
+</div></div><details class="notes"><summary>Notes orateur</summary><p>Slide clé pour les RSSI, CTO et équipes DevSecOps : l'autonomie d'AGY Cloud est encadrée par 4 portes humaines explicites (lancement, clarification, merge et approbation du déploiement Pages). Être 100 % transparent sur la limite assumée en démo solo (OAuth sur le compte du mainteneur) renforce fortement la crédibilité — en entreprise, un compte bot dédié + second compte relecteur lève cette limite.</p></details></div>
+
+<!-- SLIDE 9 : PRÉREQUIS GITHUB & CONFIGURATION AGY CLOUD -->
+<div class="sld-wrap"><div class="sld-frame"><div class="sld-stage" style="--n:9"><section id="setup">
 <p class="eyebrow">MISE EN PLACE · PRÉREQUIS OPÉRATIONNELS</p>
 <h2>GitHub configuré via CLI, Antigravity Cloud activé en 1 minute</h2>
 <div class="two-col">
@@ -351,7 +368,8 @@ h3 { font-family:'Space Grotesk', Arial, sans-serif; font-size:30px; font-weight
 <li><b>GitHub Pages</b> activé en mode <span class="mono">GitHub Actions</span> (HTTPS forcé)</li>
 <li><b>Workflow permissions</b> en <span class="mono">Read &amp; Write</span></li>
 <li>5 labels : <span class="mono">agy-ready</span>, <span class="mono">agy-pr-opened</span>, <span class="mono">agy-blocked</span>, <span class="mono">bmad-story</span>, <span class="mono">demo</span></li>
-<li>Protection de <span class="mono">main</span> : PR obligatoire + check CI <span class="mono">test-and-build</span></li>
+<li>Protection de <span class="mono">main</span> : PR + CI <span class="mono">test-and-build</span> + <span class="mono">enforce_admins: true</span></li>
+<li>Environnement <span class="mono">github-pages</span> : <b>relecteur requis</b> (HITL #4)</li>
 </ul>
 </div>
 <x-shape kind="arrow-right" class="ef-arrow"></x-shape>
@@ -368,12 +386,12 @@ h3 { font-family:'Space Grotesk', Arial, sans-serif; font-size:30px; font-weight
 </div>
 </div>
 <div class="gate"><p class="gate-tag">POURQUOI MANUEL ?</p><p class="gate-text">L'association GitHub OAuth et l'activation d'une <b>Scheduled Automation</b> sur le sandbox cloud exigent une validation humaine explicite (documenté dans <span class="mono">DEPLOY.md</span>).</p></div>
-<span class="pg">08 / 10</span>
+<span class="pg">09 / 11</span>
 </section>
 </div></div><details class="notes"><summary>Notes orateur</summary><p>Tout le socle GitHub est reproductible et tracé dans DEPLOY.md. Seule la connexion OAuth + activation de l'Automation sur antigravity.google.com reste volontairement manuelle pour des raisons de sécurité.</p></details></div>
 
-<!-- SLIDE 9 : SCÉNARIO DE DÉMO LIVE -->
-<div class="sld-wrap"><div class="sld-frame"><div class="sld-stage" style="--n:9"><section id="demo-plan">
+<!-- SLIDE 10 : SCÉNARIO DE DÉMO LIVE -->
+<div class="sld-wrap"><div class="sld-frame"><div class="sld-stage" style="--n:10"><section id="demo-plan">
 <p class="eyebrow">CONDUCTEUR DE DÉMONSTRATION · 15 À 20 MINUTES</p>
 <h2>Cinq actes pour prouver la boucle en direct</h2>
 <table class="vf">
@@ -382,25 +400,25 @@ h3 { font-family:'Space Grotesk', Arial, sans-serif; font-size:30px; font-weight
 <tr><td>Acte 2 · 3 min</td><td>Sandbox AGY Cloud</td><td>Console <b>antigravity.google.com</b> : cron <span class="mono">0 * * * *</span>, historique de runs cloud et PR pré-démo #2 déjà livrée.</td><td class="hl">Autonomie horaire</td></tr>
 <tr><td>Acte 3 · 2 min</td><td>Demande GitHub</td><td>Création d'une Issue en direct (ex. <i>Mode sombre</i>) avec le label vert <span class="mono">agy-ready</span> — zéro IDE ouvert.</td><td class="hl">Pilotage GitHub</td></tr>
 <tr><td>Acte 4 · 5 min</td><td>Cycle 4 phases BMAD</td><td>Déclenchement (heure pile ou <b>Run now</b>) : suivi live de John/Sofia → Winston → Amelia → QA Gate dans le sandbox AGY.</td><td class="hl">Trace BMAD + pytest</td></tr>
-<tr><td>Acte 5 · 3 min</td><td>Merge &amp; Live</td><td>Revue du diff et des 4 Gates sur la PR, CI verte, clic sur <b>Merge</b> → rafraîchissement GitHub Pages.</td><td class="hl">Effet immédiat live</td></tr>
+<tr><td>Acte 5 · 3 min</td><td>Merge, Approbation &amp; Live</td><td>Revue du diff et des 4 Gates sur la PR, CI verte, <b>Merge</b> puis approbation <span class="mono">github-pages</span> → site live.</td><td class="hl">HITL #3 &amp; #4</td></tr>
 </table>
-<div class="gate"><p class="gate-tag">DÉJÀ VALIDÉ</p><p class="gate-text">Premier cycle réel réussi : <b>Issue #1 → PR #2</b> (<span class="mono">STORY-002</span> Score de santé <b>90/100</b>, 12 tests <span class="mono">pytest</span> verts, déployé sur GitHub Pages) · <b>Issue #3</b> prête pour valider la trace BMAD v7.2.1.</p></div>
-<span class="pg">09 / 10</span>
+<div class="gate"><p class="gate-tag">DÉJÀ VALIDÉ</p><p class="gate-text">2 cycles réels livrés sur <span class="mono">main</span> : <b>Issue #1 → PR #2</b> (<span class="mono">STORY-002</span> Score <b>90/100</b>) et <b>Issue #3 → PR #4</b> (<span class="mono">STORY-003</span> Bandeau d'annonce, <b>25 tests <span class="mono">pytest</span></b>, trace complète BMAD v7.2.1) — en ligne sur GitHub Pages.</p></div>
+<span class="pg">10 / 11</span>
 </section>
 </div></div><details class="notes"><summary>Notes orateur</summary><p>Astuce de timing : ne jamais faire attendre la salle 45 minutes. On montre l'historique réel du cron horaire (Acte 2) pour prouver la planification, puis on utilise Run now (ou on cale l'Acte 3 à H-2 min) pour voir le sandbox AGY travailler en direct.</p></details></div>
 
-<!-- SLIDE 10 : SYNTHÈSE / KEY TAKEAWAYS -->
-<div class="sld-wrap"><div class="sld-frame"><div class="sld-stage" style="--n:10"><section id="takeaways" class="dark">
+<!-- SLIDE 11 : SYNTHÈSE / KEY TAKEAWAYS -->
+<div class="sld-wrap"><div class="sld-frame"><div class="sld-stage" style="--n:11"><section id="takeaways" class="dark">
 <p class="eyebrow">SYNTHÈSE · CE QU'IL FAUT RETENIR</p>
 <h2>Cinq raisons d'adopter AGY Cloud × BMAD × GitHub</h2>
 <div class="tk">
 <div class="tk-row"><p class="tk-n">1</p><div class="tk-text"><p class="tk-h">Sandbox AGY Cloud avec jetons inclus dans l'abonnement</p><p class="tk-b">Exécution managée par Google sans VM à opérer et sans facture API token externe : votre abonnement Antigravity couvre les cycles autonomes.</p></div></div>
 <div class="tk-row"><p class="tk-n">2</p><div class="tk-text"><p class="tk-h">Exécution horaire 24/7 indépendante du poste local</p><p class="tk-b">L'Automation <span class="mono">0 * * * *</span> traite les Issues <span class="mono">agy-ready</span> même PC éteint, dans un contexte vierge et isolé, sans bruit si le backlog est vide.</p></div></div>
 <div class="tk-row"><p class="tk-n">3</p><div class="tk-text"><p class="tk-h">Ingénierie BMAD-METHOD v7.2.1 officielle et traçable</p><p class="tk-b">26 skills natifs dans <span class="mono">.agents/skills/</span>, 4 personas (PM/PO, Architect, Dev, Code Review), <span class="mono">sprint-status.yaml</span> et revue adversariale <span class="mono">QA GATE: PASS</span>.</p></div></div>
-<div class="tk-row"><p class="tk-n">4</p><div class="tk-text"><p class="tk-h">Gouvernance GitHub prête pour l'entreprise</p><p class="tk-b">Branche dédiée, protection de <span class="mono">main</span>, CI <span class="mono">ruff</span> + <span class="mono">pytest</span> bloquante et validation humaine obligatoire avant toute mise en production.</p></div></div>
+<div class="tk-row"><p class="tk-n">4</p><div class="tk-text"><p class="tk-h">Gouvernance HITL (Human-in-the-Loop) en 4 portes</p><p class="tk-b">Lancer (<span class="mono">agy-ready</span>), clarifier (<span class="mono">agy-blocked</span>), merger (<span class="mono">enforce_admins</span> + auto-merge interdit) et publier (relecteur requis sur <span class="mono">github-pages</span>).</p></div></div>
 <div class="tk-row"><p class="tk-n">5</p><div class="tk-text"><p class="tk-h">Démonstration simple, visuelle et transposable</p><p class="tk-b">PulseBoard prouve la boucle complète en &lt; 15 min sur GitHub Pages ; le même pattern s'applique à des microservices, Cloud Run, GKE ou Jira.</p></div></div>
 </div>
-<span class="pg">10 / 10</span>
+<span class="pg">11 / 11</span>
 </section>
 </div></div><details class="notes"><summary>Notes orateur</summary><p>Conclusion : ouvrir sur les cas d'usage entreprise (maintenance de microservices, traitement nocturne de bugs mineurs, enrichissement de suites de tests, documentation continue) toujours sous contrôle Pull Request + CI + jetons inclus dans les licences équipes Antigravity.</p></details></div>
 

@@ -23,4 +23,10 @@ Ce dépôt utilise officiellement **BMAD-METHOD v7.2.1** (`Core Tools` + `Method
 3. **Traçabilité obligatoire** :
    - Chaque story dans `docs/stories/story-NNN-<slug>.md` doit contenir le frontmatter YAML standard (`id`, `title`, `status: "Done"`, `issue`, `delivered_by: "AGY Cloud × BMAD v7.2.1"`) **et** les 4 sections signées par persona BMAD (`PM`, `Architect`, `Dev`, `QA / Code Review`) avec la matrice `AC → Fichiers → Tests`.
    - Mettre à jour `docs/sprint-status.yaml` à chaque story livrée.
-   - Ne jamais pusher directement sur `main` : toujours ouvrir une Pull Request depuis `feat/issue-<num>-<slug>`.
+4. **Gouvernance HITL (Human-in-the-Loop) — 4 portes non négociables** :
+   - **Porte HITL #1 — Lancer (`agy-ready`)** : ne traiter que les Issues portant explicitement le label `agy-ready` sans PR associée (1 seule Issue atomique par exécution).
+   - **Porte HITL #2 — Clarifier (`agy-blocked`)** : en cas de besoin incomplet ou ambigu, ne jamais deviner — commenter l'Issue avec des questions précises, remplacer `agy-ready` par `agy-blocked`, puis s'arrêter proprement.
+   - **Porte HITL #3 — Merger (PR + CI + `enforce_admins: true`)** :
+     - **Ne jamais pusher directement sur `main`** : toujours travailler sur une branche `feat/issue-<num>-<slug>` et ouvrir une Pull Request.
+     - **Ne JAMAIS merger ni activer l'auto-merge sur une Pull Request** (`gh pr merge`, `auto-merge` strictement interdits). La revue et le merge vers `main` relèvent **exclusivement d'une décision humaine**.
+   - **Porte HITL #4 — Publier (`github-pages`)** : l'environnement GitHub `github-pages` exige l'approbation d'un relecteur humain (*Required reviewers*) avant toute publication en ligne. Ne jamais contourner ni approuver un déploiement automatiquement.

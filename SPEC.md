@@ -118,11 +118,12 @@ pulseboard/
      10. GitHub Actions (`pages.yml`) déploie `dist/index.html` sur GitHub Pages (< 1 min)
 ```
 
-### Garde-fous d'exécution
-- **Atomique** : 1 seule Issue traitée par exécution horaire afin de produire des PR propres, lisibles et faciles à revoir.
-- **Sécurisé** : aucun push direct sur `main` ; toute modification passe obligatoirement par une Pull Request validée par la CI (`pytest`).
-- **Idempotent** : si aucune Issue ne porte le label `agy-ready`, ou si une PR est déjà ouverte pour l'Issue, l'agent n'effectue aucune modification et termine proprement.
-- **Gestion des blocages** : si une Issue est trop ambiguë, l'agent ne devine pas : il commente l'Issue avec ses questions et remplace le label `agy-ready` par `agy-blocked`.
+### Garde-fous d'exécution & HITL (Human-in-the-Loop — 4 portes)
+- **Porte HITL #1 — Lancer (`agy-ready`)** : l'humain ouvre l'Issue et pose délibérément le label `agy-ready` (non pré-coché par défaut ; seuls les collaborateurs étiquettent). Si aucune Issue ne porte `agy-ready`, ou si une PR est déjà ouverte, l'agent est **idempotent** et s'arrête proprement.
+- **Porte HITL #2 — Clarifier (`agy-blocked`)** : si une Issue est incomplète ou ambiguë, l'agent ne devine pas : il pose ses questions en commentaire, remplace `agy-ready` par `agy-blocked` et rend la main à l'humain.
+- **Porte HITL #3 — Merger (PR Gate)** : aucun push direct sur `main` (`enforce_admins: true`), **interdiction stricte pour l'agent de merger ou d'activer l'auto-merge** ; toute modification passe par une Pull Request atomique (1 seule Issue par heure), validée par la CI (`test-and-build`) et mergée **exclusivement par un humain**.
+- **Porte HITL #4 — Publier (`github-pages`)** : l'environnement GitHub Actions `github-pages` impose un **relecteur requis (`required_reviewers`, `can_admins_bypass: false`)** ; après merge sur `main`, le mainteneur clique sur **Review deployments → Approve and deploy** pour publier en ligne.
+- *Limite assumée (démo solo)* : l'agent agit avec l'identité OAuth du mainteneur, donc GitHub ne peut pas les distinguer. Pour un verrou strict en entreprise, faire relire/approuver par un **second compte** (ou un compte bot non-admin dédié).
 
 ---
 
@@ -168,17 +169,17 @@ Pour chaque phase ci-dessous, consulte le skill officiel correspondant dans `.ag
 - Si un défaut est trouvé, corrige-le et relance la vérification jusqu'à obtenir 100 % vert.
 - Ajoute dans la story la section `## 4. Revue Adversariale & QA Gate (BMAD · Code Review)` avec verdict explicite `QA GATE: PASS`, puis passe la story à `status: "Done"` (dans le frontmatter et dans `docs/sprint-status.yaml`).
 
-LIVRAISON GITHUB & COMPTE-RENDU FINAL
-1. Commit et push la branche `feat/issue-<numero>-<slug>`.
-2. Ouvre une Pull Request vers `main` :
+LIVRAISON GITHUB & COMPTE-RENDU FINAL (HITL STRICT)
+1. Commit et push uniquement sur la branche `feat/issue-<numero>-<slug>` (NE JAMAIS pusher sur `main`).
+2. Ouvre une Pull Request vers `main` — **NE JAMAIS merger la PR ni activer l'auto-merge** (`gh pr merge` strictement interdit : la validation et le merge sont exclusivement humains — HITL) :
    - Titre : `feat(story-<NNN>): <titre court>`
    - Corps incluant obligatoirement :
      - `Closes #<numero>`
-     - Un tableau **BMAD Quality Gates** (`Phase 1 PM/PO ✅ | Phase 2 Architect ✅ | Phase 3 Dev ✅ | Phase 4 Adversarial Review / QA: PASS ✅`)
+     - Un tableau **BMAD Quality Gates & HITL** (`Phase 1 PM/PO ✅ | Phase 2 Architect ✅ | Phase 3 Dev ✅ | Phase 4 Adversarial Review / QA: PASS ✅ | Phase 5 HITL Merge Humain ⏳`)
      - Le lien vers `docs/stories/story-<NNN>-<slug>.md` et `docs/sprint-status.yaml`
      - La table de traçabilité `AC → Tests pytest` et le résultat des commandes (`pytest`, `ruff`, `build`).
-3. Sur l'Issue GitHub : retire `agy-ready`, ajoute `agy-pr-opened`, et poste un commentaire contenant le lien PR + le tableau des 4 Gates BMAD.
-4. Dans ta réponse finale d'exécution cloud, présente explicitement le récapitulatif structuré par les **4 phases BMAD (John/Sofia, Winston, Amelia, Code Review QA Gate)** afin que la trace BMAD soit immédiatement lisible.
+3. Sur l'Issue GitHub : retire `agy-ready`, ajoute `agy-pr-opened`, et poste un commentaire contenant le lien PR + le tableau des 4 Gates BMAD et mentionnant que la PR attend la revue humaine (HITL).
+4. Dans ta réponse finale d'exécution cloud, présente explicitement le récapitulatif structuré par les **4 phases BMAD (John/Sofia, Winston, Amelia, Code Review QA Gate)** + le statut **HITL : en attente de revue et merge humain**.
 ```
 
 ---
@@ -212,12 +213,15 @@ Aller dans **Issues → Labels** et créer les 5 labels suivants :
 | `bmad-story` | `#5319E7` (Violet) | Identifie les demandes suivies via le workflow BMAD. |
 | `demo` | `#FBCA04` (Jaune) | Optionnel : permet de filtrer rapidement les Issues de démonstration. |
 
-#### E. Protection de la branche `main` (recommandé pour la crédibilité en démo)
+#### E. Protection de la branche `main` & Environnement `github-pages` (Gouvernance HITL 4 portes)
 - [ ] Aller dans **Settings → Branches** (ou **Rules → Rulesets**).
 - [ ] Ajouter une règle sur `main` :
   - [x] **Require a pull request before merging** (empêche tout push direct, y compris par l'agent).
   - [x] **Require status checks to pass before merging** → sélectionner le job CI (`test-and-build` défini dans `.github/workflows/ci.yml`).
-  - *Astuce démo* : ne pas activer « Require approvals from someone else » si vous êtes seul propriétaire du repo, afin de pouvoir merger vous-même la PR d'`agy` pendant la démo.
+  - [x] **Do not allow bypassing the above settings (`enforce_admins: true`)** : indispensable pour que même un agent connecté via OAuth admin ne puisse techniquement ni pusher sur `main` ni contourner la CI.
+  - *Mode démo solo vs entreprise* : laisser `required_approving_review_count: 0` en démo solo afin de pouvoir merger vous-même après revue ; en équipe/entreprise, passer à `>= 1` approbation + compte bot non-admin dédié.
+- [ ] Aller dans **Settings → Environments → `github-pages`** :
+  - [x] Cocher **Required reviewers** et ajouter le mainteneur (ou un second compte relecteur en entreprise), avec `can_admins_bypass: false` (et `prevent_self_review: false` en solo). Ainsi, chaque déploiement Pages attend une approbation humaine explicite (**HITL #4**).
 
 #### F. Authentification & accès pour l'agent
 - [ ] Vérifier que l'application GitHub d'**Antigravity** est autorisée sur ce dépôt avec les droits :
