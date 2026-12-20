@@ -36,8 +36,13 @@ Contrairement à GitHub, **Antigravity Cloud (`antigravity.google.com`) ne propo
 ### Topologie B — GitLab CI/CD Scheduled Pipeline sur Runner interne *(Recommandé pour GitLab Self-Managed / réseau privé)*
 - **Exécution** : un **Pipeline Schedule** GitLab (`0 * * * *`) lance un job dédié sur un **GitLab Runner** interne (Kubernetes/Docker) qui exécute `agy` CLI (ou l'SDK Python Antigravity) dans le réseau privé de l'entreprise.
 - **Connexion GitLab** : directe en local/intranet vers l'instance GitLab Self-Managed via `GITLAB_TOKEN` (variable CI/CD masquée & protégée) + accès au miroir PyPI interne.
+- **Authentification & Facturation LLM (Headless CI/CD)** :
+  - Sur un runner CI/CD éphémère, l'OAuth interactif (*Continue with Google*) des plans personnels / Workspace Team ne fonctionne pas, et les clés API personnelles Google AI Studio (`GEMINI_API_KEY` BYOK) ne sont pas supportées en entreprise.
+  - Il faut utiliser **Application Default Credentials (ADC)** sur un **projet Google Cloud** (compte de service GCP via `GOOGLE_APPLICATION_CREDENTIALS` ou *Workload Identity Federation*), avec l'API **Vertex AI** (`aiplatform.googleapis.com`) activée, le rôle IAM `roles/aiplatform.user` et la région souhaitée (`eu` pour la résidence des données en Europe) :
+    - **Google Cloud Project Pay As You Go (PAYG)** : **facturé au token** au tarif API sur Cloud Billing (zéro quota inclus, ToS Google Cloud, télémétrie désactivée).
+    - **Gemini Enterprise** *(si votre entreprise dispose de licences)* : **quotas mutualisés (*pooled*)** + dépassements facturés au tarif API, sous gouvernance centralisée.
 - **Avantage Sécurité** : aucun flux entrant vers votre réseau d'entreprise ; traçabilité complète dans les journaux GitLab CI/CD et les **Audit Events** Ultimate.
-- **Vigilance** : prévoir un mode d'authentification non-interactif compatible CI (Google Cloud Project Pay-As-You-Go / Gemini Enterprise / compte de service) plutôt qu'un login OAuth interactif poste développeur, et gérer les *compute minutes* Runner.
+- **Optimisation FinOps (Pré-check 0-token)** : placer une vérification API GitLab légère (`curl` / Python) en début de job pour quitter immédiatement (`exit 0`) s'il n'y a aucune Issue `agy::ready` → **0 appel LLM et 0 token facturé** sur les cycles à vide.
 
 ---
 
@@ -217,6 +222,39 @@ pages:
 
 > **Note :** GitLab Pages exige que l'artefact déployé soit dans `public/` (ou déclaré via `publish: dist` sur GitLab 16.4+). La CLI PulseBoard supporte déjà `--output public` sans aucune modification du code Python (`src/pulseboard/cli.py`).
 
+#### Complément Topologie B — Job Pipeline Schedule (`agy-scheduled-worker`) avec pré-check 0-token
+Si vous utilisez un **GitLab Runner interne** (GitLab Self-Managed privé), ajoutez ce job déclenché uniquement par un **Pipeline Schedule** (`0 * * * *`) :
+
+```yaml
+agy-scheduled-worker:
+  image: python:3.11-slim
+  stage: quality
+  tags:
+    - private-vpc
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "schedule"
+  variables:
+    # Authentification non-interactive GCP Vertex AI (ADC)
+    # GOOGLE_APPLICATION_CREDENTIALS ou Workload Identity Federation configuré sur le runner
+    CLOUD_ML_REGION: "eu"
+  script:
+    - |
+      # 1. Pré-check 0-token : vérifier s'il existe au moins 1 Issue agy::ready ouverte
+      READY_COUNT=$(python3 -c '
+      import os, json, urllib.request, urllib.parse
+      url = f"{os.environ[\"CI_API_V4_URL\"]}/projects/{os.environ[\"CI_PROJECT_ID\"]}/issues?state=opened&labels=" + urllib.parse.quote("agy::ready")
+      req = urllib.request.Request(url, headers={"PRIVATE-TOKEN": os.environ["GITLAB_TOKEN"]})
+      with urllib.request.urlopen(req, timeout=15) as r:
+          print(len(json.loads(r.read())))
+      ')
+      if [ "$READY_COUNT" -eq 0 ]; then
+        echo "BMAD Orchestrator — Aucune Issue agy::ready en attente (0 token LLM consommé)."
+        exit 0
+      fi
+    # 2. Exécuter l'agent AGY uniquement si une Issue est prête
+    - echo "Issue agy::ready détectée ($READY_COUNT) — lancement de l'agent BMAD..."
+```
+
 ---
 
 ### Étape 6 — Adapter `AGENTS.md` et le prompt autonome BMAD v7.2.1 (`SPEC.md` §5)
@@ -274,8 +312,8 @@ Les 4 phases BMAD-METHOD v7.2.1 (`John/Sofia → Winston → Amelia → Adversar
 
 ### 🟡 Attention (Exploitation, FinOps & Conformité)
 
-9. **Consommation de *Compute Minutes* GitLab vs Scheduler AGY**
-   - Avec la **Topologie B** (Pipeline Schedule horaire `0 * * * *`), un job runner démarre toutes les heures (720 exécutions/mois) même quand le backlog est vide : dimensionner un runner léger dédié ou une vérification API ultra-rapide avant de démarrer l'agent.
+9. **Consommation de *Compute Minutes* & Coût API (Topologie B)**
+   - Avec la **Topologie B** (Pipeline Schedule horaire `0 * * * *`), un job runner démarre toutes les heures (720 exécutions/mois) et l'inférence LLM passe par **Vertex AI PAYG** (ou quotas *pooled* **Gemini Enterprise**) : toujours implémenter le **pré-check API GitLab 0-token** avant de démarrer l'agent afin qu'un backlog vide ne coûte aucun token LLM.
    - Avec la **Topologie A**, GitLab CI ne se déclenche que lorsqu'une MR est effectivement ouverte par AGY.
 
 10. **Conformité, Auditabilité & Coexistence avec GitLab Duo**
